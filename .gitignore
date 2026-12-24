@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Pinned tool binaries (scripts/install-tools.sh)
+.tools/
+
+# Frozen Grype DB for the demo (scripts/freeze-db.sh) and its backup archive
+.frozen-db/
+frozen-db-*.tar.gz
+frozen-db-*.tar.gz.sha256
+
+# Terraform: real values stay local, examples are committed
+*.tfvars
+!*.tfvars.example
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Local env and editors
+.env
+.DS_Store
+.idea/
+.vscode/
