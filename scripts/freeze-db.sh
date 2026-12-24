@@ -29,9 +29,17 @@ sha256_of() {
   fi
 }
 
-mkdir -p "$frozen_dir"
 # If anything below fails, remove the partial copy so a rerun can start clean.
-trap 'rc=$?; if [[ $rc -ne 0 ]]; then rm -rf "$frozen_dir"; fi' EXIT
+# Safe: we refused above if the directory already existed, so this run created it.
+cleanup_on_failure() {
+  local rc=$?
+  if [[ $rc -ne 0 ]]; then
+    rm -rf "$frozen_dir"
+  fi
+}
+
+mkdir "$frozen_dir"
+trap cleanup_on_failure EXIT
 
 export GRYPE_DB_CACHE_DIR="$frozen_dir"
 "$grype" db update

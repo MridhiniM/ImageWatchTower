@@ -44,7 +44,8 @@ install_tool() {
   local archive="${name}_${version}_${platform}.tar.gz"
   local url="https://github.com/anchore/${name}/releases/download/v${version}/${archive}"
 
-  if [[ -x "$install_dir/$name" ]] && "$install_dir/$name" version 2>/dev/null | grep -qE "^Version:[[:space:]]+${version}$"; then
+  if [[ -x "$install_dir/$name" ]] \
+    && grep -qE "^Version:[[:space:]]+${version}$" <<<"$("$install_dir/$name" version 2>/dev/null)"; then
     echo "$name $version already installed"
     return
   fi
