@@ -2,7 +2,7 @@
 
 **One line:** Image Watchtower finds every container image running in a Kubernetes cluster, keeps a software inventory (SBOM) of each one, re-checks those inventories every night against the latest vulnerability data, and alerts only on what changed.
 
-**Repo name:** `image-watchtower`. **Python package and CLI name:** `imgwatch`.
+**Repo name:** `ImageWatchTower` (GitHub). Use lowercase `image-watchtower` for Docker images, Artifact Registry, GCP resource names and labels. **Python package and CLI name:** `imgwatch`.
 (There is an unrelated open-source tool called Watchtower that auto-updates containers. Say so in the README.)
 
 ---
@@ -197,7 +197,7 @@ Use SQLAlchemy 2 and Alembic. Index `findings(image_id, resolved_at)` and `event
 ## 8. Repository layout
 
 ```
-image-watchtower/
+ImageWatchTower/
 ├── CLAUDE.md  README.md  SPEC.md  Makefile
 ├── src/imgwatch/        cli.py config.py discovery.py sbom.py scanner.py
 │                        compare.py policy.py notify.py models.py api/
@@ -222,7 +222,7 @@ All pipeline logic lives in `make` targets and scripts. GitHub Actions and Jenki
 
 ## 9. Cost rules (hard constraints)
 
-1. Do nearly all development on **kind** (Kubernetes inside Docker, free). Use GKE only for milestones M5 to M7, the rehearsal and the demo.
+1. Do nearly all development on **kind** (Kubernetes inside Docker, free). Use GKE only for milestones M6 and M7, the rehearsal and the demo.
 2. **Zonal** cluster, one node, `e2-standard-2`, **Spot** by default. Variable `use_spot=false` for demo day, so the node cannot be reclaimed mid-demo.
 3. 40 GB `pd-standard` boot disk. Never accept the default disk size.
 4. **Forbidden without the owner's written yes in chat:** LoadBalancer Services, Ingress, Cloud NAT, Cloud SQL, regional clusters, static IPs, GPUs, a second node.
@@ -356,7 +356,9 @@ GRYPE_DB_CACHE_DIR="$PWD/.frozen-db" grype db update
 GRYPE_DB_CACHE_DIR="$PWD/.frozen-db" grype db status
 ```
 
-For the "Monday" scan, use the frozen directory with `GRYPE_DB_AUTO_UPDATE=false` and `GRYPE_DB_VALIDATE_AGE=false`. For "Friday", use the normal cache. Same image, same SBOM, same Grype version, so every difference comes from the database. Git-ignore the folder and keep a backup copy. Relaxing the age check is allowed **only** in this demo path.
+For the "Monday" scan, use the frozen directory with `GRYPE_DB_AUTO_UPDATE=false` and `GRYPE_DB_VALIDATE_AGE=false`. For "Friday", use the normal cache. Same image, same SBOM, same Grype version, so every difference comes from the database. Git-ignore the folder and keep a backup copy.
+
+**The frozen DB is only readable by the Grype that created it.** A newer Grype can require a newer DB schema and refuse the old file. So the Grype version pinned when the DB is frozen stays pinned until demo day, and the backup archive (`make frozen-db-archive`) includes the exact Grype binary next to the DB. Relaxing the age check is allowed **only** in this demo path.
 
 *Fallback* if the two databases show no interesting change: run the baseline with a Grype ignore rule hiding one real CVE, then remove the rule. Store it as `simulated=true`, show a badge on the dashboard, and **say out loud that it is simulated**.
 
@@ -392,6 +394,10 @@ Create the cluster an hour ahead with `use_spot=false`, trigger one full deploy 
 - **Postgres volume.** Set `PGDATA` to a subdirectory of the mount; an ext4 disk root contains `lost+found` and initialisation fails.
 - **Jobs are immutable.** Delete and recreate the `migrate` Job on each deploy.
 - **Scanner JSON changes between versions.** Pin versions, save real output as test fixtures first, and write the parser against those.
+- **Postgres under Pod Security `restricted`.** `postgres:17-alpine` expects to start as root. Run it as UID/GID 70 (the alpine image's `postgres` user) with `fsGroup: 70`, combined with the `PGDATA` subdirectory above.
+- **KEV and EPSS fields are an assumption until proven.** `KEV_ADDED` and the alert rule rely on Grype reporting known-exploited status and EPSS. Confirm the exact fields in real fixtures before writing code that depends on them.
+- **The GKE node has a public IP.** Without Cloud NAT (forbidden for cost), the node needs an external IPv4 address to pull public images. Acceptable here; record it in the security ADR and in "what production would need" (private nodes + NAT).
+- **kind on Apple Silicon is arm64; GKE is amd64.** Local findings for the same tag can differ from GKE findings because the platforms differ. This is expected, not a bug.
 
 ### Versions seen on 24 December 2026
 Starting points; confirm before pinning. Syft 1.58.0, Grype 0.124.0, Terraform 1.17.3, Google provider 8.12.0, kind 0.33.0, `actions/checkout` 7.0.1, `google-github-actions/auth` 3.1.0, `get-gke-credentials` 3.0.0. The Google provider and actions have had major releases, so **read current docs rather than relying on remembered syntax**.
