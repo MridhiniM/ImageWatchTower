@@ -21,6 +21,7 @@ I am still learning Terraform, GCP and Kubernetes. For those:
 - Anything on the forbidden list in SPEC section 9.
 - Pushing to `main`, force-pushing, or changing repository settings.
 - Weakening a security control or a test to make something pass.
+- Deleting, moving or overwriting `.frozen-db/`, `.tools/` or `frozen-db-*.tar.gz*`, or running `git clean -x` / `-X` (or anything else that removes ignored files). They are the only copies of the demo DB and its exact Grype binary.
 
 ## Security
 - No secrets, keys, tokens, project IDs or billing IDs in git. Use variables and a git-ignored `*.tfvars`, with a committed `.example` file.
