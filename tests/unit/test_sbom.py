@@ -49,6 +49,9 @@ def test_valid_image_refs(ref: str) -> None:
         "nginx\n",
         "../etc/passwd",
         "nginx:tag with space",
+        "nginx:tågé",  # non-ASCII letters
+        "nginx:١٢٣",  # Arabic-Indic digits, which \w would accept
+        "nginx:１",  # fullwidth digit
         "nginx@sha256:short",
         "a" * 600,
     ],
