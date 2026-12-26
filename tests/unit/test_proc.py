@@ -1,0 +1,56 @@
+import shutil
+from pathlib import Path
+
+import pytest
+
+from imgwatch.proc import ToolNotFound, ToolTimeout, clean_env, error_summary, printable, run
+
+
+def test_clean_env_keeps_only_safe_variables() -> None:
+    environ = {
+        "PATH": "/usr/bin",
+        "HOME": "/home/me",
+        "DOCKER_CONFIG": "/home/me/.docker",
+        "HTTPS_PROXY": "http://proxy:3128",
+        "no_proxy": "localhost",
+        "SSL_CERT_FILE": "/etc/ca.pem",
+        "GRYPE_DB_VALIDATE_AGE": "false",
+        "GRYPE_DB_CACHE_DIR": "/repo/.frozen-db",
+        "SYFT_REGISTRY_AUTH_PASSWORD": "secret",
+        "AWS_SECRET_ACCESS_KEY": "secret",
+    }
+    env = clean_env({"GRYPE_DB_AUTO_UPDATE": "false"}, environ)
+    assert env == {
+        "PATH": "/usr/bin",
+        "HOME": "/home/me",
+        "DOCKER_CONFIG": "/home/me/.docker",
+        "HTTPS_PROXY": "http://proxy:3128",
+        "no_proxy": "localhost",
+        "SSL_CERT_FILE": "/etc/ca.pem",
+        "GRYPE_DB_AUTO_UPDATE": "false",
+    }
+
+
+def test_run_times_out() -> None:
+    sleep = shutil.which("sleep")
+    assert sleep
+    with pytest.raises(ToolTimeout, match="did not finish within 0.2 seconds"):
+        run([sleep, "5"], timeout=0.2, env={})
+
+
+def test_run_missing_tool(tmp_path: Path) -> None:
+    with pytest.raises(ToolNotFound, match="make tools"):
+        run([str(tmp_path / "no-such-tool")], timeout=5, env={})
+
+
+def test_printable_removes_terminal_escapes() -> None:
+    assert printable("ok\x1b[31mred\x07") == "ok?[31mred?"
+
+
+def test_error_summary_prefers_registry_reason() -> None:
+    stderr = (
+        "[0003] ERROR could not determine source: errors occurred:\n"
+        "  - oci-registry: first reason\n"
+        "  - oci-model: second reason\n"
+    )
+    assert error_summary(stderr) == "oci-registry: first reason"
