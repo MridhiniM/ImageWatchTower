@@ -3,11 +3,17 @@
 SHELL := /bin/bash
 UV_RUN := uv run --locked
 
+# Local settings (git-ignored, from scripts/dev-db-secret.sh) and the pinned tools.
+-include .env
+export POSTGRES_PASSWORD IMGWATCH_DATABASE_URL IMGWATCH_DEMO_DATABASE_URL
+export PATH := $(CURDIR)/.tools/bin:$(PATH)
+DEMO := IMGWATCH_DATABASE_URL="$(IMGWATCH_DEMO_DATABASE_URL)"
+
 .DEFAULT_GOAL := help
 
 .PHONY: help
 help: ## List targets
-	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-20s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  %-20s %s\n", $$1, $$2}'
 
 # ---- Implemented ---------------------------------------------------------
 
@@ -46,15 +52,36 @@ frozen-db-archive: ## Pack .frozen-db and the exact Grype binary into one archiv
 	shasum -a 256 "$$out" | tee "$$out.sha256"; \
 	ls -lh "$$out"
 
+.PHONY: test-integration
+test-integration: ## Integration tests against a throwaway Postgres in Docker
+	scripts/test-integration.sh
+
+.PHONY: db-secret db-up db-down migrate run diff
+db-secret: ## Create the git-ignored .env with a random local DB password
+	scripts/dev-db-secret.sh
+db-up: ## Start local Postgres (127.0.0.1:55432) and apply migrations
+	docker compose up -d --wait
+	$(UV_RUN) alembic upgrade head
+db-down: ## Stop local Postgres (keeps its data volume)
+	docker compose stop
+migrate: ## Apply database migrations
+	$(UV_RUN) alembic upgrade head
+run: ## Scan watchlist.yaml once, record changes, send alerts
+	$(UV_RUN) imgwatch run --watchlist watchlist.yaml
+
+.PHONY: demo-reset demo-monday demo-friday
+demo-reset: ## Empty and re-migrate ONLY the imgwatch_demo database
+	scripts/demo-reset.sh
+demo-monday: ## Demo baseline: demo watchlist with the FROZEN DB, into imgwatch_demo
+	$(DEMO) $(UV_RUN) imgwatch run --watchlist demo/watchlist.yaml --frozen-db .frozen-db
+demo-friday: ## Demo: same images with today's DB, into imgwatch_demo
+	$(DEMO) $(UV_RUN) imgwatch run --watchlist demo/watchlist.yaml
+
 # ---- Stubs: fail loudly until their milestone ----------------------------
 
 define not_implemented
 	@echo "make $@: not implemented until $(1) (SPEC section 14)" >&2; exit 1
 endef
-
-.PHONY: test-integration
-test-integration: ## Integration tests (M2)
-	$(call not_implemented,M2)
 
 .PHONY: kind-up kind-down scan-now backup
 kind-up: ## Create the local kind cluster (M4)
