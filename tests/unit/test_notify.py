@@ -1,6 +1,7 @@
 import json
 import threading
 from collections.abc import Iterator
+from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any
 
@@ -167,3 +168,21 @@ def test_notifier_from_env() -> None:
         notifier_from_env({"IMGWATCH_NOTIFIER": "webhook"})
     with pytest.raises(InvalidInput):
         notifier_from_env({"IMGWATCH_NOTIFIER": "email"})
+
+
+def test_baseline_severities_are_ordered_even_if_jsonb_reorders_keys() -> None:
+    # The key order Postgres JSONB really returned in the M2 demo run.
+    jsonb_order = {
+        "Low": 39,
+        "High": 252,
+        "Medium": 305,
+        "Unknown": 2,
+        "Critical": 52,
+        "Negligible": 142,
+    }
+    b = replace(
+        baseline(NGINX), new_value={"total": 792, "by_severity": jsonb_order, "known_exploited": 6}
+    )
+    assert "(52 critical, 252 high, 305 medium, 39 low, 142 negligible, 2 unknown)" in (
+        build_message([b])
+    )

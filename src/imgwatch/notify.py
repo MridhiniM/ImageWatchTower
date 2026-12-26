@@ -13,6 +13,8 @@ from urllib.parse import urlsplit
 
 from imgwatch.proc import AlertFailed, InvalidInput, printable
 
+SEVERITY_ORDER = ("Critical", "High", "Medium", "Low", "Negligible", "Unknown")
+
 MAX_LINES_PER_IMAGE = 20
 MAX_MESSAGE_CHARS = 30_000  # well under Slack's limit for one message
 WEBHOOK_TIMEOUT_S = 10.0
@@ -48,7 +50,9 @@ class AlertItem:
 
 def _baseline_line(item: AlertItem) -> str:
     v = item.new_value or {}
-    by = ", ".join(f"{n} {s.lower()}" for s, n in (v.get("by_severity") or {}).items())
+    counts = v.get("by_severity") or {}
+    # Most severe first. Never rely on the stored key order: Postgres JSONB reorders keys.
+    by = ", ".join(f"{counts[s]} {s.lower()}" for s in SEVERITY_ORDER if counts.get(s))
     return (
         f"  Baseline: first scan, {v.get('total', 0)} findings"
         f"{f' ({by})' if by else ''}, {v.get('known_exploited', 0)} known exploited"
