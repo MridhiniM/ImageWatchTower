@@ -214,7 +214,8 @@ Use SQLAlchemy 2 and Alembic. Index `findings(image_id, resolved_at)` and `event
 ImageWatchTower/
 ├── CLAUDE.md  README.md  SPEC.md  Makefile
 ├── src/imgwatch/        cli.py config.py discovery.py sbom.py scanner.py
-│                        compare.py policy.py notify.py models.py proc.py api/
+│                        compare.py policy.py notify.py models.py proc.py
+│                        store.py runner.py api/
 ├── migrations/
 ├── tests/               unit/ integration/ fixtures/
 ├── docker/Dockerfile    multi-stage, targets: api, scanner
