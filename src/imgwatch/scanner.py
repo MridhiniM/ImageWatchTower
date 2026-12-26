@@ -140,7 +140,9 @@ def _number(v: Any, what: str) -> float:
 
 def _parse_match(m: dict[str, Any]) -> Finding:
     vuln, art, fix = m["vulnerability"], m["artifact"], m["vulnerability"]["fix"]
-    fix_state = _str(fix, "state")
+    # Grype 0.124.0 reports state "" for CPE-only matches on binaries (namespace
+    # nvd:cpe, seen in the real redis and python output): no fix information.
+    fix_state = _str(fix, "state") or "unknown"
     if fix_state not in FIX_STATES:
         raise BadToolOutput(f"unknown fix state from grype: {fix_state[:40]!r}")
     fix_versions = fix.get("versions") or []
