@@ -1,0 +1,49 @@
+{
+  "capture_log": [
+    "image: redis:6.2.6",
+    "platform: linux/amd64",
+    "captured_at_utc: 2026-12-26T16:24:54Z",
+    "syft: 1.58.0",
+    "grype: 0.124.0",
+    "",
+    "Schema:    v6.1.11",
+    "Built:     2026-12-26T06:18:44Z",
+    "From:      https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-23T00:18:54Z_1798265924.tar.zst?checksum=sha256%3A55aae19139e6bdd08776f0807ac9e1bfa42e316e2e54791e0ad03601f3b992fb",
+    "Status:    valid"
+  ],
+  "dropped": [
+    "syft: top-level 'files'",
+    "syft: artifacts not referenced by a kept Grype match",
+    "syft: 'metadata.files' inside each kept artifact",
+    "syft: artifactRelationships unless both ends are kept artifacts",
+    "grype: matches not selected (see selection)",
+    "syft and grype: 'descriptor.configuration' (echoes local paths)",
+    "grype: 'descriptor.db.status.path' and the capture log's 'Path:' line (local path)"
+  ],
+  "grype_db": {
+    "built": "2026-12-26T06:18:44Z",
+    "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-23T00:18:54Z_1798265924.tar.zst?checksum=sha256%3A55aae19139e6bdd08776f0807ac9e1bfa42e316e2e54791e0ad03601f3b992fb",
+    "schemaVersion": "v6.1.11",
+    "valid": true
+  },
+  "grype_version": "0.124.0",
+  "image": "redis:6.2.6",
+  "index_digest_repo_digests": [
+    "index.docker.io/library/redis@sha256:b7fd1a2c89d09a836f659d72c52d27b9f71202c97014a47639f87c992e8c0f1b"
+  ],
+  "kept_counts": {
+    "grype_matches": 15,
+    "syft_artifacts": 10
+  },
+  "note": "Real scanner output, trimmed. Not simulated.",
+  "platform": "linux/amd64",
+  "platform_manifest_digest": "sha256:226cbafc637cd58cf008bf87ec9d1548ad1b672ef4279433495bdff100cdb883",
+  "raw_counts": {
+    "grype_matches": 584,
+    "syft_artifacts": 101
+  },
+  "selection": "all known-exploited matches; plus, for each severity, the highest-risk match per fix state; plus every match with no EPSS. Ties broken by vulnerability id, package.",
+  "syft_version": "1.58.0",
+  "trim_command": "uv run python scripts/trim_fixtures.py tests/fixtures/raw/redis-6.2.6-linux-amd64",
+  "trimmed_at_utc": "2026-12-26T16:26:21Z"
+}
