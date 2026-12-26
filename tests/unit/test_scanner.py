@@ -1,6 +1,6 @@
 import copy
-import json
 import io
+import json
 from collections.abc import Mapping, Sequence
 from datetime import timedelta
 from pathlib import Path

@@ -1,0 +1,6 @@
+# Copy to watchlist.yaml (git-ignored) and list the images to watch.
+# Pin by digest (image:tag@sha256:...) so the SBOM is made once and reused;
+# a tag-only entry is pulled again on every run because a tag can move.
+images:
+  - image: nginx:1.21.6@sha256:2bcabc23b45489fb0885d69a06ba1d648aeda973fae7bb981bafbb884165e514
+    platform: linux/amd64   # optional, default linux/amd64

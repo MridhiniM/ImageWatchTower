@@ -14,6 +14,7 @@ from imgwatch.proc import (
     BadToolOutput,
     DatabaseError,
     ImgwatchError,
+    InvalidInput,
     ScanFailed,
     ToolTimeout,
     clean_env,
@@ -91,12 +92,16 @@ def _grype_env(settings: Settings, **extra: str) -> dict[str, str]:
             "GRYPE_DB_VALIDATE_AGE": "true",
             "GRYPE_DB_REQUIRE_UPDATE_CHECK": "true",
             **extra,
+            # The one place the age check is relaxed: the frozen demo DB (SPEC section 15).
+            **({"GRYPE_DB_VALIDATE_AGE": "false"} if settings.frozen else {}),
         }
     )
 
 
 def update_db(settings: Settings, out: IO[str] = sys.stderr) -> None:
     """Download or refresh the vulnerability DB. Its own step, with a long timeout."""
+    if settings.frozen:
+        raise InvalidInput("refusing to update the frozen demo DB")
     print(
         f"Updating the vulnerability database in {settings.grype_db_dir} "
         "(the first download is large and can take several minutes)...",
@@ -178,7 +183,7 @@ def sort_key(f: Finding) -> tuple[bool, int, float, str, str]:
     return (not f.known_exploited, f.severity.rank, -(f.epss or 0.0), f.vuln_id, f.package_name)
 
 
-def parse_grype(doc: Any, now: datetime | None = None) -> ScanResult:
+def parse_grype(doc: Any, now: datetime | None = None, check_age: bool = True) -> ScanResult:
     try:
         if doc["descriptor"]["name"] != "grype":
             raise BadToolOutput("output is not Grype JSON")
@@ -196,7 +201,7 @@ def parse_grype(doc: Any, now: datetime | None = None) -> ScanResult:
     if built.tzinfo is None:
         raise BadToolOutput("grype DB build time has no time zone")
     age = (now or utcnow()) - built
-    if age > MAX_DB_AGE:
+    if check_age and age > MAX_DB_AGE:
         raise DatabaseError(f"the vulnerability database is {age.days} days old (max 5)")
 
     return ScanResult(version, built, schema, tuple(sorted(findings, key=sort_key)))
@@ -214,4 +219,4 @@ def scan_sbom(sbom: Sbom, settings: Settings) -> ScanResult:
         doc = json.loads(result.stdout)
     except json.JSONDecodeError as e:
         raise BadToolOutput("grype did not print valid JSON", error_summary(result.stderr)) from e
-    return parse_grype(doc)
+    return parse_grype(doc, check_age=not settings.frozen)
