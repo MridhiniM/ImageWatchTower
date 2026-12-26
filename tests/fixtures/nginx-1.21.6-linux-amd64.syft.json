@@ -1,0 +1,1597 @@
+{
+  "artifactRelationships": [
+    {
+      "child": "0f0191c5a86eca29",
+      "parent": "077b0f043acfdbe9",
+      "type": "dependency-of"
+    },
+    {
+      "child": "077b0f043acfdbe9",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "0f0191c5a86eca29",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "1d06e9ba4bd06399",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "1dc1db38c4328638",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "5f7d14d0304985a7",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "716f7998c0f421e5",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "71e7b50af6e1343c",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "7a2b07918087b720",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "7d49c34e322be875",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "84fda415f029fd72",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "91e232ae9a029e27",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "b14b9dda81b19a08",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "71e7b50af6e1343c",
+      "parent": "5f7d14d0304985a7",
+      "type": "dependency-of"
+    },
+    {
+      "child": "7a2b07918087b720",
+      "parent": "5f7d14d0304985a7",
+      "type": "dependency-of"
+    },
+    {
+      "child": "71e7b50af6e1343c",
+      "parent": "7a2b07918087b720",
+      "type": "dependency-of"
+    },
+    {
+      "child": "71e7b50af6e1343c",
+      "parent": "91e232ae9a029e27",
+      "type": "dependency-of"
+    }
+  ],
+  "artifacts": [
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:curl:curl:7.74.0-1.3\\+deb11u1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "1d06e9ba4bd06399",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/curl/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/curl/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-3-Clause",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-3-Clause"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/curl/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/curl/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-4-Clause",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-4-Clause"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/curl/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/curl/copyright"
+            }
+          ],
+          "spdxExpression": "ISC",
+          "type": "declared",
+          "urls": [],
+          "value": "ISC"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/curl/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/curl/copyright"
+            }
+          ],
+          "spdxExpression": "curl",
+          "type": "declared",
+          "urls": [],
+          "value": "curl"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/curl/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/curl/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "other"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/curl/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/curl/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "public-domain"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/curl/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/usr/share/doc/curl/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/curl.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/curl.md5sums"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/curl.list",
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/curl.list"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.17)",
+          "libcurl4 (= 7.74.0-1.3+deb11u1)",
+          "zlib1g (>= 1:1.1.4)"
+        ],
+        "installedSize": 426,
+        "maintainer": "Alessandro Ghedini <ghedo@debian.org>",
+        "package": "curl",
+        "source": "",
+        "sourceVersion": "",
+        "version": "7.74.0-1.3+deb11u1"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "curl",
+      "purl": "pkg:deb/debian/curl@7.74.0-1.3%2Bdeb11u1?arch=amd64&distro=debian-11.3",
+      "type": "deb",
+      "version": "7.74.0-1.3+deb11u1"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libc-bin:libc-bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc-bin:libc_bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc_bin:libc-bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc_bin:libc_bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc:libc-bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc:libc_bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "716f7998c0f421e5",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libc-bin/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+              "path": "/usr/share/doc/libc-bin/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libc-bin/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/usr/share/doc/libc-bin/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.conffiles",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libc-bin.conffiles"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libc-bin.md5sums"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.list",
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libc-bin.list"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.postinst",
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libc-bin.postinst"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.triggers",
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libc-bin.triggers"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>> 2.31)",
+          "libc6 (<< 2.32)"
+        ],
+        "installedSize": 3692,
+        "maintainer": "GNU Libc Maintainers <debian-glibc@lists.debian.org>",
+        "package": "libc-bin",
+        "source": "glibc",
+        "sourceVersion": "",
+        "version": "2.31-13+deb11u3"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libc-bin",
+      "purl": "pkg:deb/debian/libc-bin@2.31-13%2Bdeb11u3?arch=amd64&distro=debian-11.3&upstream=glibc",
+      "type": "deb",
+      "version": "2.31-13+deb11u3"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libc6:libc6:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "322b388f239c4434",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libc6/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+              "path": "/usr/share/doc/libc6/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libc6/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/usr/share/doc/libc6/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc6:amd64.conffiles",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libc6:amd64.conffiles"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc6:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libc6:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libgcc-s1",
+          "libcrypt1"
+        ],
+        "installedSize": 12772,
+        "maintainer": "GNU Libc Maintainers <debian-glibc@lists.debian.org>",
+        "package": "libc6",
+        "source": "glibc",
+        "sourceVersion": "",
+        "version": "2.31-13+deb11u3"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libc6",
+      "purl": "pkg:deb/debian/libc6@2.31-13%2Bdeb11u3?arch=amd64&distro=debian-11.3&upstream=glibc",
+      "type": "deb",
+      "version": "2.31-13+deb11u3"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libdb5.3:libdb5.3:5.3.28\\+dfsg1-0.8:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "1dc1db38c4328638",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libdb5.3/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+              "path": "/usr/share/doc/libdb5.3/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:b3bbc6fbb3f2a0e6a487e953eb8c3cc4bdb6f4150f7f51d20b1e9a3c8ef92d3d"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libdb5.3/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/usr/share/doc/libdb5.3/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libdb5.3:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libdb5.3:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.17)"
+        ],
+        "installedSize": 1818,
+        "maintainer": "Debian Berkeley DB Team <team+bdb@tracker.debian.org>",
+        "package": "libdb5.3",
+        "source": "db5.3",
+        "sourceVersion": "",
+        "version": "5.3.28+dfsg1-0.8"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libdb5.3",
+      "purl": "pkg:deb/debian/libdb5.3@5.3.28%2Bdfsg1-0.8?arch=amd64&distro=debian-11.3&upstream=db5.3",
+      "type": "deb",
+      "version": "5.3.28+dfsg1-0.8"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libfreetype6:libfreetype6:2.10.4\\+dfsg-1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "91e232ae9a029e27",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "Apache-2.0",
+          "type": "declared",
+          "urls": [],
+          "value": "Apache-2.0"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-3-Clause",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-3-Clause"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "FSFAP",
+          "type": "declared",
+          "urls": [],
+          "value": "FSFAP"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "FSFUL",
+          "type": "declared",
+          "urls": [],
+          "value": "FSFUL"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "FSFULLR",
+          "type": "declared",
+          "urls": [],
+          "value": "FSFULLR"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "FTL",
+          "type": "declared",
+          "urls": [],
+          "value": "FTL"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-2.0-only",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-2"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-2.0-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-2+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-3.0-only",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-3"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-3.0-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-3+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "MIT",
+          "type": "declared",
+          "urls": [],
+          "value": "MIT"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "OFL-1.1",
+          "type": "declared",
+          "urls": [],
+          "value": "OFL-1.1"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "OpenGroup-BSD-like"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "Permissive"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "Public-Domain"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libfreetype6/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libfreetype6/copyright"
+            }
+          ],
+          "spdxExpression": "Zlib",
+          "type": "declared",
+          "urls": [],
+          "value": "Zlib"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libfreetype6/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/usr/share/doc/libfreetype6/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libfreetype6:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/libfreetype6:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libbrotli1 (>= 0.6.0)",
+          "libc6 (>= 2.14)",
+          "libpng16-16 (>= 1.6.2-1)",
+          "zlib1g (>= 1:1.1.4)"
+        ],
+        "installedSize": 896,
+        "maintainer": "Hugh McMaster <hugh.mcmaster@outlook.com>",
+        "package": "libfreetype6",
+        "source": "freetype",
+        "sourceVersion": "",
+        "version": "2.10.4+dfsg-1"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libfreetype6",
+      "purl": "pkg:deb/debian/libfreetype6@2.10.4%2Bdfsg-1?arch=amd64&distro=debian-11.3&upstream=freetype",
+      "type": "deb",
+      "version": "2.10.4+dfsg-1"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libgd3:libgd3:2.3.0-2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "71e7b50af6e1343c",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libgd3/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libgd3/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:29107fce48d32f44d4e54448aa53219a19527f0ab6006d16342c9d0950f1d287"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libgd3/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/usr/share/doc/libgd3/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libgd3:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/libgd3:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.29)",
+          "libfontconfig1 (>= 2.12.6)",
+          "libfreetype6 (>= 2.2.1)",
+          "libjpeg62-turbo (>= 1.3.1)",
+          "libpng16-16 (>= 1.6.2-1)",
+          "libtiff5 (>= 4.0.3)",
+          "libwebp6 (>= 0.5.1)",
+          "libxpm4",
+          "zlib1g (>= 1:1.1.4)"
+        ],
+        "installedSize": 463,
+        "maintainer": "GD Team <team+gd@tracker.debian.org>",
+        "package": "libgd3",
+        "source": "libgd2",
+        "sourceVersion": "",
+        "version": "2.3.0-2"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libgd3",
+      "purl": "pkg:deb/debian/libgd3@2.3.0-2?arch=amd64&distro=debian-11.3&upstream=libgd2",
+      "type": "deb",
+      "version": "2.3.0-2"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libgnutls30:libgnutls30:3.7.1-5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "84fda415f029fd72",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libgnutls30/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+              "path": "/usr/share/doc/libgnutls30/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:1934ff9a4bb0ed9238392c228e8c9cca0858b22d8528c2ac6b9ea45129d55330"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libgnutls30/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/usr/share/doc/libgnutls30/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libgnutls30:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libgnutls30:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libgmp10 (>= 2:6.0.0)",
+          "libc6 (>= 2.25)",
+          "libhogweed6 (>= 3.6)",
+          "libidn2-0 (>= 2.0.0)",
+          "libnettle8 (>= 3.7~)",
+          "libp11-kit0 (>= 0.23.18.1)",
+          "libtasn1-6 (>= 4.14)",
+          "libunistring2 (>= 0.9.7)"
+        ],
+        "installedSize": 3142,
+        "maintainer": "Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>",
+        "package": "libgnutls30",
+        "source": "gnutls28",
+        "sourceVersion": "",
+        "version": "3.7.1-5"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libgnutls30",
+      "purl": "pkg:deb/debian/libgnutls30@3.7.1-5?arch=amd64&distro=debian-11.3&upstream=gnutls28",
+      "type": "deb",
+      "version": "3.7.1-5"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libnghttp2-14:libnghttp2-14:1.43.0-1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libnghttp2-14:libnghttp2_14:1.43.0-1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libnghttp2_14:libnghttp2-14:1.43.0-1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libnghttp2_14:libnghttp2_14:1.43.0-1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libnghttp2:libnghttp2-14:1.43.0-1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libnghttp2:libnghttp2_14:1.43.0-1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "b14b9dda81b19a08",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libnghttp2-14/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libnghttp2-14/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-2-Clause",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-2-clause"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libnghttp2-14/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libnghttp2-14/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "Expat"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libnghttp2-14/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libnghttp2-14/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-3.0-only",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-3"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libnghttp2-14/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libnghttp2-14/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-3.0-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-3+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libnghttp2-14/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libnghttp2-14/copyright"
+            }
+          ],
+          "spdxExpression": "MIT",
+          "type": "declared",
+          "urls": [],
+          "value": "MIT"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libnghttp2-14/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libnghttp2-14/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "SIL-OFL-1.1"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libnghttp2-14/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libnghttp2-14/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "all-permissive"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libnghttp2-14/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/usr/share/doc/libnghttp2-14/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libnghttp2-14:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/libnghttp2-14:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.14)"
+        ],
+        "installedSize": 217,
+        "maintainer": "Tomasz Buchert <tomasz@debian.org>",
+        "package": "libnghttp2-14",
+        "source": "nghttp2",
+        "sourceVersion": "",
+        "version": "1.43.0-1"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libnghttp2-14",
+      "purl": "pkg:deb/debian/libnghttp2-14@1.43.0-1?arch=amd64&distro=debian-11.3&upstream=nghttp2",
+      "type": "deb",
+      "version": "1.43.0-1"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libssh2-1:libssh2-1:1.9.0-2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libssh2-1:libssh2_1:1.9.0-2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libssh2_1:libssh2-1:1.9.0-2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libssh2_1:libssh2_1:1.9.0-2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libssh2:libssh2-1:1.9.0-2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libssh2:libssh2_1:1.9.0-2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "7d49c34e322be875",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libssh2-1/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libssh2-1/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD3"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libssh2-1/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/usr/share/doc/libssh2-1/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libssh2-1:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/libssh2-1:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.14)",
+          "libgcrypt20 (>= 1.8.0)",
+          "zlib1g (>= 1:1.1.4)"
+        ],
+        "installedSize": 298,
+        "maintainer": "Nicolas Mora <babelouest@debian.org>",
+        "package": "libssh2-1",
+        "source": "libssh2",
+        "sourceVersion": "",
+        "version": "1.9.0-2"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libssh2-1",
+      "purl": "pkg:deb/debian/libssh2-1@1.9.0-2?arch=amd64&distro=debian-11.3&upstream=libssh2",
+      "type": "deb",
+      "version": "1.9.0-2"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libssl1.1:libssl1.1:1.1.1n-0\\+deb11u2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "077b0f043acfdbe9",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libssl1.1/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+              "path": "/usr/share/doc/libssl1.1/copyright"
+            }
+          ],
+          "spdxExpression": "OpenSSL",
+          "type": "concluded",
+          "urls": [],
+          "value": "OpenSSL"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libssl1.1/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/usr/share/doc/libssl1.1/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "path": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.25)",
+          "debconf (>= 0.5) | debconf-2.0"
+        ],
+        "installedSize": 4120,
+        "maintainer": "Debian OpenSSL Team <pkg-openssl-devel@lists.alioth.debian.org>",
+        "package": "libssl1.1",
+        "source": "openssl",
+        "sourceVersion": "",
+        "version": "1.1.1n-0+deb11u2"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libssl1.1",
+      "purl": "pkg:deb/debian/libssl1.1@1.1.1n-0%2Bdeb11u2?arch=amd64&distro=debian-11.3&upstream=openssl",
+      "type": "deb",
+      "version": "1.1.1n-0+deb11u2"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libtiff5:libtiff5:4.2.0-1\\+deb11u1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "7a2b07918087b720",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libtiff5/copyright",
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libtiff5/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "Hylafax"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libtiff5/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/usr/share/doc/libtiff5/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libtiff5:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/libtiff5:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.29)",
+          "libdeflate0 (>= 1.0)",
+          "libjbig0 (>= 2.0)",
+          "libjpeg62-turbo (>= 1.3.1)",
+          "liblzma5 (>= 5.1.1alpha+20120614)",
+          "libwebp6 (>= 0.5.1)",
+          "libzstd1 (>= 1.4.0)",
+          "zlib1g (>= 1:1.1.4)"
+        ],
+        "installedSize": 676,
+        "maintainer": "Laszlo Boszormenyi (GCS) <gcs@debian.org>",
+        "package": "libtiff5",
+        "source": "tiff",
+        "sourceVersion": "",
+        "version": "4.2.0-1+deb11u1"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libtiff5",
+      "purl": "pkg:deb/debian/libtiff5@4.2.0-1%2Bdeb11u1?arch=amd64&distro=debian-11.3&upstream=tiff",
+      "type": "deb",
+      "version": "4.2.0-1+deb11u1"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libwebp6:libwebp6:0.6.1-2.1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "5f7d14d0304985a7",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libwebp6/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/libwebp6/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-3-Clause",
+          "type": "concluded",
+          "urls": [],
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libwebp6/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/usr/share/doc/libwebp6/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libwebp6:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/libwebp6:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.29)"
+        ],
+        "installedSize": 499,
+        "maintainer": "Jeff Breidenbach <jab@debian.org>",
+        "package": "libwebp6",
+        "source": "libwebp",
+        "sourceVersion": "",
+        "version": "0.6.1-2.1"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libwebp6",
+      "purl": "pkg:deb/debian/libwebp6@0.6.1-2.1?arch=amd64&distro=debian-11.3&upstream=libwebp",
+      "type": "deb",
+      "version": "0.6.1-2.1"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:nginx:nginx:1.21.6-1\\~bullseye:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "0f0191c5a86eca29",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/nginx/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+              "path": "/usr/share/doc/nginx/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-2-Clause",
+          "type": "concluded",
+          "urls": [],
+          "value": "BSD-2-Clause"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/nginx/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/usr/share/doc/nginx/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/nginx.conffiles",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/nginx.conffiles"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/nginx.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/nginx.md5sums"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/nginx.list",
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/nginx.list"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/nginx.postinst",
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/nginx.postinst"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/nginx.postrm",
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/nginx.postrm"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/nginx.preinst",
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/nginx.preinst"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/nginx.prerm",
+          "layerID": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "path": "/var/lib/dpkg/info/nginx.prerm"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.28)",
+          "libcrypt1 (>= 1:4.1.0)",
+          "libpcre2-8-0 (>= 10.22)",
+          "libssl1.1 (>= 1.1.1)",
+          "zlib1g (>= 1:1.1.4)",
+          "lsb-base (>= 3.0-6)",
+          "adduser"
+        ],
+        "installedSize": 3058,
+        "maintainer": "NGINX Packaging <nginx-packaging@f5.com>",
+        "package": "nginx",
+        "provides": [
+          "httpd",
+          "nginx",
+          "nginx-r1.21.6"
+        ],
+        "source": "",
+        "sourceVersion": "",
+        "version": "1.21.6-1~bullseye"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "nginx",
+      "purl": "pkg:deb/debian/nginx@1.21.6-1~bullseye?arch=amd64&distro=debian-11.3",
+      "type": "deb",
+      "version": "1.21.6-1~bullseye"
+    }
+  ],
+  "descriptor": {
+    "name": "syft",
+    "version": "1.58.0"
+  },
+  "distro": {
+    "bugReportURL": "https://bugs.debian.org/",
+    "homeURL": "https://www.debian.org/",
+    "id": "debian",
+    "name": "Debian GNU/Linux",
+    "prettyName": "Debian GNU/Linux 11 (bullseye)",
+    "supportURL": "https://www.debian.org/support",
+    "version": "11 (bullseye)",
+    "versionCodename": "bullseye",
+    "versionID": "11.3"
+  },
+  "schema": {
+    "url": "https://raw.githubusercontent.com/anchore/syft/main/schema/json/schema-16.1.13.json",
+    "version": "16.1.13"
+  },
+  "source": {
+    "id": "25dedae0aceb6b4fe5837a0acbacc6580453717f126a095aa05a3c6fcea14dd4",
+    "metadata": {
+      "architecture": "amd64",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImNvbmZpZyI6eyJIb3N0bmFtZSI6IiIsIkRvbWFpbm5hbWUiOiIiLCJVc2VyIjoiIiwiQXR0YWNoU3RkaW4iOmZhbHNlLCJBdHRhY2hTdGRvdXQiOmZhbHNlLCJBdHRhY2hTdGRlcnIiOmZhbHNlLCJFeHBvc2VkUG9ydHMiOnsiODAvdGNwIjp7fX0sIlR0eSI6ZmFsc2UsIk9wZW5TdGRpbiI6ZmFsc2UsIlN0ZGluT25jZSI6ZmFsc2UsIkVudiI6WyJQQVRIPS91c3IvbG9jYWwvc2JpbjovdXNyL2xvY2FsL2JpbjovdXNyL3NiaW46L3Vzci9iaW46L3NiaW46L2JpbiIsIk5HSU5YX1ZFUlNJT049MS4yMS42IiwiTkpTX1ZFUlNJT049MC43LjMiLCJQS0dfUkVMRUFTRT0xfmJ1bGxzZXllIl0sIkNtZCI6WyJuZ2lueCIsIi1nIiwiZGFlbW9uIG9mZjsiXSwiSW1hZ2UiOiJzaGEyNTY6ODRhMmUyNzMwMzIwMDQyMmRlYjg5YWU1MzhkYmJjNDQyYWMwZmZhNzJjN2JlNGQ2ZjFkM2I0YmQzMmRjZDQ1MSIsIlZvbHVtZXMiOm51bGwsIldvcmtpbmdEaXIiOiIiLCJFbnRyeXBvaW50IjpbIi9kb2NrZXItZW50cnlwb2ludC5zaCJdLCJPbkJ1aWxkIjpudWxsLCJMYWJlbHMiOnsibWFpbnRhaW5lciI6Ik5HSU5YIERvY2tlciBNYWludGFpbmVycyBcdTAwM2Nkb2NrZXItbWFpbnRAbmdpbnguY29tXHUwMDNlIn0sIlN0b3BTaWduYWwiOiJTSUdRVUlUIn0sImNvbnRhaW5lciI6IjBhNzAyYmVjN2QyY2ViOTM1YzY1MDFhZTNkZmMxYWI4NTBmOWVhNDZiOTI5NmViMTMyM2IyYjgyNjU5NWY5NTQiLCJjb250YWluZXJfY29uZmlnIjp7Ikhvc3RuYW1lIjoiMGE3MDJiZWM3ZDJjIiwiRG9tYWlubmFtZSI6IiIsIlVzZXIiOiIiLCJBdHRhY2hTdGRpbiI6ZmFsc2UsIkF0dGFjaFN0ZG91dCI6ZmFsc2UsIkF0dGFjaFN0ZGVyciI6ZmFsc2UsIkV4cG9zZWRQb3J0cyI6eyI4MC90Y3AiOnt9fSwiVHR5IjpmYWxzZSwiT3BlblN0ZGluIjpmYWxzZSwiU3RkaW5PbmNlIjpmYWxzZSwiRW52IjpbIlBBVEg9L3Vzci9sb2NhbC9zYmluOi91c3IvbG9jYWwvYmluOi91c3Ivc2JpbjovdXNyL2Jpbjovc2JpbjovYmluIiwiTkdJTlhfVkVSU0lPTj0xLjIxLjYiLCJOSlNfVkVSU0lPTj0wLjcuMyIsIlBLR19SRUxFQVNFPTF+YnVsbHNleWUiXSwiQ21kIjpbIi9iaW4vc2giLCItYyIsIiMobm9wKSAiLCJDTUQgW1wibmdpbnhcIiBcIi1nXCIgXCJkYWVtb24gb2ZmO1wiXSJdLCJJbWFnZSI6InNoYTI1Njo4NGEyZTI3MzAzMjAwNDIyZGViODlhZTUzOGRiYmM0NDJhYzBmZmE3MmM3YmU0ZDZmMWQzYjRiZDMyZGNkNDUxIiwiVm9sdW1lcyI6bnVsbCwiV29ya2luZ0RpciI6IiIsIkVudHJ5cG9pbnQiOlsiL2RvY2tlci1lbnRyeXBvaW50LnNoIl0sIk9uQnVpbGQiOm51bGwsIkxhYmVscyI6eyJtYWludGFpbmVyIjoiTkdJTlggRG9ja2VyIE1haW50YWluZXJzIFx1MDAzY2RvY2tlci1tYWludEBuZ2lueC5jb21cdTAwM2UifSwiU3RvcFNpZ25hbCI6IlNJR1FVSVQifSwiY3JlYXRlZCI6IjIwMjItMDUtMjhUMDU6NDE6MDMuMjI4OTQ2ODQ1WiIsImRvY2tlcl92ZXJzaW9uIjoiMjAuMTAuMTIiLCJoaXN0b3J5IjpbeyJjcmVhdGVkIjoiMjAyMi0wNS0yOFQwMToyMDoyMy4xNDE0MjU0NloiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgQUREIGZpbGU6MTM0ZjI1YWVjOGFkZjgzY2I5NDBiYTA3M2EzNDA5Y2E4NWRiYjVhZTU5MmI3MDRmOTUxOTNlN2QyNTM5YTNiYyBpbiAvICJ9LHsiY3JlYXRlZCI6IjIwMjItMDUtMjhUMDE6MjA6MjMuNTE3OTI3MzA2WiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSAgQ01EIFtcImJhc2hcIl0iLCJlbXB0eV9sYXllciI6dHJ1ZX0seyJjcmVhdGVkIjoiMjAyMi0wNS0yOFQwNTo0MDo0My44NjcyNzg5NjlaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApICBMQUJFTCBtYWludGFpbmVyPU5HSU5YIERvY2tlciBNYWludGFpbmVycyBcdTAwM2Nkb2NrZXItbWFpbnRAbmdpbnguY29tXHUwMDNlIiwiZW1wdHlfbGF5ZXIiOnRydWV9LHsiY3JlYXRlZCI6IjIwMjItMDUtMjhUMDU6NDA6NDMuOTY4NjQwNjc3WiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSAgRU5WIE5HSU5YX1ZFUlNJT049MS4yMS42IiwiZW1wdHlfbGF5ZXIiOnRydWV9LHsiY3JlYXRlZCI6IjIwMjItMDUtMjhUMDU6NDA6NDQuMDY5ODYxMzY1WiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSAgRU5WIE5KU19WRVJTSU9OPTAuNy4zIiwiZW1wdHlfbGF5ZXIiOnRydWV9LHsiY3JlYXRlZCI6IjIwMjItMDUtMjhUMDU6NDA6NDQuMTY3MDcxNzJaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApICBFTlYgUEtHX1JFTEVBU0U9MX5idWxsc2V5ZSIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTA1LTI4VDA1OjQxOjAyLjI5MjA2ODIwNFoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyBzZXQgLXggICAgIFx1MDAyNlx1MDAyNiBhZGRncm91cCAtLXN5c3RlbSAtLWdpZCAxMDEgbmdpbnggICAgIFx1MDAyNlx1MDAyNiBhZGR1c2VyIC0tc3lzdGVtIC0tZGlzYWJsZWQtbG9naW4gLS1pbmdyb3VwIG5naW54IC0tbm8tY3JlYXRlLWhvbWUgLS1ob21lIC9ub25leGlzdGVudCAtLWdlY29zIFwibmdpbnggdXNlclwiIC0tc2hlbGwgL2Jpbi9mYWxzZSAtLXVpZCAxMDEgbmdpbnggICAgIFx1MDAyNlx1MDAyNiBhcHQtZ2V0IHVwZGF0ZSAgICAgXHUwMDI2XHUwMDI2IGFwdC1nZXQgaW5zdGFsbCAtLW5vLWluc3RhbGwtcmVjb21tZW5kcyAtLW5vLWluc3RhbGwtc3VnZ2VzdHMgLXkgZ251cGcxIGNhLWNlcnRpZmljYXRlcyAgICAgXHUwMDI2XHUwMDI2ICAgICBOR0lOWF9HUEdLRVk9NTczQkZENkIzRDhGQkM2NDEwNzlBNkFCQUJGNUJEODI3QkQ5QkY2MjsgICAgIGZvdW5kPScnOyAgICAgZm9yIHNlcnZlciBpbiAgICAgICAgIGhrcDovL2tleXNlcnZlci51YnVudHUuY29tOjgwICAgICAgICAgcGdwLm1pdC5lZHUgICAgIDsgZG8gICAgICAgICBlY2hvIFwiRmV0Y2hpbmcgR1BHIGtleSAkTkdJTlhfR1BHS0VZIGZyb20gJHNlcnZlclwiOyAgICAgICAgIGFwdC1rZXkgYWR2IC0ta2V5c2VydmVyIFwiJHNlcnZlclwiIC0ta2V5c2VydmVyLW9wdGlvbnMgdGltZW91dD0xMCAtLXJlY3Yta2V5cyBcIiROR0lOWF9HUEdLRVlcIiBcdTAwMjZcdTAwMjYgZm91bmQ9eWVzIFx1MDAyNlx1MDAyNiBicmVhazsgICAgIGRvbmU7ICAgICB0ZXN0IC16IFwiJGZvdW5kXCIgXHUwMDI2XHUwMDI2IGVjaG8gXHUwMDNlXHUwMDI2MiBcImVycm9yOiBmYWlsZWQgdG8gZmV0Y2ggR1BHIGtleSAkTkdJTlhfR1BHS0VZXCIgXHUwMDI2XHUwMDI2IGV4aXQgMTsgICAgIGFwdC1nZXQgcmVtb3ZlIC0tcHVyZ2UgLS1hdXRvLXJlbW92ZSAteSBnbnVwZzEgXHUwMDI2XHUwMDI2IHJtIC1yZiAvdmFyL2xpYi9hcHQvbGlzdHMvKiAgICAgXHUwMDI2XHUwMDI2IGRwa2dBcmNoPVwiJChkcGtnIC0tcHJpbnQtYXJjaGl0ZWN0dXJlKVwiICAgICBcdTAwMjZcdTAwMjYgbmdpbnhQYWNrYWdlcz1cIiAgICAgICAgIG5naW54PSR7TkdJTlhfVkVSU0lPTn0tJHtQS0dfUkVMRUFTRX0gICAgICAgICBuZ2lueC1tb2R1bGUteHNsdD0ke05HSU5YX1ZFUlNJT059LSR7UEtHX1JFTEVBU0V9ICAgICAgICAgbmdpbngtbW9kdWxlLWdlb2lwPSR7TkdJTlhfVkVSU0lPTn0tJHtQS0dfUkVMRUFTRX0gICAgICAgICBuZ2lueC1tb2R1bGUtaW1hZ2UtZmlsdGVyPSR7TkdJTlhfVkVSU0lPTn0tJHtQS0dfUkVMRUFTRX0gICAgICAgICBuZ2lueC1tb2R1bGUtbmpzPSR7TkdJTlhfVkVSU0lPTn0rJHtOSlNfVkVSU0lPTn0tJHtQS0dfUkVMRUFTRX0gICAgIFwiICAgICBcdTAwMjZcdTAwMjYgY2FzZSBcIiRkcGtnQXJjaFwiIGluICAgICAgICAgYW1kNjR8YXJtNjQpICAgICAgICAgICAgIGVjaG8gXCJkZWIgaHR0cHM6Ly9uZ2lueC5vcmcvcGFja2FnZXMvbWFpbmxpbmUvZGViaWFuLyBidWxsc2V5ZSBuZ2lueFwiIFx1MDAzZVx1MDAzZSAvZXRjL2FwdC9zb3VyY2VzLmxpc3QuZC9uZ2lueC5saXN0ICAgICAgICAgICAgIFx1MDAyNlx1MDAyNiBhcHQtZ2V0IHVwZGF0ZSAgICAgICAgICAgICA7OyAgICAgICAgICopICAgICAgICAgICAgIGVjaG8gXCJkZWItc3JjIGh0dHBzOi8vbmdpbngub3JnL3BhY2thZ2VzL21haW5saW5lL2RlYmlhbi8gYnVsbHNleWUgbmdpbnhcIiBcdTAwM2VcdTAwM2UgL2V0Yy9hcHQvc291cmNlcy5saXN0LmQvbmdpbngubGlzdCAgICAgICAgICAgICAgICAgICAgICAgICBcdTAwMjZcdTAwMjYgdGVtcERpcj1cIiQobWt0ZW1wIC1kKVwiICAgICAgICAgICAgIFx1MDAyNlx1MDAyNiBjaG1vZCA3NzcgXCIkdGVtcERpclwiICAgICAgICAgICAgICAgICAgICAgICAgIFx1MDAyNlx1MDAyNiBzYXZlZEFwdE1hcms9XCIkKGFwdC1tYXJrIHNob3dtYW51YWwpXCIgICAgICAgICAgICAgICAgICAgICAgICAgXHUwMDI2XHUwMDI2IGFwdC1nZXQgdXBkYXRlICAgICAgICAgICAgIFx1MDAyNlx1MDAyNiBhcHQtZ2V0IGJ1aWxkLWRlcCAteSAkbmdpbnhQYWNrYWdlcyAgICAgICAgICAgICBcdTAwMjZcdTAwMjYgKCAgICAgICAgICAgICAgICAgY2QgXCIkdGVtcERpclwiICAgICAgICAgICAgICAgICBcdTAwMjZcdTAwMjYgREVCX0JVSUxEX09QVElPTlM9XCJub2NoZWNrIHBhcmFsbGVsPSQobnByb2MpXCIgICAgICAgICAgICAgICAgICAgICBhcHQtZ2V0IHNvdXJjZSAtLWNvbXBpbGUgJG5naW54UGFja2FnZXMgICAgICAgICAgICAgKSAgICAgICAgICAgICAgICAgICAgICAgICBcdTAwMjZcdTAwMjYgYXB0LW1hcmsgc2hvd21hbnVhbCB8IHhhcmdzIGFwdC1tYXJrIGF1dG8gXHUwMDNlIC9kZXYvbnVsbCAgICAgICAgICAgICBcdTAwMjZcdTAwMjYgeyBbIC16IFwiJHNhdmVkQXB0TWFya1wiIF0gfHwgYXB0LW1hcmsgbWFudWFsICRzYXZlZEFwdE1hcms7IH0gICAgICAgICAgICAgICAgICAgICAgICAgXHUwMDI2XHUwMDI2IGxzIC1sQUZoIFwiJHRlbXBEaXJcIiAgICAgICAgICAgICBcdTAwMjZcdTAwMjYgKCBjZCBcIiR0ZW1wRGlyXCIgXHUwMDI2XHUwMDI2IGRwa2ctc2NhbnBhY2thZ2VzIC4gXHUwMDNlIFBhY2thZ2VzICkgICAgICAgICAgICAgXHUwMDI2XHUwMDI2IGdyZXAgJ15QYWNrYWdlOiAnIFwiJHRlbXBEaXIvUGFja2FnZXNcIiAgICAgICAgICAgICBcdTAwMjZcdTAwMjYgZWNobyBcImRlYiBbIHRydXN0ZWQ9eWVzIF0gZmlsZTovLyR0ZW1wRGlyIC4vXCIgXHUwMDNlIC9ldGMvYXB0L3NvdXJjZXMubGlzdC5kL3RlbXAubGlzdCAgICAgICAgICAgICBcdTAwMjZcdTAwMjYgYXB0LWdldCAtbyBBY3F1aXJlOjpHemlwSW5kZXhlcz1mYWxzZSB1cGRhdGUgICAgICAgICAgICAgOzsgICAgIGVzYWMgICAgICAgICBcdTAwMjZcdTAwMjYgYXB0LWdldCBpbnN0YWxsIC0tbm8taW5zdGFsbC1yZWNvbW1lbmRzIC0tbm8taW5zdGFsbC1zdWdnZXN0cyAteSAgICAgICAgICAgICAgICAgICAgICAgICAkbmdpbnhQYWNrYWdlcyAgICAgICAgICAgICAgICAgICAgICAgICBnZXR0ZXh0LWJhc2UgICAgICAgICAgICAgICAgICAgICAgICAgY3VybCAgICAgXHUwMDI2XHUwMDI2IGFwdC1nZXQgcmVtb3ZlIC0tcHVyZ2UgLS1hdXRvLXJlbW92ZSAteSBcdTAwMjZcdTAwMjYgcm0gLXJmIC92YXIvbGliL2FwdC9saXN0cy8qIC9ldGMvYXB0L3NvdXJjZXMubGlzdC5kL25naW54Lmxpc3QgICAgICAgICBcdTAwMjZcdTAwMjYgaWYgWyAtbiBcIiR0ZW1wRGlyXCIgXTsgdGhlbiAgICAgICAgIGFwdC1nZXQgcHVyZ2UgLXkgLS1hdXRvLXJlbW92ZSAgICAgICAgIFx1MDAyNlx1MDAyNiBybSAtcmYgXCIkdGVtcERpclwiIC9ldGMvYXB0L3NvdXJjZXMubGlzdC5kL3RlbXAubGlzdDsgICAgIGZpICAgICBcdTAwMjZcdTAwMjYgbG4gLXNmIC9kZXYvc3Rkb3V0IC92YXIvbG9nL25naW54L2FjY2Vzcy5sb2cgICAgIFx1MDAyNlx1MDAyNiBsbiAtc2YgL2Rldi9zdGRlcnIgL3Zhci9sb2cvbmdpbngvZXJyb3IubG9nICAgICBcdTAwMjZcdTAwMjYgbWtkaXIgL2RvY2tlci1lbnRyeXBvaW50LmQifSx7ImNyZWF0ZWQiOiIyMDIyLTA1LTI4VDA1OjQxOjAyLjUyMTMyMTE3MVoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgQ09QWSBmaWxlOjY1NTA0ZjcxZjU4NTVjYTAxN2ZiNjRkNTAyY2U4NzNhMzFiMmUwZGVjZDc1Mjk3YThmYjBhMjg3Zjk3YWNmOTIgaW4gLyAifSx7ImNyZWF0ZWQiOiIyMDIyLTA1LTI4VDA1OjQxOjAyLjYyODMzMDc1OVoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgQ09QWSBmaWxlOjBiODY2ZmYzZmMxZWY1YjAzYzRlNmM4YzUxM2FlMDE0ZjY5MWZiMDVkNTMwMjU3ZGZmZmQwNzAzNWMxYjc1ZGEgaW4gL2RvY2tlci1lbnRyeXBvaW50LmQgIn0seyJjcmVhdGVkIjoiMjAyMi0wNS0yOFQwNTo0MTowMi43MzQ3OTAyNjFaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApIENPUFkgZmlsZTowZmQ1ZmNhMzMwZGNkNmE3ZGUyOTc0MzVlMzJhZjYzNGYyOWY3MTMyZWQwNTUwZDM0MmNhZDlmZDIwMTU4MjU4IGluIC9kb2NrZXItZW50cnlwb2ludC5kICJ9LHsiY3JlYXRlZCI6IjIwMjItMDUtMjhUMDU6NDE6MDIuODQyMDU0MTM5WiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSBDT1BZIGZpbGU6MDlhMjE0YTNlMDdjOTE5YWYyZmIyZDdjNzQ5Y2NiYzQ0NmI4YzEwZWIyMTczNjZlNWE2NTY0MGVlOWVkY2MyNSBpbiAvZG9ja2VyLWVudHJ5cG9pbnQuZCAifSx7ImNyZWF0ZWQiOiIyMDIyLTA1LTI4VDA1OjQxOjAyLjkzNDk2MjUzN1oiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOVFJZUE9JTlQgW1wiL2RvY2tlci1lbnRyeXBvaW50LnNoXCJdIiwiZW1wdHlfbGF5ZXIiOnRydWV9LHsiY3JlYXRlZCI6IjIwMjItMDUtMjhUMDU6NDE6MDMuMDMyNzA4NDU3WiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSAgRVhQT1NFIDgwIiwiZW1wdHlfbGF5ZXIiOnRydWV9LHsiY3JlYXRlZCI6IjIwMjItMDUtMjhUMDU6NDE6MDMuMTI5OTIwNjg4WiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSAgU1RPUFNJR05BTCBTSUdRVUlUIiwiZW1wdHlfbGF5ZXIiOnRydWV9LHsiY3JlYXRlZCI6IjIwMjItMDUtMjhUMDU6NDE6MDMuMjI4OTQ2ODQ1WiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSAgQ01EIFtcIm5naW54XCIgXCItZ1wiIFwiZGFlbW9uIG9mZjtcIl0iLCJlbXB0eV9sYXllciI6dHJ1ZX1dLCJvcyI6ImxpbnV4Iiwicm9vdGZzIjp7InR5cGUiOiJsYXllcnMiLCJkaWZmX2lkcyI6WyJzaGEyNTY6YWQ2NTYyNzA0ZjM3NTlmYjUwZjBkM2RlNWY4MGEzOGY2NWE4NWU3MDliNzdmZDI0NDkxMjUzOTkwZjMwYjZiZSIsInNoYTI1Njo1ODM1NGFiZTVmMGU5ZThjZjM4NDlhNjk3Y2Q4NmJmZWZiODQ0OGI5ZGViNzRlM2QxM2FhM2U0Yzk4ZGQzNjY1Iiwic2hhMjU2OjUzYWU4MTE5OGI2NDFmMjkxMWRmYzQ2OTMxM2VkZGUyZmU2OTBiZjIzMGVmYWE4MjNhNGFhODM2ZDA4MzM2ZTAiLCJzaGEyNTY6NTdkM2ZjODhjYjNmOTVmZTNkYWFjODU5MWRhYmUxYzE2MWFmMGZjZmQ0Y2YwOTlhYTNmOTk0Yzg4OGFjNzg3NyIsInNoYTI1Njo3NDdiN2E1NjcwNzFkZGI4MjJhMDcyYzRkYWRjMmVmNTBlZjZkMWJmMzVjZTQ3N2U5YTU1OWYxZGYxYjdjNTcxIiwic2hhMjU2OjMzZTNkZjQ2NmUxMTI1NDk1NGJhM2IwNjMwMWM5M2MwNjZhMWY2OTllMmRkZDgwZjAyMTQzNDAyMzZkNTc5MzUiXX19",
+      "imageID": "sha256:0e901e68141fd02f237cf63eb842529f8a9500636a9419e3cf4fb986b8fe3d5d",
+      "imageSize": 141502560,
+      "labels": {
+        "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
+      },
+      "layers": [
+        {
+          "digest": "sha256:ad6562704f3759fb50f0d3de5f80a38f65a85e709b77fd24491253990f30b6be",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 80402848
+        },
+        {
+          "digest": "sha256:58354abe5f0e9e8cf3849a697cd86bfefb8448b9deb74e3d13aa3e4c98dd3665",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 61090899
+        },
+        {
+          "digest": "sha256:53ae81198b641f2911dfc469313edde2fe690bf230efaa823a4aa836d08336e0",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 1202
+        },
+        {
+          "digest": "sha256:57d3fc88cb3f95fe3daac8591dabe1c161af0fcfd4cf099aa3f994c888ac7877",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 1961
+        },
+        {
+          "digest": "sha256:747b7a567071ddb822a072c4dadc2ef50ef6d1bf35ce477e9a559f1df1b7c571",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 1037
+        },
+        {
+          "digest": "sha256:33e3df466e11254954ba3b06301c93c066a1f699e2ddd80f0214340236d57935",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 4613
+        }
+      ],
+      "manifest": "ewogICAic2NoZW1hVmVyc2lvbiI6IDIsCiAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5kaXN0cmlidXRpb24ubWFuaWZlc3QudjIranNvbiIsCiAgICJjb25maWciOiB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5jb250YWluZXIuaW1hZ2UudjEranNvbiIsCiAgICAgICJzaXplIjogNzY1NiwKICAgICAgImRpZ2VzdCI6ICJzaGEyNTY6MGU5MDFlNjgxNDFmZDAyZjIzN2NmNjNlYjg0MjUyOWY4YTk1MDA2MzZhOTQxOWUzY2Y0ZmI5ODZiOGZlM2Q1ZCIKICAgfSwKICAgImxheWVycyI6IFsKICAgICAgewogICAgICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLAogICAgICAgICAic2l6ZSI6IDMxMzc5Mjc2LAogICAgICAgICAiZGlnZXN0IjogInNoYTI1Njo0MmMwNzdjMTA3OTBkNTFiNmY3NWM0ZWI4OTVjYmQ0ZGEzNzU1OGY3MjE1YjM5Y2JmNjRjNDZiMjg4Zjg5YmRhIgogICAgICB9LAogICAgICB7CiAgICAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsCiAgICAgICAgICJzaXplIjogMjUzNTI4MTgsCiAgICAgICAgICJkaWdlc3QiOiAic2hhMjU2OjYyYzcwZjM3NmY2YTk3YjFiMWY5NzAxMDA1ODNiMDE3NDBlZTRkMGYxMzA1MjI2ODgwZDdmMTYyNGU0MjViOWIiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAgIm1lZGlhVHlwZSI6ICJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwKICAgICAgICAgInNpemUiOiA2MDEsCiAgICAgICAgICJkaWdlc3QiOiAic2hhMjU2OjkxNWNjOWJkNzljMjI2MmMzMjJmYjUzNmFiNTZmMTllNTUxZTcxMDQ0YWEyZjgwYWI5NjRjYjE1ZWE1ZTNlZDQiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAgIm1lZGlhVHlwZSI6ICJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwKICAgICAgICAgInNpemUiOiA4OTMsCiAgICAgICAgICJkaWdlc3QiOiAic2hhMjU2Ojc1YTk2M2U5NGRlMDRmZTU2ZGRhOWQzZTMyMzViZGRiYjM0ZWE0N2Q4ZjQyNmFjZWJmMjYwYWMyNGVmOTFmODEiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAgIm1lZGlhVHlwZSI6ICJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwKICAgICAgICAgInNpemUiOiA2NjcsCiAgICAgICAgICJkaWdlc3QiOiAic2hhMjU2OjdiMWZhYjY4NGQ3MGExMzg5ODdkMTUzOTQzNGVhYTFkNDZmNWUxYjA3Y2M4ZWUzNjNjYjMxZDI1MWUwNDgxODciCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAgIm1lZGlhVHlwZSI6ICJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwKICAgICAgICAgInNpemUiOiAxMzk2LAogICAgICAgICAiZGlnZXN0IjogInNoYTI1NjpkYjI0ZDA2ZDVhZjQxYTU2YWI1ZTU3OWFkMjZjNzFiN2MwZTM1YzZiMTFmZDM2MDE1Y2I1ZTk4ZGY4ODFkMDI1IgogICAgICB9CiAgIF0KfQ==",
+      "manifestDigest": "sha256:25dedae0aceb6b4fe5837a0acbacc6580453717f126a095aa05a3c6fcea14dd4",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "os": "linux",
+      "repoDigests": [
+        "index.docker.io/library/nginx@sha256:2bcabc23b45489fb0885d69a06ba1d648aeda973fae7bb981bafbb884165e514"
+      ],
+      "tags": [],
+      "userInput": "nginx:1.21.6"
+    },
+    "name": "nginx",
+    "type": "image",
+    "version": "1.21.6"
+  }
+}

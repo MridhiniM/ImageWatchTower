@@ -29,3 +29,26 @@ make tools   # pinned Syft and Grype into .tools/bin, checksums verified
 make check   # lint, type check, unit tests
 make help    # all targets
 ```
+
+## Scan one image (no database, no Docker daemon needed)
+
+```bash
+export PATH="$PWD/.tools/bin:$PATH"
+uv run imgwatch scan nginx:1.21.6                       # linux/amd64 by default
+uv run imgwatch scan nginx:1.21.6 --platform linux/arm64
+uv run imgwatch scan nginx:1.21.6 --fail-on critical    # exit 1 if any Critical
+```
+
+The image is pulled straight from its registry. The first run downloads the
+vulnerability database to `~/.cache/imgwatch/grype-db` (set `IMGWATCH_GRYPE_DB_DIR`
+to change it).
+
+| Exit | Meaning |
+|---|---|
+| 0 | Scan succeeded (zero or more findings) |
+| 1 | Scan succeeded and `--fail-on` was reached |
+| 2 | Usage error or invalid image name |
+| 3 | Scan failed: image not found, network, timeout, tool error |
+| 4 | Vulnerability database outdated or could not be updated |
+
+A failed scan never prints a findings table and never exits 0 or 1.
