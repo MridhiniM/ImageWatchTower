@@ -1,0 +1,49 @@
+{
+  "capture_log": [
+    "image: nginx:1.21.6",
+    "platform: linux/amd64",
+    "captured_at_utc: 2026-12-26T15:51:31Z",
+    "syft: 1.58.0",
+    "grype: 0.124.0",
+    "",
+    "Schema:    v6.1.11",
+    "Built:     2026-12-26T06:18:44Z",
+    "From:      https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-23T00:18:54Z_1798265924.tar.zst?checksum=sha256%3A55aae19139e6bdd08776f0807ac9e1bfa42e316e2e54791e0ad03601f3b992fb",
+    "Status:    valid"
+  ],
+  "dropped": [
+    "syft: top-level 'files'",
+    "syft: artifacts not referenced by a kept Grype match",
+    "syft: 'metadata.files' inside each kept artifact",
+    "syft: artifactRelationships unless both ends are kept artifacts",
+    "grype: matches not selected (see selection)",
+    "syft and grype: 'descriptor.configuration' (echoes local paths)",
+    "grype: 'descriptor.db.status.path' and the capture log's 'Path:' line (local path)"
+  ],
+  "grype_db": {
+    "built": "2026-12-26T06:18:44Z",
+    "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-23T00:18:54Z_1798265924.tar.zst?checksum=sha256%3A55aae19139e6bdd08776f0807ac9e1bfa42e316e2e54791e0ad03601f3b992fb",
+    "schemaVersion": "v6.1.11",
+    "valid": true
+  },
+  "grype_version": "0.124.0",
+  "image": "nginx:1.21.6",
+  "index_digest_repo_digests": [
+    "index.docker.io/library/nginx@sha256:2bcabc23b45489fb0885d69a06ba1d648aeda973fae7bb981bafbb884165e514"
+  ],
+  "kept_counts": {
+    "grype_matches": 20,
+    "syft_artifacts": 13
+  },
+  "note": "Real scanner output, trimmed. Not simulated.",
+  "platform": "linux/amd64",
+  "platform_manifest_digest": "sha256:25dedae0aceb6b4fe5837a0acbacc6580453717f126a095aa05a3c6fcea14dd4",
+  "raw_counts": {
+    "grype_matches": 792,
+    "syft_artifacts": 143
+  },
+  "selection": "all known-exploited matches; plus, for each severity, the highest-risk match per fix state; plus every match with no EPSS. Ties broken by vulnerability id, package.",
+  "syft_version": "1.58.0",
+  "trim_command": "uv run python scripts/trim_fixtures.py tests/fixtures/raw/nginx-1.21.6-linux-amd64",
+  "trimmed_at_utc": "2026-12-26T16:08:29Z"
+}
