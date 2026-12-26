@@ -200,7 +200,7 @@ Use SQLAlchemy 2 and Alembic. Index `findings(image_id, resolved_at)` and `event
 ImageWatchTower/
 ├── CLAUDE.md  README.md  SPEC.md  Makefile
 ├── src/imgwatch/        cli.py config.py discovery.py sbom.py scanner.py
-│                        compare.py policy.py notify.py models.py api/
+│                        compare.py policy.py notify.py models.py proc.py api/
 ├── migrations/
 ├── tests/               unit/ integration/ fixtures/
 ├── docker/Dockerfile    multi-stage, targets: api, scanner
@@ -359,6 +359,8 @@ GRYPE_DB_CACHE_DIR="$PWD/.frozen-db" grype db status
 For the "Monday" scan, use the frozen directory with `GRYPE_DB_AUTO_UPDATE=false` and `GRYPE_DB_VALIDATE_AGE=false`. For "Friday", use the normal cache. Same image, same SBOM, same Grype version, so every difference comes from the database. Git-ignore the folder and keep a backup copy.
 
 **The frozen DB is only readable by the Grype that created it.** A newer Grype can require a newer DB schema and refuse the old file. So the Grype version pinned when the DB is frozen stays pinned until demo day, and the backup archive (`make frozen-db-archive`) includes the exact Grype binary next to the DB. Relaxing the age check is allowed **only** in this demo path.
+
+**Reading the frozen DB (build in M2).** Normal scans refuse any DB directory inside `.frozen-db` (M1 guard). M2 adds one explicit, demo-only option to read it (for example `--frozen-db PATH`). It is the only code path that sets `GRYPE_DB_AUTO_UPDATE=false` and `GRYPE_DB_VALIDATE_AGE=false`. It prints a clear "FROZEN DEMO DATABASE, built <date>" banner in CLI output, and scans made with it are labelled as such in the database and the dashboard.
 
 *Fallback* if the two databases show no interesting change: run the baseline with a Grype ignore rule hiding one real CVE, then remove the rule. Store it as `simulated=true`, show a badge on the dashboard, and **say out loud that it is simulated**.
 
