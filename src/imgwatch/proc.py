@@ -8,7 +8,7 @@ passed to a shell.
 import os
 import re
 import subprocess
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -18,6 +18,22 @@ EXIT_FINDINGS = 1  # scan succeeded and --fail-on threshold was reached
 EXIT_USAGE = 2  # bad arguments, invalid image name, bad configuration
 EXIT_SCAN_FAILED = 3  # image not found, network, timeout, tool crash, bad tool output
 EXIT_DB = 4  # vulnerability DB outdated, missing or could not be updated
+EXIT_STATE_DB = 5  # state database (Postgres) unavailable
+EXIT_ALERT = 6  # results saved, but the alert could not be sent (retried next run)
+
+# When several things go wrong in one run, the most fundamental wins (SPEC section 7).
+EXIT_PRECEDENCE = (EXIT_USAGE, EXIT_STATE_DB, EXIT_DB, EXIT_SCAN_FAILED, EXIT_ALERT)
+
+
+def worst_exit(codes: Iterable[int]) -> int:
+    seen = set(codes)
+    for code in EXIT_PRECEDENCE:
+        if code in seen:
+            return code
+    if seen - {EXIT_OK}:
+        raise ValueError(f"no precedence defined for exit codes {sorted(seen)}")
+    return EXIT_OK
+
 
 # Environment variables passed through to the tools. Everything else, including any
 # inherited GRYPE_* or SYFT_* setting, is dropped.
@@ -71,7 +87,19 @@ class BadToolOutput(ScanFailed):
 
 
 class DatabaseError(ImgwatchError):
+    """The vulnerability DB (Grype)."""
+
     exit_code = EXIT_DB
+
+
+class StateDatabaseError(ImgwatchError):
+    """The state database (Postgres)."""
+
+    exit_code = EXIT_STATE_DB
+
+
+class AlertFailed(ImgwatchError):
+    exit_code = EXIT_ALERT
 
 
 @dataclass(frozen=True)

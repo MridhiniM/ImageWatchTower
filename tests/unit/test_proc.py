@@ -3,7 +3,15 @@ from pathlib import Path
 
 import pytest
 
-from imgwatch.proc import ToolNotFound, ToolTimeout, clean_env, error_summary, printable, run
+from imgwatch.proc import (
+    ToolNotFound,
+    ToolTimeout,
+    clean_env,
+    error_summary,
+    printable,
+    run,
+    worst_exit,
+)
 
 
 def test_clean_env_keeps_only_safe_variables() -> None:
@@ -54,3 +62,26 @@ def test_error_summary_prefers_registry_reason() -> None:
         "  - oci-model: second reason\n"
     )
     assert error_summary(stderr) == "oci-registry: first reason"
+
+
+@pytest.mark.parametrize(
+    ("codes", "expected"),
+    [
+        ([], 0),
+        ([0, 0], 0),
+        ([6], 6),
+        ([3, 6], 3),  # a failed image beats a failed alert
+        ([6, 3, 3], 3),
+        ([4, 3], 4),  # outdated vulnerability DB beats a failed image
+        ([3, 4, 6], 4),
+        ([5, 4, 3, 6], 5),  # broken state database beats everything but usage
+        ([2, 5], 2),
+    ],
+)
+def test_worst_exit_precedence(codes: list[int], expected: int) -> None:
+    assert worst_exit(codes) == expected
+
+
+def test_worst_exit_rejects_unknown_codes() -> None:
+    with pytest.raises(ValueError):
+        worst_exit([7])
