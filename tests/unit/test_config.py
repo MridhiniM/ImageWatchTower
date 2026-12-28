@@ -1,8 +1,16 @@
+import hashlib
 from pathlib import Path
 
 import pytest
 
-from imgwatch.config import assert_not_frozen, default_db_dir, load_settings
+from imgwatch.config import (
+    Settings,
+    assert_not_frozen,
+    default_db_dir,
+    frozen_settings,
+    load_settings,
+    load_watchlist,
+)
 from imgwatch.proc import InvalidInput, ToolNotFound
 
 
@@ -50,3 +58,65 @@ def test_load_settings_reports_missing_tool(tmp_path: Path) -> None:
     env = {"IMGWATCH_GRYPE_DB_DIR": str(tmp_path), "PATH": str(tmp_path)}
     with pytest.raises(ToolNotFound, match="syft not found"):
         load_settings(env)
+
+
+def test_demo_watchlist_loads() -> None:
+    items = load_watchlist(Path(__file__).parents[2] / "demo" / "watchlist.yaml")
+    assert [i.image.split("@")[0] for i in items] == [
+        "nginx:1.21.6",
+        "redis:6.2.6",
+        "python:3.9.10-slim",
+    ]
+    assert all("@sha256:" in i.image and i.platform == "linux/amd64" for i in items)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "",
+        "images: nginx",
+        "- nginx",
+        "images: [nginx]",
+        "images:\n  - image: dir:/etc\n",
+        "images:\n  - image: nginx\n    platform: amd64\n",
+        "images:\n  - image: nginx\n    extra: 1\n",
+        "images:\n  - image: nginx\n  - image: nginx\n",
+        "images: []\nother: 1\n",
+        "images:\n  - image: !!python/object/apply:os.system ['id']\n",
+    ],
+)
+def test_bad_watchlists_are_rejected(tmp_path: Path, text: str) -> None:
+    p = tmp_path / "w.yaml"
+    p.write_text(text)
+    with pytest.raises(InvalidInput):
+        load_watchlist(p)
+
+
+def _settings(tmp_path: Path, grype: Path) -> Settings:
+    return Settings(syft="/x/syft", grype=str(grype), grype_db_dir=tmp_path / "db")
+
+
+def test_frozen_settings_checks_the_grype_binary(tmp_path: Path) -> None:
+    grype = tmp_path / "grype"
+    grype.write_bytes(b"pretend grype binary")
+    frozen = tmp_path / "frozen"
+    frozen.mkdir()
+    digest = hashlib.sha256(b"pretend grype binary").hexdigest()
+    (frozen / "FROZEN.txt").write_text(
+        f"grype_binary_sha256: {digest}\nBuilt:     2026-12-24T06:22:58Z\n"
+    )
+    s = frozen_settings(_settings(tmp_path, grype), frozen)
+    assert s.frozen and s.db_source == "frozen-demo"
+    assert s.grype_db_dir == frozen
+    assert s.frozen_built == "2026-12-24T06:22:58Z"
+
+    grype.write_bytes(b"a different grype")
+    with pytest.raises(InvalidInput, match="different Grype binary"):
+        frozen_settings(_settings(tmp_path, grype), frozen)
+
+
+def test_frozen_settings_needs_marker(tmp_path: Path) -> None:
+    grype = tmp_path / "grype"
+    grype.write_bytes(b"x")
+    with pytest.raises(InvalidInput, match="not a frozen DB"):
+        frozen_settings(_settings(tmp_path, grype), tmp_path)

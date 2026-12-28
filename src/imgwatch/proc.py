@@ -8,9 +8,10 @@ passed to a shell.
 import os
 import re
 import subprocess
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 # Exit codes (SPEC section 5.5: a failed scan must never look like "no findings").
 EXIT_OK = 0
@@ -18,6 +19,22 @@ EXIT_FINDINGS = 1  # scan succeeded and --fail-on threshold was reached
 EXIT_USAGE = 2  # bad arguments, invalid image name, bad configuration
 EXIT_SCAN_FAILED = 3  # image not found, network, timeout, tool crash, bad tool output
 EXIT_DB = 4  # vulnerability DB outdated, missing or could not be updated
+EXIT_STATE_DB = 5  # state database (Postgres) unavailable
+EXIT_ALERT = 6  # results saved, but the alert could not be sent (retried next run)
+
+# When several things go wrong in one run, the most fundamental wins (SPEC section 7).
+EXIT_PRECEDENCE = (EXIT_USAGE, EXIT_STATE_DB, EXIT_DB, EXIT_SCAN_FAILED, EXIT_ALERT)
+
+
+def worst_exit(codes: Iterable[int]) -> int:
+    seen = set(codes)
+    for code in EXIT_PRECEDENCE:
+        if code in seen:
+            return code
+    if seen - {EXIT_OK}:
+        raise ValueError(f"no precedence defined for exit codes {sorted(seen)}")
+    return EXIT_OK
+
 
 # Environment variables passed through to the tools. Everything else, including any
 # inherited GRYPE_* or SYFT_* setting, is dropped.
@@ -71,7 +88,19 @@ class BadToolOutput(ScanFailed):
 
 
 class DatabaseError(ImgwatchError):
+    """The vulnerability DB (Grype)."""
+
     exit_code = EXIT_DB
+
+
+class StateDatabaseError(ImgwatchError):
+    """The state database (Postgres)."""
+
+    exit_code = EXIT_STATE_DB
+
+
+class AlertFailed(ImgwatchError):
+    exit_code = EXIT_ALERT
 
 
 @dataclass(frozen=True)
@@ -129,3 +158,32 @@ def error_summary(stderr: str, limit: int = 300) -> str:
     line = reasons[0][2:] if reasons else (errors[0] if errors else (lines[-1] if lines else ""))
     line = printable(line)
     return line if len(line) <= limit else line[: limit - 3] + "..."
+
+
+def short_error(e: BaseException, limit: int = 240) -> str:
+    """One clean line for an unexpected error: never the SQL, its parameters or an SBOM.
+
+    SQLAlchemy errors carry the statement and parameters in str(e); the driver's own
+    error (e.orig) has the useful first line ("value too long for ...").
+    """
+    orig = getattr(e, "orig", None)
+    source = orig if isinstance(orig, BaseException) else e
+    lines = str(source).strip().splitlines()
+    first = printable(lines[0].strip()) if lines else ""
+    text = f"unexpected error: {type(e).__name__}" + (f": {first}" if first else "")
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def without_nul(value: Any) -> Any:
+    """Replace NUL characters, which Postgres text and JSONB cannot store, with U+FFFD.
+
+    Visible rather than silently dropped, and applied before scanning so a reused SBOM
+    gives the same findings as the first scan.
+    """
+    if isinstance(value, str):
+        return value.replace("\x00", "�")
+    if isinstance(value, list):
+        return [without_nul(v) for v in value]
+    if isinstance(value, dict):
+        return {without_nul(k): without_nul(v) for k, v in value.items()}
+    return value

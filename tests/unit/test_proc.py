@@ -3,7 +3,17 @@ from pathlib import Path
 
 import pytest
 
-from imgwatch.proc import ToolNotFound, ToolTimeout, clean_env, error_summary, printable, run
+from imgwatch.proc import (
+    ToolNotFound,
+    ToolTimeout,
+    clean_env,
+    error_summary,
+    printable,
+    run,
+    short_error,
+    without_nul,
+    worst_exit,
+)
 
 
 def test_clean_env_keeps_only_safe_variables() -> None:
@@ -54,3 +64,48 @@ def test_error_summary_prefers_registry_reason() -> None:
         "  - oci-model: second reason\n"
     )
     assert error_summary(stderr) == "oci-registry: first reason"
+
+
+@pytest.mark.parametrize(
+    ("codes", "expected"),
+    [
+        ([], 0),
+        ([0, 0], 0),
+        ([6], 6),
+        ([3, 6], 3),  # a failed image beats a failed alert
+        ([6, 3, 3], 3),
+        ([4, 3], 4),  # outdated vulnerability DB beats a failed image
+        ([3, 4, 6], 4),
+        ([5, 4, 3, 6], 5),  # broken state database beats everything but usage
+        ([2, 5], 2),
+    ],
+)
+def test_worst_exit_precedence(codes: list[int], expected: int) -> None:
+    assert worst_exit(codes) == expected
+
+
+def test_worst_exit_rejects_unknown_codes() -> None:
+    with pytest.raises(ValueError):
+        worst_exit([7])
+
+
+def test_short_error_drops_sql_and_parameters() -> None:
+    class DataError(Exception):
+        orig = ValueError("value too long for type character varying(300)\nDETAIL: more")
+
+        def __str__(self) -> str:
+            return "(psycopg) value too long\n[SQL: INSERT INTO findings ...]\n[parameters: {...}]"
+
+    assert short_error(DataError()) == (
+        "unexpected error: DataError: value too long for type character varying(300)"
+    )
+    assert short_error(KeyError("x")) == "unexpected error: KeyError: 'x'"
+    assert short_error(RuntimeError()) == "unexpected error: RuntimeError"
+    long = short_error(RuntimeError("y" * 1000))
+    assert len(long) == 240 and long.endswith("...")
+    assert short_error(RuntimeError("a\x1b[2Jb\x00")) == "unexpected error: RuntimeError: a?[2Jb?"
+
+
+def test_without_nul_replaces_everywhere() -> None:
+    doc = {"a\x00": ["x\x00y", {"n": "\x00"}], "k": 1, "f": None}
+    assert without_nul(doc) == {"a�": ["x�y", {"n": "�"}], "k": 1, "f": None}

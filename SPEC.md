@@ -126,6 +126,8 @@ finish_run(run)                          # non-zero exit if any image failed
 - `watchlist.yaml` can list extra images that are not in the cluster.
 - If `imageID` has no pullable repository digest, record it as `unresolvable` and show it. Do not guess or crash.
 
+**Image identity and digests (verified in M1).** For a multi-platform tag, Syft reports two digests: `source.metadata.repoDigests` holds `repo@<index digest>` (the manifest list the tag points to), and `source.metadata.manifestDigest` is the platform-specific manifest inside that index (checked against the Docker Hub registry API for `nginx:1.21.6`). An image's **identity is the platform manifest digest** plus repository and platform, because that is what was actually scanned. The index digest and any repo digests are stored separately in `image_digests` for lookup: Kubernetes' `imageID` usually carries the digest that was pulled (the index digest for a tag), so M4 looks up `(digest, node platform)` and can match either kind. Repositories are normalised before storing or matching: `index.docker.io` and `registry-1.docker.io` become `docker.io`, and single-name Docker Hub images get `library/`.
+
 ### 5.3 Change events
 
 A finding is identified by `(image, vulnerability id, package name, package version, package type)`.
@@ -139,12 +141,21 @@ A finding is identified by `(image, vulnerability id, package name, package vers
 | `SEVERITY_CHANGED` | Known finding; severity differs |
 | `KEV_ADDED` | Known finding; now listed as known-exploited |
 
-**Attribution matters.** Each scan stores the Syft version, Grype version and DB build time. If the Grype version differs from the previous scan, tag the event `cause=scanner_changed`; otherwise `cause=database_changed`. Without this, upgrading the scanner looks like a wave of new vulnerabilities.
+**Attribution matters.** Each scan stores the Syft version, Grype version and DB build time. If the Grype version **or the Syft version** differs from the previous successful scan, tag the event `cause=scanner_changed`; otherwise `cause=database_changed`. A new Syft version produces a new SBOM, which can add or remove packages, so it counts as a scanner change. Without this, upgrading the scanner looks like a wave of new vulnerabilities.
+
+`BASELINE` is one event per image (no finding), holding summary counts. The first scan stores its findings but creates no per-finding `NEW` events. A finding that reappears after being `RESOLVED` reopens the same row and gets a `NEW` event. If one scan reports the same finding identity twice (for example the same jar at two paths), the copies are merged before saving: highest severity, known-exploited if any copy is, highest EPSS and risk, `fixed` if any copy is fixed, union of fix versions.
 
 A finding that disappears because a workload moved to a new image is not `RESOLVED`. The old image simply becomes inactive. Show the difference between the old and new image on the dashboard.
 
 ### 5.4 What triggers an alert
-Send `NEW`, `KEV_ADDED` and `FIX_AVAILABLE` events when the finding is known-exploited, **or** Critical, **or** High with a fix available. Everything else is visible on the dashboard only. Put the rule in one pure function, with table-driven tests.
+A finding **meets the alert rule** when it is known-exploited, **or** Critical, **or** High with a fix available.
+
+- `NEW`, `KEV_ADDED` and `FIX_AVAILABLE`: alert when the finding meets the rule.
+- `SEVERITY_CHANGED`: alert only when the finding meets the rule now **and did not before** (for example Unknown → Critical, or Medium → High with a fix). A change that leaves it meeting the rule (Critical → High with a fix), and any downgrade, does not alert.
+- `BASELINE`: one summary line per image in the grouped message, never one line per finding.
+- `RESOLVED`: dashboard only.
+
+Everything else is visible on the dashboard only. Put the rule in one pure function, with table-driven tests.
 
 Example message:
 
@@ -156,7 +167,7 @@ demo-apps/storefront  nginx@sha256:ab12...
 Cause: vulnerability database update. The image has not changed.
 ```
 
-Notifiers: `stdout` (default) and `webhook` (Slack-compatible JSON). Mark events as sent only after success, so a failed send is retried next run.
+Notifiers: `stdout` (default) and `webhook` (Slack-compatible JSON). Mark events as sent only after success, so a failed send is retried next run. Unsent events are claimed with `SELECT … FOR UPDATE SKIP LOCKED` and marked in the same transaction after a 2xx, so overlapping runs cannot both send them. Delivery is **at-least-once**: if the send succeeds but the database fails before the commit, the next run sends again.
 
 ### 5.5 Failure rules
 Each needs a test.
@@ -169,19 +180,22 @@ Each needs a test.
 
 ## 6. Data model
 
-- `images`: id, repository, digest, platform, first_seen, last_seen. Unique (repository, digest, platform).
+- `images`: id, repository, digest (platform manifest), platform, first_seen, last_seen. Unique (repository, digest, platform).
+- `image_digests`: id, image_id, repository, digest, kind (`index` | `manifest`), first_seen. Unique (image_id, digest). Index (digest). Lookup only; see 5.2.
 - `workloads`: id, image_id, namespace, owner_kind, owner_name, container, tag_ref, first_seen, last_seen, active.
 - `sboms`: id, image_id, syft_version, package_count, document (JSONB), created_at. Unique (image_id, syft_version).
-- `runs`: id, started_at, finished_at, status, images_total, images_failed.
-- `scans`: id, run_id, image_id, sbom_id, grype_version, db_built_at, status, error, simulated (bool), timestamps.
-- `findings`: id, image_id, vuln_id, package_name, package_version, package_type, severity, fix_state, fix_versions, epss, known_exploited, risk, first_scan_id, last_scan_id, resolved_at.
-- `events`: id, scan_id, finding_id, type, cause, old_value, new_value, created_at, notified_at.
+- `runs`: id, started_at, finished_at, status (`running` | `succeeded` | `failed` | `abandoned`), images_total, images_failed, exit_code. A run still `running` when the next one starts is marked `abandoned`.
+- `scans`: id, run_id, image (repository, platform as asked), image_id (null if the scan failed before an image was known), sbom_id, sbom_reused (bool), syft_version, grype_version, db_built_at, db_source (`live` | `frozen-demo`), status, error, simulated (bool), timestamps.
+- `findings`: id, image_id, vuln_id, package_name, package_version, package_type, severity, fix_state, fix_versions, epss, known_exploited, risk, first_scan_id, last_scan_id, resolved_at. Unique (image_id, vuln_id, package_name, package_version, package_type).
+- `events`: id, scan_id, image_id, finding_id (null for `BASELINE`), type, cause, old_value, new_value, alert (bool, set by the policy when created), created_at, notified_at.
 
-Use SQLAlchemy 2 and Alembic. Index `findings(image_id, resolved_at)` and `events(notified_at)`.
+Use SQLAlchemy 2 and Alembic. Index `findings(image_id, resolved_at)` and `events(notified_at)`. Each image's compare and save is one transaction: it is written completely or not at all.
 
 ## 7. Interfaces
 
 **CLI:** `imgwatch scan IMAGE` (no database needed, prints a table), `imgwatch discover`, `imgwatch run`, `imgwatch diff IMAGE`, `imgwatch db-status`.
+
+**Exit codes.** 0 success; 1 `scan --fail-on` reached; 2 usage or configuration error; 3 at least one image failed to scan; 4 vulnerability DB outdated or not updatable; 5 state database (Postgres) unavailable; 6 results saved but the alert could not be sent (retried next run). When several happen in one run, the most fundamental wins: **2 > 5 > 4 > 3 > 6 > 0**. A broken state database means nothing recorded can be trusted; an outdated vulnerability DB means no result can be trusted; a failed image means data is missing; a failed alert is already queued for retry.
 
 **API:** `GET /api/images`, `/api/images/{id}`, `/api/images/{id}/findings?severity=&fixable=`, `/api/images/{id}/sbom`, `/api/events?since=`, `/api/runs`. Plus `/healthz` (process only), `/readyz` (checks the database), `/metrics`.
 
@@ -200,7 +214,8 @@ Use SQLAlchemy 2 and Alembic. Index `findings(image_id, resolved_at)` and `event
 ImageWatchTower/
 ├── CLAUDE.md  README.md  SPEC.md  Makefile
 ├── src/imgwatch/        cli.py config.py discovery.py sbom.py scanner.py
-│                        compare.py policy.py notify.py models.py proc.py api/
+│                        compare.py policy.py notify.py models.py proc.py
+│                        store.py runner.py api/
 ├── migrations/
 ├── tests/               unit/ integration/ fixtures/
 ├── docker/Dockerfile    multi-stage, targets: api, scanner
@@ -360,7 +375,9 @@ For the "Monday" scan, use the frozen directory with `GRYPE_DB_AUTO_UPDATE=false
 
 **The frozen DB is only readable by the Grype that created it.** A newer Grype can require a newer DB schema and refuse the old file. So the Grype version pinned when the DB is frozen stays pinned until demo day, and the backup archive (`make frozen-db-archive`) includes the exact Grype binary next to the DB. Relaxing the age check is allowed **only** in this demo path.
 
-**Reading the frozen DB (build in M2).** Normal scans refuse any DB directory inside `.frozen-db` (M1 guard). M2 adds one explicit, demo-only option to read it (for example `--frozen-db PATH`). It is the only code path that sets `GRYPE_DB_AUTO_UPDATE=false` and `GRYPE_DB_VALIDATE_AGE=false`. It prints a clear "FROZEN DEMO DATABASE, built <date>" banner in CLI output, and scans made with it are labelled as such in the database and the dashboard.
+**Reading the frozen DB (built in M2).** Normal scans refuse any DB directory inside `.frozen-db` (M1 guard). The demo-only option `--frozen-db PATH` (on `scan` and `run`) requires a `FROZEN.txt` and refuses to run if the current Grype binary's SHA-256 differs from the one recorded there. It is the only code path that sets `GRYPE_DB_AUTO_UPDATE=false` and `GRYPE_DB_VALIDATE_AGE=false`. It prints a clear "FROZEN DEMO DATABASE, built <date>" banner in CLI output, and scans made with it are stored with `db_source=frozen-demo` and labelled in the dashboard. A frozen scan is refused for an image that already has a live scan, so the timeline never runs backwards.
+
+**Demo database.** Demo runs use a separate Postgres database, `imgwatch_demo`, with a digest-pinned `demo/watchlist.yaml`, so the "Friday" scan reuses the stored SBOM. `make demo-reset` drops and recreates only that database (the name is fixed in the script, not taken from a variable), so the demo can be rehearsed repeatedly.
 
 *Fallback* if the two databases show no interesting change: run the baseline with a Grype ignore rule hiding one real CVE, then remove the rule. Store it as `simulated=true`, show a badge on the dashboard, and **say out loud that it is simulated**.
 

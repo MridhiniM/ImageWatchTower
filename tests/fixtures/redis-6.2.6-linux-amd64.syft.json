@@ -1,0 +1,1476 @@
+{
+  "artifactRelationships": [
+    {
+      "child": "0132d68bd1bdb220",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "02379ecf2d046837",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "1dc1db38c4328638",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "27fad96c0f70601c",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "2dd9933cf7ed72b1",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "716f7998c0f421e5",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "84fda415f029fd72",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    },
+    {
+      "child": "c7ce262e92fd9b87",
+      "parent": "322b388f239c4434",
+      "type": "dependency-of"
+    }
+  ],
+  "artifacts": [
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:bsdutils:bsdutils:1\\:2.36.1-8\\+deb11u1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "c7ce262e92fd9b87",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-2-Clause",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-2-clause"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-3-Clause",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-3-clause"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-4-Clause",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-4-clause"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-2.0-only",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-2"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-2.0-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-2+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-3.0-only",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-3"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-3.0-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-3+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "LGPL"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "LGPL-2.0-only",
+          "type": "declared",
+          "urls": [],
+          "value": "LGPL-2"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "LGPL-2.0-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "LGPL-2+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "LGPL-2.1-only",
+          "type": "declared",
+          "urls": [],
+          "value": "LGPL-2.1"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "LGPL-2.1-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "LGPL-2.1+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "LGPL-3.0-only",
+          "type": "declared",
+          "urls": [],
+          "value": "LGPL-3"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "LGPL-3.0-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "LGPL-3+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "MIT",
+          "type": "declared",
+          "urls": [],
+          "value": "MIT"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/bsdutils/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/bsdutils/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "public-domain"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/bsdutils/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/usr/share/doc/bsdutils/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/bsdutils.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/bsdutils.md5sums"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/bsdutils.list",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/bsdutils.list"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "installedSize": 394,
+        "maintainer": "util-linux packagers <util-linux@packages.debian.org>",
+        "package": "bsdutils",
+        "preDepends": [
+          "libc6 (>= 2.17)",
+          "libsystemd0"
+        ],
+        "source": "util-linux",
+        "sourceVersion": "2.36.1-8+deb11u1",
+        "version": "1:2.36.1-8+deb11u1"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "bsdutils",
+      "purl": "pkg:deb/debian/bsdutils@1%3A2.36.1-8%2Bdeb11u1?arch=amd64&distro=debian-11.3&upstream=util-linux%402.36.1-8%2Bdeb11u1",
+      "type": "deb",
+      "version": "1:2.36.1-8+deb11u1"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libc-bin:libc-bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc-bin:libc_bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc_bin:libc-bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc_bin:libc_bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc:libc-bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:libc:libc_bin:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "716f7998c0f421e5",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libc-bin/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/libc-bin/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libc-bin/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/usr/share/doc/libc-bin/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.conffiles",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libc-bin.conffiles"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libc-bin.md5sums"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.list",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libc-bin.list"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.postinst",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libc-bin.postinst"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc-bin.triggers",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libc-bin.triggers"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>> 2.31)",
+          "libc6 (<< 2.32)"
+        ],
+        "installedSize": 3692,
+        "maintainer": "GNU Libc Maintainers <debian-glibc@lists.debian.org>",
+        "package": "libc-bin",
+        "source": "glibc",
+        "sourceVersion": "",
+        "version": "2.31-13+deb11u3"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libc-bin",
+      "purl": "pkg:deb/debian/libc-bin@2.31-13%2Bdeb11u3?arch=amd64&distro=debian-11.3&upstream=glibc",
+      "type": "deb",
+      "version": "2.31-13+deb11u3"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libc6:libc6:2.31-13\\+deb11u3:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "322b388f239c4434",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libc6/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/libc6/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libc6/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/usr/share/doc/libc6/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc6:amd64.conffiles",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libc6:amd64.conffiles"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libc6:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libc6:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libgcc-s1",
+          "libcrypt1"
+        ],
+        "installedSize": 12772,
+        "maintainer": "GNU Libc Maintainers <debian-glibc@lists.debian.org>",
+        "package": "libc6",
+        "source": "glibc",
+        "sourceVersion": "",
+        "version": "2.31-13+deb11u3"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libc6",
+      "purl": "pkg:deb/debian/libc6@2.31-13%2Bdeb11u3?arch=amd64&distro=debian-11.3&upstream=glibc",
+      "type": "deb",
+      "version": "2.31-13+deb11u3"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libdb5.3:libdb5.3:5.3.28\\+dfsg1-0.8:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "1dc1db38c4328638",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libdb5.3/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/libdb5.3/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:b3bbc6fbb3f2a0e6a487e953eb8c3cc4bdb6f4150f7f51d20b1e9a3c8ef92d3d"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libdb5.3/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/usr/share/doc/libdb5.3/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libdb5.3:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libdb5.3:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.17)"
+        ],
+        "installedSize": 1818,
+        "maintainer": "Debian Berkeley DB Team <team+bdb@tracker.debian.org>",
+        "package": "libdb5.3",
+        "source": "db5.3",
+        "sourceVersion": "",
+        "version": "5.3.28+dfsg1-0.8"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libdb5.3",
+      "purl": "pkg:deb/debian/libdb5.3@5.3.28%2Bdfsg1-0.8?arch=amd64&distro=debian-11.3&upstream=db5.3",
+      "type": "deb",
+      "version": "5.3.28+dfsg1-0.8"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libgcrypt20:libgcrypt20:1.8.7-6:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "27fad96c0f70601c",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libgcrypt20/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/libgcrypt20/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:8f11910ef604ead72fbdc0c0caa641e3f955f66c4868175310ed7290e32b0f37"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libgcrypt20/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/usr/share/doc/libgcrypt20/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libgcrypt20:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libgcrypt20:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.15)",
+          "libgpg-error0 (>= 1.25)"
+        ],
+        "installedSize": 1355,
+        "maintainer": "Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>",
+        "package": "libgcrypt20",
+        "source": "",
+        "sourceVersion": "",
+        "version": "1.8.7-6"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libgcrypt20",
+      "purl": "pkg:deb/debian/libgcrypt20@1.8.7-6?arch=amd64&distro=debian-11.3",
+      "type": "deb",
+      "version": "1.8.7-6"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libgnutls30:libgnutls30:3.7.1-5:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "84fda415f029fd72",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libgnutls30/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/libgnutls30/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:1934ff9a4bb0ed9238392c228e8c9cca0858b22d8528c2ac6b9ea45129d55330"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libgnutls30/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/usr/share/doc/libgnutls30/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libgnutls30:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libgnutls30:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libgmp10 (>= 2:6.0.0)",
+          "libc6 (>= 2.25)",
+          "libhogweed6 (>= 3.6)",
+          "libidn2-0 (>= 2.0.0)",
+          "libnettle8 (>= 3.7~)",
+          "libp11-kit0 (>= 0.23.18.1)",
+          "libtasn1-6 (>= 4.14)",
+          "libunistring2 (>= 0.9.7)"
+        ],
+        "installedSize": 3142,
+        "maintainer": "Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>",
+        "package": "libgnutls30",
+        "source": "gnutls28",
+        "sourceVersion": "",
+        "version": "3.7.1-5"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libgnutls30",
+      "purl": "pkg:deb/debian/libgnutls30@3.7.1-5?arch=amd64&distro=debian-11.3&upstream=gnutls28",
+      "type": "deb",
+      "version": "3.7.1-5"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:libssl1.1:libssl1.1:1.1.1n-0\\+deb11u1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "2dd9933cf7ed72b1",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/libssl1.1/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/libssl1.1/copyright"
+            }
+          ],
+          "spdxExpression": "OpenSSL",
+          "type": "concluded",
+          "urls": [],
+          "value": "OpenSSL"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/libssl1.1/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/usr/share/doc/libssl1.1/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "depends": [
+          "libc6 (>= 2.25)",
+          "debconf (>= 0.5) | debconf-2.0"
+        ],
+        "installedSize": 4120,
+        "maintainer": "Debian OpenSSL Team <pkg-openssl-devel@lists.alioth.debian.org>",
+        "package": "libssl1.1",
+        "source": "openssl",
+        "sourceVersion": "",
+        "version": "1.1.1n-0+deb11u1"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "libssl1.1",
+      "purl": "pkg:deb/debian/libssl1.1@1.1.1n-0%2Bdeb11u1?arch=amd64&distro=debian-11.3&upstream=openssl",
+      "type": "deb",
+      "version": "1.1.1n-0+deb11u1"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:login:login:1\\:4.8.1-1:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "02379ecf2d046837",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/login/copyright",
+              "annotations": {
+                "evidence": "supporting"
+              },
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/login/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "concluded",
+          "urls": [],
+          "value": "sha256:56ca9c00cdef4d69b35d2013465c539eb9e09a80fec538d0f6dc91423dbaa1d3"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/login/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/usr/share/doc/login/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/login.conffiles",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/login.conffiles"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/login.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/login.md5sums"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/login.list",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/login.list"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/login.postinst",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/login.postinst"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/login.postrm",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/login.postrm"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/login.preinst",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/login.preinst"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/login.prerm",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/login.prerm"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "installedSize": 2335,
+        "maintainer": "Shadow package maintainers <pkg-shadow-devel@lists.alioth.debian.org>",
+        "package": "login",
+        "preDepends": [
+          "libaudit1 (>= 1:2.2.1)",
+          "libc6 (>= 2.14)",
+          "libcrypt1 (>= 1:4.1.0)",
+          "libpam0g (>= 0.99.7.1)",
+          "libpam-runtime",
+          "libpam-modules (>= 1.1.8-1)"
+        ],
+        "source": "shadow",
+        "sourceVersion": "",
+        "version": "1:4.8.1-1"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "login",
+      "purl": "pkg:deb/debian/login@1%3A4.8.1-1?arch=amd64&distro=debian-11.3&upstream=shadow",
+      "type": "deb",
+      "version": "1:4.8.1-1"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:perl-base:perl-base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:perl-base:perl_base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:perl_base:perl-base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:perl_base:perl_base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:perl:perl-base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        },
+        {
+          "cpe": "cpe:2.3:a:perl:perl_base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "source": "syft-generated"
+        }
+      ],
+      "foundBy": "dpkg-db-cataloger",
+      "id": "0132d68bd1bdb220",
+      "language": "",
+      "licenses": [
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "Artistic"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "Artistic-2.0",
+          "type": "declared",
+          "urls": [],
+          "value": "Artistic-2"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "Artistic-dist",
+          "type": "declared",
+          "urls": [],
+          "value": "Artistic-dist"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "BSD-3-Clause",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-3-clause"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-3-clause-GENERIC"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-3-clause-with-weird-numbering"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "BSD-4-clause-POWERDOG"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "BZIP"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "DONT-CHANGE-THE-GPL"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "Expat"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-1.0-only",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-1"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-1.0-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-1+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-2.0-only",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-2"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "GPL-2.0-or-later",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-2+"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "GPL-3+-WITH-BISON-EXCEPTION"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "HSIEH-BSD"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "HSIEH-DERIVATIVE"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "LGPL-2.1-only",
+          "type": "declared",
+          "urls": [],
+          "value": "LGPL-2.1"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "REGCOMP"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "REGCOMP,"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "RRA-KEEP-THIS-NOTICE"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "SDBM-PUBLIC-DOMAIN"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "TEXT-TABS"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "",
+          "type": "declared",
+          "urls": [],
+          "value": "Unicode"
+        },
+        {
+          "locations": [
+            {
+              "accessPath": "/usr/share/doc/perl-base/copyright",
+              "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+              "path": "/usr/share/doc/perl-base/copyright"
+            }
+          ],
+          "spdxExpression": "Zlib",
+          "type": "declared",
+          "urls": [],
+          "value": "ZLIB"
+        }
+      ],
+      "locations": [
+        {
+          "accessPath": "/var/lib/dpkg/status",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/status"
+        },
+        {
+          "accessPath": "/usr/share/doc/perl-base/copyright",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/usr/share/doc/perl-base/copyright"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/perl-base.md5sums",
+          "annotations": {
+            "evidence": "supporting"
+          },
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/perl-base.md5sums"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/perl-base.postinst",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/perl-base.postinst"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/perl-base.postrm",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/perl-base.postrm"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/perl-base.preinst",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/perl-base.preinst"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/perl-base.prerm",
+          "layerID": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "path": "/var/lib/dpkg/info/perl-base.prerm"
+        },
+        {
+          "accessPath": "/var/lib/dpkg/info/perl-base.list",
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/var/lib/dpkg/info/perl-base.list"
+        }
+      ],
+      "metadata": {
+        "architecture": "amd64",
+        "installedSize": 7664,
+        "maintainer": "Niko Tyni <ntyni@debian.org>",
+        "package": "perl-base",
+        "preDepends": [
+          "libc6 (>= 2.29)",
+          "libcrypt1 (>= 1:4.1.0)",
+          "dpkg (>= 1.17.17)"
+        ],
+        "provides": [
+          "libfile-path-perl (= 2.16)",
+          "libfile-temp-perl (= 0.2309)",
+          "libio-socket-ip-perl (= 0.39)",
+          "libscalar-list-utils-perl (= 1:1.55)",
+          "libsocket-perl (= 2.029)",
+          "libxsloader-perl (= 0.30)",
+          "perlapi-5.32.0",
+          "perlapi-5.32.1"
+        ],
+        "source": "perl",
+        "sourceVersion": "",
+        "version": "5.32.1-4+deb11u2"
+      },
+      "metadataType": "dpkg-db-entry",
+      "name": "perl-base",
+      "purl": "pkg:deb/debian/perl-base@5.32.1-4%2Bdeb11u2?arch=amd64&distro=debian-11.3&upstream=perl",
+      "type": "deb",
+      "version": "5.32.1-4+deb11u2"
+    },
+    {
+      "cpes": [
+        {
+          "cpe": "cpe:2.3:a:redislabs:redis:6.2.6:*:*:*:*:*:*:*",
+          "source": "nvd-cpe-dictionary"
+        },
+        {
+          "cpe": "cpe:2.3:a:redis:redis:6.2.6:*:*:*:*:*:*:*",
+          "source": "nvd-cpe-dictionary"
+        }
+      ],
+      "foundBy": "binary-classifier-cataloger",
+      "id": "fca150a9b81b41b2",
+      "language": "",
+      "licenses": [],
+      "locations": [
+        {
+          "accessPath": "/usr/local/bin/redis-server",
+          "annotations": {
+            "evidence": "primary"
+          },
+          "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "path": "/usr/local/bin/redis-server"
+        }
+      ],
+      "metadata": {
+        "matches": [
+          {
+            "classifier": "redis-binary",
+            "location": {
+              "accessPath": "/usr/local/bin/redis-server",
+              "annotations": {
+                "evidence": "primary"
+              },
+              "layerID": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+              "path": "/usr/local/bin/redis-server"
+            }
+          }
+        ]
+      },
+      "metadataType": "binary-signature",
+      "name": "redis",
+      "purl": "pkg:generic/redis@6.2.6",
+      "type": "binary",
+      "version": "6.2.6"
+    }
+  ],
+  "descriptor": {
+    "name": "syft",
+    "version": "1.58.0"
+  },
+  "distro": {
+    "bugReportURL": "https://bugs.debian.org/",
+    "homeURL": "https://www.debian.org/",
+    "id": "debian",
+    "name": "Debian GNU/Linux",
+    "prettyName": "Debian GNU/Linux 11 (bullseye)",
+    "supportURL": "https://www.debian.org/support",
+    "version": "11 (bullseye)",
+    "versionCodename": "bullseye",
+    "versionID": "11.3"
+  },
+  "schema": {
+    "url": "https://raw.githubusercontent.com/anchore/syft/main/schema/json/schema-16.1.13.json",
+    "version": "16.1.13"
+  },
+  "source": {
+    "id": "226cbafc637cd58cf008bf87ec9d1548ad1b672ef4279433495bdff100cdb883",
+    "metadata": {
+      "architecture": "amd64",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImNvbmZpZyI6eyJIb3N0bmFtZSI6IiIsIkRvbWFpbm5hbWUiOiIiLCJVc2VyIjoiIiwiQXR0YWNoU3RkaW4iOmZhbHNlLCJBdHRhY2hTdGRvdXQiOmZhbHNlLCJBdHRhY2hTdGRlcnIiOmZhbHNlLCJFeHBvc2VkUG9ydHMiOnsiNjM3OS90Y3AiOnt9fSwiVHR5IjpmYWxzZSwiT3BlblN0ZGluIjpmYWxzZSwiU3RkaW5PbmNlIjpmYWxzZSwiRW52IjpbIlBBVEg9L3Vzci9sb2NhbC9zYmluOi91c3IvbG9jYWwvYmluOi91c3Ivc2JpbjovdXNyL2Jpbjovc2JpbjovYmluIiwiR09TVV9WRVJTSU9OPTEuMTQiLCJSRURJU19WRVJTSU9OPTYuMi42IiwiUkVESVNfRE9XTkxPQURfVVJMPWh0dHA6Ly9kb3dubG9hZC5yZWRpcy5pby9yZWxlYXNlcy9yZWRpcy02LjIuNi50YXIuZ3oiLCJSRURJU19ET1dOTE9BRF9TSEE9NWIyYjhiN2E1MDExMWVmMzk1YmYxYzFkNWJlMTFlNmUxNjdhYzAxODEyNTA1NWRhYThiNWMyMzE3YWUxMzFhYiJdLCJDbWQiOlsicmVkaXMtc2VydmVyIl0sIkltYWdlIjoic2hhMjU2OmZhNmZiNmMzOTdjN2E0YWNkMjI5YTVjODI1Mjc5M2EyNWRjODUzZGY5YTJlOGFmMDRhYzk1MDdiZmI5ZDlkMjQiLCJWb2x1bWVzIjp7Ii9kYXRhIjp7fX0sIldvcmtpbmdEaXIiOiIvZGF0YSIsIkVudHJ5cG9pbnQiOlsiZG9ja2VyLWVudHJ5cG9pbnQuc2giXSwiT25CdWlsZCI6bnVsbCwiTGFiZWxzIjpudWxsfSwiY29udGFpbmVyIjoiNzRkMWQxMTQ0YzI3OTQzZjcwYTJmNjU2ZWRkOTQ0NDg5ZDMwNTUxNWQwMmMwODk2Zjg4ZTkzOWQyMjI4NDlkNiIsImNvbnRhaW5lcl9jb25maWciOnsiSG9zdG5hbWUiOiI3NGQxZDExNDRjMjciLCJEb21haW5uYW1lIjoiIiwiVXNlciI6IiIsIkF0dGFjaFN0ZGluIjpmYWxzZSwiQXR0YWNoU3Rkb3V0IjpmYWxzZSwiQXR0YWNoU3RkZXJyIjpmYWxzZSwiRXhwb3NlZFBvcnRzIjp7IjYzNzkvdGNwIjp7fX0sIlR0eSI6ZmFsc2UsIk9wZW5TdGRpbiI6ZmFsc2UsIlN0ZGluT25jZSI6ZmFsc2UsIkVudiI6WyJQQVRIPS91c3IvbG9jYWwvc2JpbjovdXNyL2xvY2FsL2JpbjovdXNyL3NiaW46L3Vzci9iaW46L3NiaW46L2JpbiIsIkdPU1VfVkVSU0lPTj0xLjE0IiwiUkVESVNfVkVSU0lPTj02LjIuNiIsIlJFRElTX0RPV05MT0FEX1VSTD1odHRwOi8vZG93bmxvYWQucmVkaXMuaW8vcmVsZWFzZXMvcmVkaXMtNi4yLjYudGFyLmd6IiwiUkVESVNfRE9XTkxPQURfU0hBPTViMmI4YjdhNTAxMTFlZjM5NWJmMWMxZDViZTExZTZlMTY3YWMwMTgxMjUwNTVkYWE4YjVjMjMxN2FlMTMxYWIiXSwiQ21kIjpbIi9iaW4vc2giLCItYyIsIiMobm9wKSAiLCJDTUQgW1wicmVkaXMtc2VydmVyXCJdIl0sIkltYWdlIjoic2hhMjU2OmZhNmZiNmMzOTdjN2E0YWNkMjI5YTVjODI1Mjc5M2EyNWRjODUzZGY5YTJlOGFmMDRhYzk1MDdiZmI5ZDlkMjQiLCJWb2x1bWVzIjp7Ii9kYXRhIjp7fX0sIldvcmtpbmdEaXIiOiIvZGF0YSIsIkVudHJ5cG9pbnQiOlsiZG9ja2VyLWVudHJ5cG9pbnQuc2giXSwiT25CdWlsZCI6bnVsbCwiTGFiZWxzIjp7fX0sImNyZWF0ZWQiOiIyMDIyLTA0LTIwVDEzOjI5OjUzLjQxODc1MDQ0WiIsImRvY2tlcl92ZXJzaW9uIjoiMjAuMTAuMTIiLCJoaXN0b3J5IjpbeyJjcmVhdGVkIjoiMjAyMi0wNC0yMFQwNDo0MzoyNy4zMTg3MTI5MDJaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApIEFERCBmaWxlOjhiMWU3OWY5MTA4MWViNTI3YjQ1NTQzMWFmNThlODIzZDhiODRkOWQwYzhlNWM0N2NiN2JkYTc1MDc5NTRhZTQgaW4gLyAifSx7ImNyZWF0ZWQiOiIyMDIyLTA0LTIwVDA0OjQzOjI3LjY5MjA2NzUzN1oiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIENNRCBbXCJiYXNoXCJdIiwiZW1wdHlfbGF5ZXIiOnRydWV9LHsiY3JlYXRlZCI6IjIwMjItMDQtMjBUMTM6Mjg6MDEuMzcxMjMxMjg2WiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jIGdyb3VwYWRkIC1yIC1nIDk5OSByZWRpcyBcdTAwMjZcdTAwMjYgdXNlcmFkZCAtciAtZyByZWRpcyAtdSA5OTkgcmVkaXMifSx7ImNyZWF0ZWQiOiIyMDIyLTA0LTIwVDEzOjI4OjAxLjQ4MDY2NDg2NloiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBHT1NVX1ZFUlNJT049MS4xNCIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTA0LTIwVDEzOjI4OjEyLjc1MTQxODM3OFoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyBzZXQgLWV1eDsgXHRzYXZlZEFwdE1hcms9XCIkKGFwdC1tYXJrIHNob3dtYW51YWwpXCI7IFx0YXB0LWdldCB1cGRhdGU7IFx0YXB0LWdldCBpbnN0YWxsIC15IC0tbm8taW5zdGFsbC1yZWNvbW1lbmRzIGNhLWNlcnRpZmljYXRlcyBkaXJtbmdyIGdudXBnIHdnZXQ7IFx0cm0gLXJmIC92YXIvbGliL2FwdC9saXN0cy8qOyBcdGRwa2dBcmNoPVwiJChkcGtnIC0tcHJpbnQtYXJjaGl0ZWN0dXJlIHwgYXdrIC1GLSAneyBwcmludCAkTkYgfScpXCI7IFx0d2dldCAtTyAvdXNyL2xvY2FsL2Jpbi9nb3N1IFwiaHR0cHM6Ly9naXRodWIuY29tL3RpYW5vbi9nb3N1L3JlbGVhc2VzL2Rvd25sb2FkLyRHT1NVX1ZFUlNJT04vZ29zdS0kZHBrZ0FyY2hcIjsgXHR3Z2V0IC1PIC91c3IvbG9jYWwvYmluL2dvc3UuYXNjIFwiaHR0cHM6Ly9naXRodWIuY29tL3RpYW5vbi9nb3N1L3JlbGVhc2VzL2Rvd25sb2FkLyRHT1NVX1ZFUlNJT04vZ29zdS0kZHBrZ0FyY2guYXNjXCI7IFx0ZXhwb3J0IEdOVVBHSE9NRT1cIiQobWt0ZW1wIC1kKVwiOyBcdGdwZyAtLWJhdGNoIC0ta2V5c2VydmVyIGhrcHM6Ly9rZXlzLm9wZW5wZ3Aub3JnIC0tcmVjdi1rZXlzIEI0MkY2ODE5MDA3RjAwRjg4RTM2NEZENDAzNkE5QzI1QkYzNTdERDQ7IFx0Z3BnIC0tYmF0Y2ggLS12ZXJpZnkgL3Vzci9sb2NhbC9iaW4vZ29zdS5hc2MgL3Vzci9sb2NhbC9iaW4vZ29zdTsgXHRncGdjb25mIC0ta2lsbCBhbGw7IFx0cm0gLXJmIFwiJEdOVVBHSE9NRVwiIC91c3IvbG9jYWwvYmluL2dvc3UuYXNjOyBcdGFwdC1tYXJrIGF1dG8gJy4qJyBcdTAwM2UgL2Rldi9udWxsOyBcdFsgLXogXCIkc2F2ZWRBcHRNYXJrXCIgXSB8fCBhcHQtbWFyayBtYW51YWwgJHNhdmVkQXB0TWFyayBcdTAwM2UgL2Rldi9udWxsOyBcdGFwdC1nZXQgcHVyZ2UgLXkgLS1hdXRvLXJlbW92ZSAtbyBBUFQ6OkF1dG9SZW1vdmU6OlJlY29tbWVuZHNJbXBvcnRhbnQ9ZmFsc2U7IFx0Y2htb2QgK3ggL3Vzci9sb2NhbC9iaW4vZ29zdTsgXHRnb3N1IC0tdmVyc2lvbjsgXHRnb3N1IG5vYm9keSB0cnVlIn0seyJjcmVhdGVkIjoiMjAyMi0wNC0yMFQxMzoyOToxMS45MTg4NzI0NDdaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApICBFTlYgUkVESVNfVkVSU0lPTj02LjIuNiIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTA0LTIwVDEzOjI5OjEyLjAxMDU3NjE2NloiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBSRURJU19ET1dOTE9BRF9VUkw9aHR0cDovL2Rvd25sb2FkLnJlZGlzLmlvL3JlbGVhc2VzL3JlZGlzLTYuMi42LnRhci5neiIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTA0LTIwVDEzOjI5OjEyLjEwMDMzODYzMloiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBSRURJU19ET1dOTE9BRF9TSEE9NWIyYjhiN2E1MDExMWVmMzk1YmYxYzFkNWJlMTFlNmUxNjdhYzAxODEyNTA1NWRhYThiNWMyMzE3YWUxMzFhYiIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTA0LTIwVDEzOjI5OjUyLjIxNzQ3MzE2N1oiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyBzZXQgLWV1eDsgXHRcdHNhdmVkQXB0TWFyaz1cIiQoYXB0LW1hcmsgc2hvd21hbnVhbClcIjsgXHRhcHQtZ2V0IHVwZGF0ZTsgXHRhcHQtZ2V0IGluc3RhbGwgLXkgLS1uby1pbnN0YWxsLXJlY29tbWVuZHMgXHRcdGNhLWNlcnRpZmljYXRlcyBcdFx0d2dldCBcdFx0XHRcdGRwa2ctZGV2IFx0XHRnY2MgXHRcdGxpYmM2LWRldiBcdFx0bGlic3NsLWRldiBcdFx0bWFrZSBcdDsgXHRybSAtcmYgL3Zhci9saWIvYXB0L2xpc3RzLyo7IFx0XHR3Z2V0IC1PIHJlZGlzLnRhci5neiBcIiRSRURJU19ET1dOTE9BRF9VUkxcIjsgXHRlY2hvIFwiJFJFRElTX0RPV05MT0FEX1NIQSAqcmVkaXMudGFyLmd6XCIgfCBzaGEyNTZzdW0gLWMgLTsgXHRta2RpciAtcCAvdXNyL3NyYy9yZWRpczsgXHR0YXIgLXh6ZiByZWRpcy50YXIuZ3ogLUMgL3Vzci9zcmMvcmVkaXMgLS1zdHJpcC1jb21wb25lbnRzPTE7IFx0cm0gcmVkaXMudGFyLmd6OyBcdFx0Z3JlcCAtRSAnXiAqY3JlYXRlQm9vbENvbmZpZ1soXVwicHJvdGVjdGVkLW1vZGVcIiwuKiwgKjEgKiwuKlspXSwkJyAvdXNyL3NyYy9yZWRpcy9zcmMvY29uZmlnLmM7IFx0c2VkIC1yaSAncyFeKCAqY3JlYXRlQm9vbENvbmZpZ1soXVwicHJvdGVjdGVkLW1vZGVcIiwuKiwgKikxKCAqLC4qWyldLCkkIVxcMTBcXDIhJyAvdXNyL3NyYy9yZWRpcy9zcmMvY29uZmlnLmM7IFx0Z3JlcCAtRSAnXiAqY3JlYXRlQm9vbENvbmZpZ1soXVwicHJvdGVjdGVkLW1vZGVcIiwuKiwgKjAgKiwuKlspXSwkJyAvdXNyL3NyYy9yZWRpcy9zcmMvY29uZmlnLmM7IFx0XHRnbnVBcmNoPVwiJChkcGtnLWFyY2hpdGVjdHVyZSAtLXF1ZXJ5IERFQl9CVUlMRF9HTlVfVFlQRSlcIjsgXHRleHRyYUplbWFsbG9jQ29uZmlndXJlRmxhZ3M9XCItLWJ1aWxkPSRnbnVBcmNoXCI7IFx0ZHBrZ0FyY2g9XCIkKGRwa2cgLS1wcmludC1hcmNoaXRlY3R1cmUpXCI7IFx0Y2FzZSBcIiR7ZHBrZ0FyY2gjIyotfVwiIGluIFx0XHRhbWQ2NCB8IGkzODYgfCB4MzIpIGV4dHJhSmVtYWxsb2NDb25maWd1cmVGbGFncz1cIiRleHRyYUplbWFsbG9jQ29uZmlndXJlRmxhZ3MgLS13aXRoLWxnLXBhZ2U9MTJcIiA7OyBcdFx0KikgZXh0cmFKZW1hbGxvY0NvbmZpZ3VyZUZsYWdzPVwiJGV4dHJhSmVtYWxsb2NDb25maWd1cmVGbGFncyAtLXdpdGgtbGctcGFnZT0xNlwiIDs7IFx0ZXNhYzsgXHRleHRyYUplbWFsbG9jQ29uZmlndXJlRmxhZ3M9XCIkZXh0cmFKZW1hbGxvY0NvbmZpZ3VyZUZsYWdzIC0td2l0aC1sZy1odWdlcGFnZT0yMVwiOyBcdGdyZXAgLUYgJ2NkIGplbWFsbG9jIFx1MDAyNlx1MDAyNiAuL2NvbmZpZ3VyZSAnIC91c3Ivc3JjL3JlZGlzL2RlcHMvTWFrZWZpbGU7IFx0c2VkIC1yaSAncyFjZCBqZW1hbGxvYyBcdTAwMjZcdTAwMjYgLi9jb25maWd1cmUgIVx1MDAyNidcIiRleHRyYUplbWFsbG9jQ29uZmlndXJlRmxhZ3NcIicgIScgL3Vzci9zcmMvcmVkaXMvZGVwcy9NYWtlZmlsZTsgXHRncmVwIC1GIFwiY2QgamVtYWxsb2MgXHUwMDI2XHUwMDI2IC4vY29uZmlndXJlICRleHRyYUplbWFsbG9jQ29uZmlndXJlRmxhZ3MgXCIgL3Vzci9zcmMvcmVkaXMvZGVwcy9NYWtlZmlsZTsgXHRcdGV4cG9ydCBCVUlMRF9UTFM9eWVzOyBcdG1ha2UgLUMgL3Vzci9zcmMvcmVkaXMgLWogXCIkKG5wcm9jKVwiIGFsbDsgXHRtYWtlIC1DIC91c3Ivc3JjL3JlZGlzIGluc3RhbGw7IFx0XHRzZXJ2ZXJNZDU9XCIkKG1kNXN1bSAvdXNyL2xvY2FsL2Jpbi9yZWRpcy1zZXJ2ZXIgfCBjdXQgLWQnICcgLWYxKVwiOyBleHBvcnQgc2VydmVyTWQ1OyBcdGZpbmQgL3Vzci9sb2NhbC9iaW4vcmVkaXMqIC1tYXhkZXB0aCAwIFx0XHQtdHlwZSBmIC1ub3QgLW5hbWUgcmVkaXMtc2VydmVyIFx0XHQtZXhlYyBzaCAtZXV4IC1jICcgXHRcdFx0bWQ1PVwiJChtZDVzdW0gXCIkMVwiIHwgY3V0IC1kXCIgXCIgLWYxKVwiOyBcdFx0XHR0ZXN0IFwiJG1kNVwiID0gXCIkc2VydmVyTWQ1XCI7IFx0XHQnIC0tICd7fScgJzsnIFx0XHQtZXhlYyBsbiAtc3ZmVCAncmVkaXMtc2VydmVyJyAne30nICc7JyBcdDsgXHRcdHJtIC1yIC91c3Ivc3JjL3JlZGlzOyBcdFx0YXB0LW1hcmsgYXV0byAnLionIFx1MDAzZSAvZGV2L251bGw7IFx0WyAteiBcIiRzYXZlZEFwdE1hcmtcIiBdIHx8IGFwdC1tYXJrIG1hbnVhbCAkc2F2ZWRBcHRNYXJrIFx1MDAzZSAvZGV2L251bGw7IFx0ZmluZCAvdXNyL2xvY2FsIC10eXBlIGYgLWV4ZWN1dGFibGUgLWV4ZWMgbGRkICd7fScgJzsnIFx0XHR8IGF3ayAnLz1cdTAwM2UvIHsgcHJpbnQgJChORi0xKSB9JyBcdFx0fCBzb3J0IC11IFx0XHR8IHhhcmdzIC1yIGRwa2ctcXVlcnkgLS1zZWFyY2ggXHRcdHwgY3V0IC1kOiAtZjEgXHRcdHwgc29ydCAtdSBcdFx0fCB4YXJncyAtciBhcHQtbWFyayBtYW51YWwgXHQ7IFx0YXB0LWdldCBwdXJnZSAteSAtLWF1dG8tcmVtb3ZlIC1vIEFQVDo6QXV0b1JlbW92ZTo6UmVjb21tZW5kc0ltcG9ydGFudD1mYWxzZTsgXHRcdHJlZGlzLWNsaSAtLXZlcnNpb247IFx0cmVkaXMtc2VydmVyIC0tdmVyc2lvbiJ9LHsiY3JlYXRlZCI6IjIwMjItMDQtMjBUMTM6Mjk6NTIuODAwODAyMThaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgbWtkaXIgL2RhdGEgXHUwMDI2XHUwMDI2IGNob3duIHJlZGlzOnJlZGlzIC9kYXRhIn0seyJjcmVhdGVkIjoiMjAyMi0wNC0yMFQxMzoyOTo1Mi45MDY2Nzg3MjZaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApICBWT0xVTUUgWy9kYXRhXSIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTA0LTIwVDEzOjI5OjUzLjAyNjg0ODI5NVoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgV09SS0RJUiAvZGF0YSIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTA0LTIwVDEzOjI5OjUzLjEzNzQ4MjMyWiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSBDT1BZIGZpbGU6ZGYyMDVhMGVmNmU2ZGY4OTQ3Y2UwYTdhZTllMzdiNmE1NTg4MDM1NjQ3ZjM4YTQ5YjhiMDczMjEwMDNhOGEwMSBpbiAvdXNyL2xvY2FsL2Jpbi8gIn0seyJjcmVhdGVkIjoiMjAyMi0wNC0yMFQxMzoyOTo1My4yMjk4MTM3NjhaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApICBFTlRSWVBPSU5UIFtcImRvY2tlci1lbnRyeXBvaW50LnNoXCJdIiwiZW1wdHlfbGF5ZXIiOnRydWV9LHsiY3JlYXRlZCI6IjIwMjItMDQtMjBUMTM6Mjk6NTMuMzI1ODk2Mzc5WiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSAgRVhQT1NFIDYzNzkiLCJlbXB0eV9sYXllciI6dHJ1ZX0seyJjcmVhdGVkIjoiMjAyMi0wNC0yMFQxMzoyOTo1My40MTg3NTA0NFoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIENNRCBbXCJyZWRpcy1zZXJ2ZXJcIl0iLCJlbXB0eV9sYXllciI6dHJ1ZX1dLCJvcyI6ImxpbnV4Iiwicm9vdGZzIjp7InR5cGUiOiJsYXllcnMiLCJkaWZmX2lkcyI6WyJzaGEyNTY6OWMxYjZkZDZjMWU2YmU5ZmRkMmIxOTg3NzgzODI0NjcwZDNiMGRkN2FlOGFkNmY1N2RjM2NlYTU3MzlhYzcxZSIsInNoYTI1NjpkNjVlMzcxZGEwNDUzZGRiOThjNmJlMjJkY2M5MGU3YTZlYjg3NWUyMTMyMjEwNjU3ZGRlODMyMmNiMjU3ZGM2Iiwic2hhMjU2OmYwMjI4YjYwNWI0YWY3MTgxYzg5YzI2OGQzMzNhMGQ0MWQ4MTVmZTMwZGRhMWU3ZjQ4MWYwMmRlZTM2NDJkMjciLCJzaGEyNTY6Yjk1OTIzNGJhNzlhMzYzZTJlYmJkYjY1MmIzM2RlOTRkZjg3YzI0YmE2M2Q3OGMzNGI4YzA4MjM5MzBjZDk0YyIsInNoYTI1NjpjZmNlY2Q4YjBjNDNiMDJmNDY2ZTc3YTYyYjBlNTA3ZGY3OTVkNzUyZjMyZmFmYjM3YzlhODhlMDBlOWQxOTM0Iiwic2hhMjU2OjY1ZDhkYjNhZjMzNTgwZTMyNzRjN2RiZWE2NjY1MWI1MWUyZDc0ZGNlMDRjM2E3YWQ4MjkyYjAzOTI3NWVlZDMiXX19",
+      "imageID": "sha256:3c3da61c4be0fb9e93fc84fb702b6a1e01d8c43ffae4d2ea88192803c2b44191",
+      "imageSize": 112609433,
+      "layers": [
+        {
+          "digest": "sha256:9c1b6dd6c1e6be9fdd2b1987783824670d3b0dd7ae8ad6f57dc3cea5739ac71e",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 80400891
+        },
+        {
+          "digest": "sha256:d65e371da0453ddb98c6be22dcc90e7a6eb875e2132210657dde8322cb257dc6",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 328566
+        },
+        {
+          "digest": "sha256:f0228b605b4af7181c89c268d333a0d41d815fe30dda1e7f481f02dee3642d27",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 4125001
+        },
+        {
+          "digest": "sha256:b959234ba79a363e2ebbdb652b33de94df87c24ba63d78c34b8c0823930cd94c",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 27754601
+        },
+        {
+          "digest": "sha256:cfcecd8b0c43b02f466e77a62b0e507df795d752f32fafb37c9a88e00e9d1934",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 0
+        },
+        {
+          "digest": "sha256:65d8db3af33580e3274c7dbea66651b51e2d74dce04c3a7ad8292b039275eed3",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 374
+        }
+      ],
+      "manifest": "ewogICAic2NoZW1hVmVyc2lvbiI6IDIsCiAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5kaXN0cmlidXRpb24ubWFuaWZlc3QudjIranNvbiIsCiAgICJjb25maWciOiB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5jb250YWluZXIuaW1hZ2UudjEranNvbiIsCiAgICAgICJzaXplIjogNzY5OCwKICAgICAgImRpZ2VzdCI6ICJzaGEyNTY6M2MzZGE2MWM0YmUwZmI5ZTkzZmM4NGZiNzAyYjZhMWUwMWQ4YzQzZmZhZTRkMmVhODgxOTI4MDNjMmI0NDE5MSIKICAgfSwKICAgImxheWVycyI6IFsKICAgICAgewogICAgICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLAogICAgICAgICAic2l6ZSI6IDMxMzc4OTc5LAogICAgICAgICAiZGlnZXN0IjogInNoYTI1NjoxZmUxNzJlNDg1MGYwM2JiNDVkNDFhMjAxNzQxMTJiYzExOWZiZmVjNDJhNjUwZWRiYmQ4NDkxYWVlMzJlM2MzIgogICAgICB9LAogICAgICB7CiAgICAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsCiAgICAgICAgICJzaXplIjogMTczMSwKICAgICAgICAgImRpZ2VzdCI6ICJzaGEyNTY6NmZiY2QzNDdiZjk5NmVlZmI4YmZiNzRmNTFkNGQ0ODAzODg3MjVjNDJiNTQxYmNjNmViOWUwMjExYmQ2YTk5NSIKICAgICAgfSwKICAgICAgewogICAgICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLAogICAgICAgICAic2l6ZSI6IDE0MTA1MDAsCiAgICAgICAgICJkaWdlc3QiOiAic2hhMjU2Ojk5MzExNGM2NzYyNzE5NmIzOWFjYmJhNjM2MzNjMzc0ZmUyOWMwNzkzNWM5Njk5YzkzMjUwNDM0MjhhZWNkMDIiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAgIm1lZGlhVHlwZSI6ICJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmltYWdlLnJvb3Rmcy5kaWZmLnRhci5nemlwIiwKICAgICAgICAgInNpemUiOiA4MzMwNDIwLAogICAgICAgICAiZGlnZXN0IjogInNoYTI1NjoyYTU2MDI2MGNhMzlmOGQyNDA5ZjA4OTRhMTMxZGVlZTI1NmI3YjZjMzUxYzZmMzg4MWUyMDViMjE3MTA2ZWEwIgogICAgICB9LAogICAgICB7CiAgICAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsCiAgICAgICAgICJzaXplIjogMTMzLAogICAgICAgICAiZGlnZXN0IjogInNoYTI1NjpiNzE3OTg4NmEyOTIyNDQ5MGJhY2NjZDIxYTQxYWFkMGViY2NmOWYzNTUwNDEwYTk0N2RkMTc4MjliMjk2NDNhIgogICAgICB9LAogICAgICB7CiAgICAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsCiAgICAgICAgICJzaXplIjogNDEwLAogICAgICAgICAiZGlnZXN0IjogInNoYTI1Njo4OTAxZmZlMmJlODQyOTczYTRkZDhhMDdlNjAwM2M5ZTM4YTlhMDliNWFmNDg1NDE1YmJiNThlNGUzMDQ1MWQ1IgogICAgICB9CiAgIF0KfQ==",
+      "manifestDigest": "sha256:226cbafc637cd58cf008bf87ec9d1548ad1b672ef4279433495bdff100cdb883",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "os": "linux",
+      "repoDigests": [
+        "index.docker.io/library/redis@sha256:b7fd1a2c89d09a836f659d72c52d27b9f71202c97014a47639f87c992e8c0f1b"
+      ],
+      "tags": [],
+      "userInput": "redis:6.2.6"
+    },
+    "name": "redis",
+    "type": "image",
+    "version": "6.2.6"
+  }
+}

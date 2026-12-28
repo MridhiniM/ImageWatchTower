@@ -1,0 +1,26 @@
+# Local development: Postgres for imgwatch (M2). The API joins in M3.
+# Password comes from the git-ignored .env (scripts/dev-db-secret.sh).
+name: imgwatch
+
+services:
+  postgres:
+    # postgres:17-alpine, pinned by index digest
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_USER: imgwatch
+      POSTGRES_DB: imgwatch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/dev-db-secret.sh first}
+      # A subdirectory of the mount: an ext4 volume root has lost+found (SPEC 16).
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "127.0.0.1:55432:5432"  # localhost only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "imgwatch", "-d", "imgwatch"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

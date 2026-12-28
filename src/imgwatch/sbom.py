@@ -15,6 +15,7 @@ from imgwatch.proc import (
     clean_env,
     error_summary,
     run,
+    without_nul,
 )
 
 # Image reference grammar, from github.com/distribution/reference (no IPv6 hosts).
@@ -22,9 +23,9 @@ _DOMAIN_PART = r"(?:[a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])"
 _DOMAIN = rf"{_DOMAIN_PART}(?:\.{_DOMAIN_PART})*(?::[0-9]+)?"
 _PATH_PART = r"[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*"
 _NAME = rf"(?:{_DOMAIN}/)?{_PATH_PART}(?:/{_PATH_PART})*"
-_TAG = r"[\w][\w.-]{0,127}"
+_TAG = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}"  # ASCII only; \w would accept any Unicode letter
 _DIGEST = r"[A-Za-z][A-Za-z0-9]*(?:[-_+.][A-Za-z][A-Za-z0-9]*)*:[0-9a-fA-F]{32,}"
-_REFERENCE = re.compile(rf"(?P<name>{_NAME})(?::{_TAG})?(?:@{_DIGEST})?")
+_REFERENCE = re.compile(rf"(?P<name>{_NAME})(?::(?P<tag>{_TAG}))?(?:@(?P<digest>{_DIGEST}))?")
 _PLATFORM = re.compile(r"(?P<os>[a-z0-9]+)/(?P<arch>[a-z0-9_]+)(?:/[a-z0-9]+)?")
 _SHA256 = re.compile(r"sha256:[0-9a-f]{64}")
 
@@ -40,6 +41,41 @@ def validate_image_ref(ref: str) -> str:
     if len(m["name"]) > 255:
         raise InvalidInput("image name is longer than 255 characters")
     return ref
+
+
+DOCKER_HUB_ALIASES = frozenset({"docker.io", "index.docker.io", "registry-1.docker.io"})
+
+
+def normalize_repository(name: str) -> str:
+    """Canonical repository name for storing and matching (SPEC 5.2).
+
+    nginx, library/nginx, index.docker.io/library/nginx -> docker.io/library/nginx
+    """
+    first, _, rest = name.partition("/")
+    if rest and ("." in first or ":" in first or first == "localhost"):
+        domain, path = first, rest
+    else:
+        domain, path = "docker.io", name
+    if domain in DOCKER_HUB_ALIASES:
+        domain = "docker.io"
+        if "/" not in path:
+            path = f"library/{path}"
+    return f"{domain}/{path}"
+
+
+@dataclass(frozen=True)
+class Reference:
+    repository: str  # normalised
+    tag: str | None
+    digest: str | None
+
+
+def parse_reference(ref: str) -> Reference:
+    validate_image_ref(ref)
+    m = _REFERENCE.fullmatch(ref)
+    if m is None:  # unreachable after validation; kept as a real check, not an assert
+        raise InvalidInput(f"not a valid image reference: {ref[:100]!r}")
+    return Reference(normalize_repository(m["name"]), m["tag"], m["digest"])
 
 
 def validate_platform(platform: str) -> tuple[str, str]:
@@ -60,6 +96,34 @@ class Sbom:
     syft_version: str
     package_count: int
     document: dict[str, Any]
+
+    @property
+    def repository(self) -> str:
+        if self.repo_digests:
+            return normalize_repository(self.repo_digests[0].split("@", 1)[0])
+        return parse_reference(self.image_ref).repository
+
+    @property
+    def index_digests(self) -> list[tuple[str, str]]:
+        """(normalised repository, digest) for each repo digest Syft reported."""
+        out = []
+        for rd in self.repo_digests:
+            repo, digest = rd.split("@", 1)
+            out.append((normalize_repository(repo), digest))
+        return out
+
+
+def syft_version(settings: Settings) -> str:
+    """The installed Syft version, without pulling anything (for SBOM reuse)."""
+    env = clean_env({"SYFT_CHECK_FOR_APP_UPDATE": "false"})
+    result = run([settings.syft, "version", "-o", "json"], timeout=30, env=env)
+    try:
+        version = json.loads(result.stdout)["version"]
+    except (json.JSONDecodeError, KeyError, TypeError) as e:
+        raise BadToolOutput("could not read the Syft version", error_summary(result.stderr)) from e
+    if result.returncode != 0 or not isinstance(version, str):
+        raise BadToolOutput("could not read the Syft version", error_summary(result.stderr))
+    return version
 
 
 def _classify_syft_failure(ref: str, platform: str, stderr: str) -> ScanFailed:
@@ -88,6 +152,7 @@ def _is_rate_limited(stderr: str) -> bool:
 
 
 def parse_syft(doc: Any, requested_platform: str) -> Sbom:
+    doc = without_nul(doc)  # Postgres cannot store NUL in text or JSONB
     try:
         if doc["descriptor"]["name"] != "syft":
             raise BadToolOutput("syft output is not a Syft SBOM")

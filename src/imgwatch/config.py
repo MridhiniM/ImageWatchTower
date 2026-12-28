@@ -1,10 +1,13 @@
 """Settings from the environment."""
 
+import hashlib
 import os
 import shutil
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
+
+import yaml
 
 from imgwatch.proc import InvalidInput, ToolNotFound
 
@@ -22,6 +25,12 @@ class Settings:
     grype_db_dir: Path
     scan_timeout_s: float = DEFAULT_SCAN_TIMEOUT_S
     db_update_timeout_s: float = DEFAULT_DB_UPDATE_TIMEOUT_S
+    db_source: str = "live"  # "frozen-demo" only via frozen_settings()
+    frozen_built: str = ""  # DB build time recorded in FROZEN.txt, for the banner
+
+    @property
+    def frozen(self) -> bool:
+        return self.db_source == "frozen-demo"
 
 
 def _tool(name: str, environ: Mapping[str, str]) -> str:
@@ -60,3 +69,78 @@ def load_settings(environ: Mapping[str, str] | None = None) -> Settings:
     db_dir = default_db_dir(env)
     assert_not_frozen(db_dir)
     return Settings(syft=_tool("syft", env), grype=_tool("grype", env), grype_db_dir=db_dir)
+
+
+def _sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def frozen_settings(base: Settings, frozen_dir: Path) -> Settings:
+    """Demo only (SPEC section 15): read the frozen DB with the exact Grype that made it."""
+    marker = frozen_dir / FROZEN_DB_MARKER
+    if not marker.is_file():
+        raise InvalidInput(f"{frozen_dir} is not a frozen DB (no {FROZEN_DB_MARKER})")
+    fields = dict(line.split(":", 1) for line in marker.read_text().splitlines() if ":" in line)
+    want = fields.get("grype_binary_sha256", "").strip()
+    got = _sha256(base.grype)
+    if not want or want != got:
+        raise InvalidInput(
+            f"the frozen DB was made by a different Grype binary (FROZEN.txt has "
+            f"{want[:12] or 'none'}..., {base.grype} is {got[:12]}...); refusing"
+        )
+    return replace(
+        base,
+        grype_db_dir=frozen_dir,
+        db_source="frozen-demo",
+        frozen_built=fields.get("Built", "").strip(),
+    )
+
+
+def database_url(environ: Mapping[str, str] | None = None) -> str:
+    env = os.environ if environ is None else environ
+    url = env.get("IMGWATCH_DATABASE_URL", "")
+    if not url:
+        raise InvalidInput("IMGWATCH_DATABASE_URL is not set (see .env.example)")
+    return url
+
+
+@dataclass(frozen=True)
+class WatchItem:
+    image: str
+    platform: str = DEFAULT_PLATFORM
+
+
+MAX_WATCHLIST = 200
+
+
+def load_watchlist(path: Path) -> list[WatchItem]:
+    """watchlist.yaml: {images: [{image: REF, platform: os/arch (optional)}]}."""
+    from imgwatch.sbom import validate_image_ref, validate_platform
+
+    try:
+        doc = yaml.safe_load(path.read_text())
+    except (OSError, yaml.YAMLError) as e:
+        raise InvalidInput(f"cannot read watchlist {path}: {e}") from e
+    if not isinstance(doc, dict) or set(doc) != {"images"} or not isinstance(doc["images"], list):
+        raise InvalidInput(f"{path}: expected a mapping with one key, 'images', holding a list")
+    if len(doc["images"]) > MAX_WATCHLIST:
+        raise InvalidInput(f"{path}: more than {MAX_WATCHLIST} images")
+
+    items: list[WatchItem] = []
+    for n, entry in enumerate(doc["images"], 1):
+        if not isinstance(entry, dict) or not set(entry) <= {"image", "platform"}:
+            raise InvalidInput(f"{path}: entry {n} must have 'image' and optional 'platform'")
+        image, platform = entry.get("image"), entry.get("platform", DEFAULT_PLATFORM)
+        if not isinstance(image, str) or not isinstance(platform, str):
+            raise InvalidInput(f"{path}: entry {n}: image and platform must be strings")
+        validate_image_ref(image)
+        validate_platform(platform)
+        item = WatchItem(image, platform)
+        if item in items:
+            raise InvalidInput(f"{path}: entry {n} is a duplicate")
+        items.append(item)
+    return items

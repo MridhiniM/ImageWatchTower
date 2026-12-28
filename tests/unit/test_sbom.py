@@ -8,7 +8,13 @@ import pytest
 from imgwatch import sbom
 from imgwatch.config import Settings
 from imgwatch.proc import BadToolOutput, Completed, InvalidInput, ScanFailed
-from imgwatch.sbom import create_sbom, parse_syft, validate_image_ref, validate_platform
+from imgwatch.sbom import (
+    create_sbom,
+    parse_reference,
+    parse_syft,
+    validate_image_ref,
+    validate_platform,
+)
 
 from .conftest import SYFT_JSON, error_text
 
@@ -49,6 +55,9 @@ def test_valid_image_refs(ref: str) -> None:
         "nginx\n",
         "../etc/passwd",
         "nginx:tag with space",
+        "nginx:tågé",  # non-ASCII letters
+        "nginx:١٢٣",  # Arabic-Indic digits, which \w would accept
+        "nginx:１",  # fullwidth digit
         "nginx@sha256:short",
         "a" * 600,
     ],
@@ -191,3 +200,33 @@ def test_syft_garbage_output(monkeypatch: pytest.MonkeyPatch, settings: Settings
     monkeypatch.setattr(sbom, "run", FakeRun([Completed(0, "not json", "")]))
     with pytest.raises(BadToolOutput):
         create_sbom("nginx:1.21.6", "linux/amd64", settings)
+
+
+@pytest.mark.parametrize(
+    ("ref", "repository", "tag", "digest"),
+    [
+        ("nginx", "docker.io/library/nginx", None, None),
+        ("nginx:1.21.6", "docker.io/library/nginx", "1.21.6", None),
+        ("library/nginx", "docker.io/library/nginx", None, None),
+        ("index.docker.io/library/nginx", "docker.io/library/nginx", None, None),
+        ("registry-1.docker.io/bitnami/redis:7", "docker.io/bitnami/redis", "7", None),
+        (f"nginx:1.21.6@{DIGEST}", "docker.io/library/nginx", "1.21.6", DIGEST),
+        ("localhost:5001/imgwatch/api:dev", "localhost:5001/imgwatch/api", "dev", None),
+        ("kind-registry:5000/imgwatch/scanner", "kind-registry:5000/imgwatch/scanner", None, None),
+        ("ghcr.io/org/img", "ghcr.io/org/img", None, None),
+    ],
+)
+def test_parse_reference(ref: str, repository: str, tag: str | None, digest: str | None) -> None:
+    r = parse_reference(ref)
+    assert (r.repository, r.tag, r.digest) == (repository, tag, digest)
+
+
+def test_sbom_digests_are_normalised(syft_doc: Any) -> None:
+    s = parse_syft(syft_doc, "linux/amd64")
+    assert s.repository == "docker.io/library/nginx"
+    assert s.index_digests == [
+        (
+            "docker.io/library/nginx",
+            "sha256:2bcabc23b45489fb0885d69a06ba1d648aeda973fae7bb981bafbb884165e514",
+        )
+    ]

@@ -35,3 +35,6 @@ crash.log
 
 # Untrimmed scanner output (scripts/capture-fixtures.sh); trimmed copies are committed
 tests/fixtures/raw/
+
+# Local watchlist (watchlist.example.yaml is the template)
+/watchlist.yaml

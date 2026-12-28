@@ -1,5 +1,6 @@
 import copy
 import io
+import json
 from collections.abc import Mapping, Sequence
 from datetime import timedelta
 from pathlib import Path
@@ -12,7 +13,7 @@ from imgwatch.config import Settings
 from imgwatch.proc import BadToolOutput, Completed, DatabaseError, ScanFailed, ToolTimeout
 from imgwatch.scanner import Severity, parse_grype, update_db
 
-from .conftest import FIXTURE_NOW, error_text
+from .conftest import FIXTURE_NOW, FIXTURES, error_text
 
 
 def test_parse_real_grype_output(grype_doc: Any) -> None:
@@ -130,3 +131,13 @@ def test_real_grype_errors_are_classified(fixture: str, error: type, message: st
     exc = scanner._classify_grype_failure(error_text(fixture))
     assert type(exc) is error
     assert message in exc.message
+
+
+def test_empty_fix_state_from_cpe_match_is_unknown() -> None:
+    # Real redis:6.2.6 output: Grype reports fix.state "" for nvd:cpe binary matches.
+    doc = json.loads((FIXTURES / "redis-6.2.6-linux-amd64.grype.json").read_text())
+    raw = [m for m in doc["matches"] if m["vulnerability"]["fix"]["state"] == ""]
+    assert raw, "fixture should contain a real empty fix state"
+    r = parse_grype(doc, now=FIXTURE_NOW)
+    (f,) = [f for f in r.findings if f.vuln_id == raw[0]["vulnerability"]["id"]]
+    assert f.fix_state == "unknown"

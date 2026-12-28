@@ -1,0 +1,3476 @@
+{
+  "descriptor": {
+    "db": {
+      "providers": {
+        "alma": {
+          "captured": "2026-12-26T00:19:29Z",
+          "input": "xxh64:b9f917e6606b6eb7"
+        },
+        "alpine": {
+          "captured": "2026-12-26T00:19:52Z",
+          "input": "xxh64:0bafcfb7b81f1945"
+        },
+        "amazon": {
+          "captured": "2026-12-26T00:19:25Z",
+          "input": "xxh64:e5de491f1aa48f08"
+        },
+        "arch": {
+          "captured": "2026-12-25T00:19:03Z",
+          "input": "xxh64:d52db8feee4eac51"
+        },
+        "bitnami": {
+          "captured": "2026-12-26T00:19:27Z",
+          "input": "xxh64:123962ce9bab22c1"
+        },
+        "chainguard": {
+          "captured": "2026-12-26T00:19:32Z",
+          "input": "xxh64:8b4eec2dc9d7ba6a"
+        },
+        "chainguard-libraries": {
+          "captured": "2026-12-26T00:19:27Z",
+          "input": "xxh64:ffee10c316d3a2ab"
+        },
+        "debian": {
+          "captured": "2026-12-26T00:19:48Z",
+          "input": "xxh64:3c1d7da64a1f6e66"
+        },
+        "dhi": {
+          "captured": "2026-12-26T00:20:25Z",
+          "input": "xxh64:83943a4941b2015c"
+        },
+        "echo": {
+          "captured": "2026-12-26T00:19:48Z",
+          "input": "xxh64:1e2f9a15ac3e2e13"
+        },
+        "eol": {
+          "captured": "2026-12-26T00:19:50Z",
+          "input": "xxh64:0197c4d522355628"
+        },
+        "epss": {
+          "captured": "2026-12-26T00:19:28Z",
+          "input": "xxh64:c0afd1ce45aa3791"
+        },
+        "fedora": {
+          "captured": "2026-12-26T00:20:11Z",
+          "input": "xxh64:340ef4e784ae1936"
+        },
+        "github": {
+          "captured": "2026-12-26T00:20:18Z",
+          "input": "xxh64:1e0c15d450c3ef1e"
+        },
+        "govulndb": {
+          "captured": "2026-12-26T00:19:53Z",
+          "input": "xxh64:8ee060888419b701"
+        },
+        "hummingbird": {
+          "captured": "2026-12-26T00:23:00Z",
+          "input": "xxh64:50e2eed8afbbc2f6"
+        },
+        "kev": {
+          "captured": "2026-12-26T00:19:46Z",
+          "input": "xxh64:1b33e44afc322faf"
+        },
+        "mariner": {
+          "captured": "2026-12-26T00:19:20Z",
+          "input": "xxh64:5aa1a948c53aecc2"
+        },
+        "minimos": {
+          "captured": "2026-12-26T00:19:59Z",
+          "input": "xxh64:d77a732261960988"
+        },
+        "nvd": {
+          "captured": "2026-12-26T00:20:37Z",
+          "input": "xxh64:e35ddaff49ae75ec"
+        },
+        "oracle": {
+          "captured": "2026-12-26T00:19:34Z",
+          "input": "xxh64:bfec71dabf11bae4"
+        },
+        "photon": {
+          "captured": "2026-12-23T00:18:54Z",
+          "input": "xxh64:b78346cbc176b0c9"
+        },
+        "rapidfort": {
+          "captured": "2026-12-26T00:20:38Z",
+          "input": "xxh64:5de756cf725d33a6"
+        },
+        "rhel": {
+          "captured": "2026-12-26T00:21:14Z",
+          "input": "xxh64:cb9219dc5f57210e"
+        },
+        "secureos": {
+          "captured": "2026-12-26T00:19:21Z",
+          "input": "xxh64:c409ac830dbc1ebe"
+        },
+        "sles": {
+          "captured": "2026-12-26T00:21:55Z",
+          "input": "xxh64:f524270c49213ed1"
+        },
+        "ubuntu": {
+          "captured": "2026-12-26T00:20:44Z",
+          "input": "xxh64:aabff725e43b5306"
+        },
+        "wolfi": {
+          "captured": "2026-12-26T00:19:27Z",
+          "input": "xxh64:fbea10f31cea7924"
+        }
+      },
+      "status": {
+        "built": "2026-12-26T06:18:44Z",
+        "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-23T00:18:54Z_1798265924.tar.zst?checksum=sha256%3A55aae19139e6bdd08776f0807ac9e1bfa42e316e2e54791e0ad03601f3b992fb",
+        "schemaVersion": "v6.1.11",
+        "valid": true
+      }
+    },
+    "name": "grype",
+    "timestamp": "2026-12-26T21:55:49.672035+05:30",
+    "version": "0.124.0"
+  },
+  "distro": {
+    "idLike": [],
+    "name": "debian",
+    "version": "11.2"
+  },
+  "matches": [
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libc-bin:libc-bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc-bin:libc_bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc_bin:libc-bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc_bin:libc_bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc:libc-bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc:libc_bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*"
+        ],
+        "id": "912aa81a5d0178f6",
+        "language": "",
+        "licenses": [
+          "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libc-bin/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/libc-bin/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.conffiles",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.conffiles"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.md5sums"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.list",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.list"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.postinst",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.postinst"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.triggers",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.triggers"
+          }
+        ],
+        "name": "libc-bin",
+        "purl": "pkg:deb/debian/libc-bin@2.31-13%2Bdeb11u2?arch=amd64&distro=debian-11.2&upstream=glibc",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "glibc"
+          }
+        ],
+        "version": "2.31-13+deb11u2"
+      },
+      "matchDetails": [
+        {
+          "fix": {
+            "suggestedVersion": "2.31-13+deb11u7"
+          },
+          "found": {
+            "versionConstraint": "< 2.31-13+deb11u7 (deb)",
+            "vulnerabilityID": "CVE-2023-4911"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "glibc",
+              "version": "2.31-13+deb11u2"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 7.8,
+                "exploitabilityScore": 1.9,
+                "impactScore": 5.9
+              },
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            },
+            {
+              "metrics": {
+                "baseScore": 7.8,
+                "exploitabilityScore": 1.9,
+                "impactScore": 5.9
+              },
+              "source": "secalert@redhat.com",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2023-4911",
+              "cwe": "CWE-122",
+              "source": "secalert@redhat.com",
+              "type": "Secondary"
+            },
+            {
+              "cve": "CVE-2023-4911",
+              "cwe": "CWE-787",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2023-4911",
+          "description": "A buffer overflow was discovered in the GNU C Library's dynamic loader ld.so while processing the GLIBC_TUNABLES environment variable. This issue could allow a local attacker to use maliciously crafted GLIBC_TUNABLES environment variables when launching binaries with SUID permission to execute code with elevated privileges.",
+          "epss": [
+            {
+              "cve": "CVE-2023-4911",
+              "date": "2026-12-25",
+              "epss": 0.63769,
+              "percentile": 0.99259
+            }
+          ],
+          "id": "CVE-2023-4911",
+          "knownExploited": [
+            {
+              "cve": "CVE-2023-4911",
+              "cwes": [
+                "CWE-122"
+              ],
+              "dateAdded": "2023-11-21",
+              "dueDate": "2023-12-12",
+              "knownRansomwareCampaignUse": "unknown",
+              "notes": "This vulnerability affects a common open-source component, third-party library, or a protocol used by different products. Please check with specific vendors for information on patching status. For more information, please see: https://sourceware.org/git/?p=glibc.git; a=commitdiff; h=1056e5b4c3f2d90ed2b4a55f96add28da2f4c8fa, https://access.redhat.com/security/cve/cve-2023-4911, https://www.debian.org/security/2023/dsa-5514",
+              "product": "GNU C Library",
+              "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+              "urls": [
+                "https://nvd.nist.gov/vuln/detail/CVE-2023-4911"
+              ],
+              "vendorProject": "GNU"
+            }
+          ],
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://access.redhat.com/errata/RHSA-2023:5453",
+            "https://access.redhat.com/errata/RHSA-2023:5454",
+            "https://access.redhat.com/errata/RHSA-2023:5455",
+            "https://access.redhat.com/errata/RHSA-2023:5476",
+            "https://access.redhat.com/errata/RHSA-2024:0033",
+            "https://access.redhat.com/security/cve/CVE-2023-4911",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2238352",
+            "https://www.qualys.com/2023/10/03/cve-2023-4911/looney-tunables-local-privilege-escalation-glibc-ld-so.txt",
+            "https://www.qualys.com/cve-2023-4911/",
+            "http://packetstormsecurity.com/files/174986/glibc-ld.so-Local-Privilege-Escalation.html",
+            "http://packetstormsecurity.com/files/176288/Glibc-Tunables-Privilege-Escalation.html",
+            "http://seclists.org/fulldisclosure/2023/Oct/11",
+            "http://www.openwall.com/lists/oss-security/2023/10/03/2",
+            "http://www.openwall.com/lists/oss-security/2023/10/03/3",
+            "http://www.openwall.com/lists/oss-security/2023/10/05/1",
+            "http://www.openwall.com/lists/oss-security/2023/10/13/11",
+            "http://www.openwall.com/lists/oss-security/2023/10/14/3",
+            "http://www.openwall.com/lists/oss-security/2023/10/14/5",
+            "http://www.openwall.com/lists/oss-security/2023/10/14/6",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/4DBUQRRPB47TC3NJOUIBVWUGFHBJAFDL/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/DFG4P76UHHZEWQ26FWBXG76N2QLKKPZA/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/NDAQWHTSVOCOZ5K6KPIWKRT3JX4RTZUR/",
+            "https://security.gentoo.org/glsa/202310-03",
+            "https://security.netapp.com/advisory/ntap-20231013-0006/",
+            "https://www.debian.org/security/2023/dsa-5514",
+            "https://www.exploit-db.com/exploits/52479",
+            "https://cert-portal.siemens.com/productcert/html/ssa-082556.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-794697.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-831302.html",
+            "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-4911"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [
+          {
+            "id": "DSA-5514-1",
+            "link": "https://security-tracker.debian.org/tracker/DSA-5514-1"
+          }
+        ],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 7.8,
+              "exploitabilityScore": 1.9,
+              "impactScore": 5.9
+            },
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2023-4911",
+            "cwe": "CWE-122",
+            "source": "secalert@redhat.com",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2023-4911",
+            "cwe": "CWE-787",
+            "source": "nvd@nist.gov",
+            "type": "Primary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2023-4911",
+        "description": "A buffer overflow was discovered in the GNU C Library's dynamic loader ld.so while processing the GLIBC_TUNABLES environment variable. This issue could allow a local attacker to use maliciously crafted GLIBC_TUNABLES environment variables when launching binaries with SUID permission to execute code with elevated privileges.",
+        "epss": [
+          {
+            "cve": "CVE-2023-4911",
+            "date": "2026-12-25",
+            "epss": 0.63769,
+            "percentile": 0.99259
+          }
+        ],
+        "fix": {
+          "available": [
+            {
+              "date": "2023-10-03",
+              "kind": "advisory",
+              "version": "2.31-13+deb11u7"
+            }
+          ],
+          "state": "fixed",
+          "versions": [
+            "2.31-13+deb11u7"
+          ]
+        },
+        "id": "CVE-2023-4911",
+        "knownExploited": [
+          {
+            "cve": "CVE-2023-4911",
+            "cwes": [
+              "CWE-122"
+            ],
+            "dateAdded": "2023-11-21",
+            "dueDate": "2023-12-12",
+            "knownRansomwareCampaignUse": "unknown",
+            "notes": "This vulnerability affects a common open-source component, third-party library, or a protocol used by different products. Please check with specific vendors for information on patching status. For more information, please see: https://sourceware.org/git/?p=glibc.git; a=commitdiff; h=1056e5b4c3f2d90ed2b4a55f96add28da2f4c8fa, https://access.redhat.com/security/cve/cve-2023-4911, https://www.debian.org/security/2023/dsa-5514",
+            "product": "GNU C Library",
+            "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+            "urls": [
+              "https://nvd.nist.gov/vuln/detail/CVE-2023-4911"
+            ],
+            "vendorProject": "GNU"
+          }
+        ],
+        "namespace": "debian:distro:debian:11",
+        "risk": 80.325,
+        "severity": "High",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libc6:libc6:2.31-13\\+deb11u2:*:*:*:*:*:*:*"
+        ],
+        "id": "c57effabc51d813a",
+        "language": "",
+        "licenses": [
+          "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libc6/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/libc6/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc6:amd64.conffiles",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc6:amd64.conffiles"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc6:amd64.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc6:amd64.md5sums"
+          }
+        ],
+        "name": "libc6",
+        "purl": "pkg:deb/debian/libc6@2.31-13%2Bdeb11u2?arch=amd64&distro=debian-11.2&upstream=glibc",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "glibc"
+          }
+        ],
+        "version": "2.31-13+deb11u2"
+      },
+      "matchDetails": [
+        {
+          "fix": {
+            "suggestedVersion": "2.31-13+deb11u7"
+          },
+          "found": {
+            "versionConstraint": "< 2.31-13+deb11u7 (deb)",
+            "vulnerabilityID": "CVE-2023-4911"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "glibc",
+              "version": "2.31-13+deb11u2"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 7.8,
+                "exploitabilityScore": 1.9,
+                "impactScore": 5.9
+              },
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            },
+            {
+              "metrics": {
+                "baseScore": 7.8,
+                "exploitabilityScore": 1.9,
+                "impactScore": 5.9
+              },
+              "source": "secalert@redhat.com",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2023-4911",
+              "cwe": "CWE-122",
+              "source": "secalert@redhat.com",
+              "type": "Secondary"
+            },
+            {
+              "cve": "CVE-2023-4911",
+              "cwe": "CWE-787",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2023-4911",
+          "description": "A buffer overflow was discovered in the GNU C Library's dynamic loader ld.so while processing the GLIBC_TUNABLES environment variable. This issue could allow a local attacker to use maliciously crafted GLIBC_TUNABLES environment variables when launching binaries with SUID permission to execute code with elevated privileges.",
+          "epss": [
+            {
+              "cve": "CVE-2023-4911",
+              "date": "2026-12-25",
+              "epss": 0.63769,
+              "percentile": 0.99259
+            }
+          ],
+          "id": "CVE-2023-4911",
+          "knownExploited": [
+            {
+              "cve": "CVE-2023-4911",
+              "cwes": [
+                "CWE-122"
+              ],
+              "dateAdded": "2023-11-21",
+              "dueDate": "2023-12-12",
+              "knownRansomwareCampaignUse": "unknown",
+              "notes": "This vulnerability affects a common open-source component, third-party library, or a protocol used by different products. Please check with specific vendors for information on patching status. For more information, please see: https://sourceware.org/git/?p=glibc.git; a=commitdiff; h=1056e5b4c3f2d90ed2b4a55f96add28da2f4c8fa, https://access.redhat.com/security/cve/cve-2023-4911, https://www.debian.org/security/2023/dsa-5514",
+              "product": "GNU C Library",
+              "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+              "urls": [
+                "https://nvd.nist.gov/vuln/detail/CVE-2023-4911"
+              ],
+              "vendorProject": "GNU"
+            }
+          ],
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://access.redhat.com/errata/RHSA-2023:5453",
+            "https://access.redhat.com/errata/RHSA-2023:5454",
+            "https://access.redhat.com/errata/RHSA-2023:5455",
+            "https://access.redhat.com/errata/RHSA-2023:5476",
+            "https://access.redhat.com/errata/RHSA-2024:0033",
+            "https://access.redhat.com/security/cve/CVE-2023-4911",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2238352",
+            "https://www.qualys.com/2023/10/03/cve-2023-4911/looney-tunables-local-privilege-escalation-glibc-ld-so.txt",
+            "https://www.qualys.com/cve-2023-4911/",
+            "http://packetstormsecurity.com/files/174986/glibc-ld.so-Local-Privilege-Escalation.html",
+            "http://packetstormsecurity.com/files/176288/Glibc-Tunables-Privilege-Escalation.html",
+            "http://seclists.org/fulldisclosure/2023/Oct/11",
+            "http://www.openwall.com/lists/oss-security/2023/10/03/2",
+            "http://www.openwall.com/lists/oss-security/2023/10/03/3",
+            "http://www.openwall.com/lists/oss-security/2023/10/05/1",
+            "http://www.openwall.com/lists/oss-security/2023/10/13/11",
+            "http://www.openwall.com/lists/oss-security/2023/10/14/3",
+            "http://www.openwall.com/lists/oss-security/2023/10/14/5",
+            "http://www.openwall.com/lists/oss-security/2023/10/14/6",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/4DBUQRRPB47TC3NJOUIBVWUGFHBJAFDL/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/DFG4P76UHHZEWQ26FWBXG76N2QLKKPZA/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/NDAQWHTSVOCOZ5K6KPIWKRT3JX4RTZUR/",
+            "https://security.gentoo.org/glsa/202310-03",
+            "https://security.netapp.com/advisory/ntap-20231013-0006/",
+            "https://www.debian.org/security/2023/dsa-5514",
+            "https://www.exploit-db.com/exploits/52479",
+            "https://cert-portal.siemens.com/productcert/html/ssa-082556.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-794697.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-831302.html",
+            "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-4911"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [
+          {
+            "id": "DSA-5514-1",
+            "link": "https://security-tracker.debian.org/tracker/DSA-5514-1"
+          }
+        ],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 7.8,
+              "exploitabilityScore": 1.9,
+              "impactScore": 5.9
+            },
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2023-4911",
+            "cwe": "CWE-122",
+            "source": "secalert@redhat.com",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2023-4911",
+            "cwe": "CWE-787",
+            "source": "nvd@nist.gov",
+            "type": "Primary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2023-4911",
+        "description": "A buffer overflow was discovered in the GNU C Library's dynamic loader ld.so while processing the GLIBC_TUNABLES environment variable. This issue could allow a local attacker to use maliciously crafted GLIBC_TUNABLES environment variables when launching binaries with SUID permission to execute code with elevated privileges.",
+        "epss": [
+          {
+            "cve": "CVE-2023-4911",
+            "date": "2026-12-25",
+            "epss": 0.63769,
+            "percentile": 0.99259
+          }
+        ],
+        "fix": {
+          "available": [
+            {
+              "date": "2023-10-03",
+              "kind": "advisory",
+              "version": "2.31-13+deb11u7"
+            }
+          ],
+          "state": "fixed",
+          "versions": [
+            "2.31-13+deb11u7"
+          ]
+        },
+        "id": "CVE-2023-4911",
+        "knownExploited": [
+          {
+            "cve": "CVE-2023-4911",
+            "cwes": [
+              "CWE-122"
+            ],
+            "dateAdded": "2023-11-21",
+            "dueDate": "2023-12-12",
+            "knownRansomwareCampaignUse": "unknown",
+            "notes": "This vulnerability affects a common open-source component, third-party library, or a protocol used by different products. Please check with specific vendors for information on patching status. For more information, please see: https://sourceware.org/git/?p=glibc.git; a=commitdiff; h=1056e5b4c3f2d90ed2b4a55f96add28da2f4c8fa, https://access.redhat.com/security/cve/cve-2023-4911, https://www.debian.org/security/2023/dsa-5514",
+            "product": "GNU C Library",
+            "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+            "urls": [
+              "https://nvd.nist.gov/vuln/detail/CVE-2023-4911"
+            ],
+            "vendorProject": "GNU"
+          }
+        ],
+        "namespace": "debian:distro:debian:11",
+        "risk": 80.325,
+        "severity": "High",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libdb5.3:libdb5.3:5.3.28\\+dfsg1-0.8:*:*:*:*:*:*:*"
+        ],
+        "id": "1dc1db38c4328638",
+        "language": "",
+        "licenses": [
+          "sha256:b3bbc6fbb3f2a0e6a487e953eb8c3cc4bdb6f4150f7f51d20b1e9a3c8ef92d3d"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libdb5.3/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/libdb5.3/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libdb5.3:amd64.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libdb5.3:amd64.md5sums"
+          }
+        ],
+        "name": "libdb5.3",
+        "purl": "pkg:deb/debian/libdb5.3@5.3.28%2Bdfsg1-0.8?arch=amd64&distro=debian-11.2&upstream=db5.3",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "db5.3"
+          }
+        ],
+        "version": "5.3.28+dfsg1-0.8"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "versionConstraint": "none (unknown)",
+            "vulnerabilityID": "CVE-2019-8457"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "db5.3",
+              "version": "5.3.28+dfsg1-0.8"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 9.8,
+                "exploitabilityScore": 3.9,
+                "impactScore": 5.9
+              },
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            },
+            {
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 10,
+                "impactScore": 6.5
+              },
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "vendorMetadata": {},
+              "version": "2.0"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2019-8457",
+              "cwe": "CWE-125",
+              "source": "cve@checkpoint.com",
+              "type": "Secondary"
+            },
+            {
+              "cve": "CVE-2019-8457",
+              "cwe": "CWE-125",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2019-8457",
+          "description": "SQLite3 from 3.6.0 to and including 3.27.2 is vulnerable to heap out-of-bound read in the rtreenode() function when handling invalid rtree tables.",
+          "epss": [
+            {
+              "cve": "CVE-2019-8457",
+              "date": "2026-12-25",
+              "epss": 0.485,
+              "percentile": 0.98932
+            }
+          ],
+          "id": "CVE-2019-8457",
+          "namespace": "nvd:cpe",
+          "severity": "Critical",
+          "urls": [
+            "http://lists.opensuse.org/opensuse-security-announce/2019-06/msg00074.html",
+            "https://kc.mcafee.com/corporate/index?page=content&id=SB10365",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/OPKYSWCOM3CL66RI76TYVIG6TJ263RXH/",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SJPFGA45DI4F5MCF2OAACGH3HQOF4G3M/",
+            "https://security.netapp.com/advisory/ntap-20190606-0002/",
+            "https://usn.ubuntu.com/4004-1/",
+            "https://usn.ubuntu.com/4004-2/",
+            "https://usn.ubuntu.com/4019-1/",
+            "https://usn.ubuntu.com/4019-2/",
+            "https://www.oracle.com/security-alerts/cpuapr2020.html",
+            "https://www.oracle.com/security-alerts/cpujan2020.html",
+            "https://www.oracle.com/security-alerts/cpujul2020.html",
+            "https://www.oracle.com/technetwork/security-advisory/cpuoct2019-5072832.html",
+            "https://www.sqlite.org/releaselog/3_28_0.html",
+            "https://www.sqlite.org/src/info/90acdbfce9c08858",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 9.8,
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            },
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2019-8457",
+            "cwe": "CWE-125",
+            "source": "cve@checkpoint.com",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2019-8457",
+            "cwe": "CWE-125",
+            "source": "nvd@nist.gov",
+            "type": "Primary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2019-8457",
+        "description": "SQLite3 from 3.6.0 to and including 3.27.2 is vulnerable to heap out-of-bound read in the rtreenode() function when handling invalid rtree tables.",
+        "epss": [
+          {
+            "cve": "CVE-2019-8457",
+            "date": "2026-12-25",
+            "epss": 0.485,
+            "percentile": 0.98932
+          }
+        ],
+        "fix": {
+          "state": "wont-fix",
+          "versions": []
+        },
+        "id": "CVE-2019-8457",
+        "namespace": "debian:distro:debian:11",
+        "risk": 45.59,
+        "severity": "Critical",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libsqlite3-0:libsqlite3-0:3.34.1-3:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libsqlite3-0:libsqlite3_0:3.34.1-3:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libsqlite3_0:libsqlite3-0:3.34.1-3:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libsqlite3_0:libsqlite3_0:3.34.1-3:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libsqlite3:libsqlite3-0:3.34.1-3:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libsqlite3:libsqlite3_0:3.34.1-3:*:*:*:*:*:*:*"
+        ],
+        "id": "255a953ed0498414",
+        "language": "",
+        "licenses": [
+          "GPL-2",
+          "GPL-2+",
+          "public-domain"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libsqlite3-0/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:8bcf066bab18bf158eab24bbea611dff84688d3a1fe9166118bd5dff4356c621",
+            "path": "/usr/share/doc/libsqlite3-0/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libsqlite3-0:amd64.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:8bcf066bab18bf158eab24bbea611dff84688d3a1fe9166118bd5dff4356c621",
+            "path": "/var/lib/dpkg/info/libsqlite3-0:amd64.md5sums"
+          }
+        ],
+        "name": "libsqlite3-0",
+        "purl": "pkg:deb/debian/libsqlite3-0@3.34.1-3?arch=amd64&distro=debian-11.2&upstream=sqlite3",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "sqlite3"
+          }
+        ],
+        "version": "3.34.1-3"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "versionConstraint": "none (unknown)",
+            "vulnerabilityID": "CVE-2025-6965"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "sqlite3",
+              "version": "3.34.1-3"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 7.7,
+                "exploitabilityScore": 1.8,
+                "impactScore": 5.3
+              },
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:H/A:L",
+              "vendorMetadata": {},
+              "version": "3.1"
+            },
+            {
+              "metrics": {
+                "baseScore": 7.2
+              },
+              "source": "cve-coordination@google.com",
+              "type": "Secondary",
+              "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:H/VA:L/SC:L/SI:H/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:N/AU:N/R:U/V:D/RE:L/U:Green",
+              "vendorMetadata": {},
+              "version": "4.0"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2025-6965",
+              "cwe": "CWE-197",
+              "source": "cve-coordination@google.com",
+              "type": "Secondary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2025-6965",
+          "description": "There exists a vulnerability in SQLite versions before 3.50.2 where the number of aggregate terms could exceed the number of columns available. This could lead to a memory corruption issue. We recommend upgrading to version 3.50.2 or above.",
+          "epss": [
+            {
+              "cve": "CVE-2025-6965",
+              "date": "2026-12-25",
+              "epss": 0.5963,
+              "percentile": 0.99174
+            }
+          ],
+          "id": "CVE-2025-6965",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://www.sqlite.org/src/info/5508b56fd24016c13981ec280ecdd833007c9d8dd595edb295b984c2b487b5c8",
+            "http://seclists.org/fulldisclosure/2025/Sep/49",
+            "http://seclists.org/fulldisclosure/2025/Sep/53",
+            "http://seclists.org/fulldisclosure/2025/Sep/56",
+            "http://seclists.org/fulldisclosure/2025/Sep/57",
+            "http://seclists.org/fulldisclosure/2025/Sep/58",
+            "http://www.openwall.com/lists/oss-security/2025/09/06/1",
+            "https://cert-portal.siemens.com/productcert/html/ssa-225816.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-485750.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-765416.html"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 7.7,
+              "exploitabilityScore": 1.8,
+              "impactScore": 5.3
+            },
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:H/A:L",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2025-6965",
+            "cwe": "CWE-197",
+            "source": "cve-coordination@google.com",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2025-6965",
+        "description": "There exists a vulnerability in SQLite versions before 3.50.2 where the number of aggregate terms could exceed the number of columns available. This could lead to a memory corruption issue. We recommend upgrading to version 3.50.2 or above.",
+        "epss": [
+          {
+            "cve": "CVE-2025-6965",
+            "date": "2026-12-25",
+            "epss": 0.5963,
+            "percentile": 0.99174
+          }
+        ],
+        "fix": {
+          "state": "wont-fix",
+          "versions": []
+        },
+        "id": "CVE-2025-6965",
+        "namespace": "debian:distro:debian:11",
+        "risk": 45.3188,
+        "severity": "High",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libssl1.1:libssl1.1:1.1.1k-1\\+deb11u1:*:*:*:*:*:*:*"
+        ],
+        "id": "3efd6dd366de766e",
+        "language": "",
+        "licenses": [
+          "OpenSSL"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libssl1.1/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/libssl1.1/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums"
+          }
+        ],
+        "name": "libssl1.1",
+        "purl": "pkg:deb/debian/libssl1.1@1.1.1k-1%2Bdeb11u1?arch=amd64&distro=debian-11.2&upstream=openssl",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "openssl"
+          }
+        ],
+        "version": "1.1.1k-1+deb11u1"
+      },
+      "matchDetails": [
+        {
+          "fix": {
+            "suggestedVersion": "1.1.1n-0+deb11u5"
+          },
+          "found": {
+            "versionConstraint": "< 1.1.1n-0+deb11u5 (deb)",
+            "vulnerabilityID": "CVE-2023-2650"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "openssl",
+              "version": "1.1.1k-1+deb11u1"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 6.5,
+                "exploitabilityScore": 2.9,
+                "impactScore": 3.6
+              },
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            },
+            {
+              "metrics": {
+                "baseScore": 6.5,
+                "exploitabilityScore": 2.9,
+                "impactScore": 3.6
+              },
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2023-2650",
+              "cwe": "CWE-770",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            },
+            {
+              "cve": "CVE-2023-2650",
+              "cwe": "CWE-770",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2023-2650",
+          "description": "Issue summary: Processing some specially crafted ASN.1 object identifiers or\ndata containing them may be very slow.\n\nImpact summary: Applications that use OBJ_obj2txt() directly, or use any of\nthe OpenSSL subsystems OCSP, PKCS7/SMIME, CMS, CMP/CRMF or TS with no message\nsize limit may experience notable to very long delays when processing those\nmessages, which may lead to a Denial of Service.\n\nAn OBJECT IDENTIFIER is composed of a series of numbers - sub-identifiers -\nmost of which have no size limit.  OBJ_obj2txt() may be used to translate\nan ASN.1 OBJECT IDENTIFIER given in DER encoding form (using the OpenSSL\ntype ASN1_OBJECT) to its canonical numeric text form, which are the\nsub-identifiers of the OBJECT IDENTIFIER in decimal form, separated by\nperiods.\n\nWhen one of the sub-identifiers in the OBJECT IDENTIFIER is very large\n(these are sizes that are seen as absurdly large, taking up tens or hundreds\nof KiBs), the translation to a decimal number in text may take a very long\ntime.  The time complexity is O(n^2) with 'n' being the size of the\nsub-identifiers in bytes (*).\n\nWith OpenSSL 3.0, support to fetch cryptographic algorithms using names /\nidentifiers in string form was introduced.  This includes using OBJECT\nIDENTIFIERs in canonical numeric text form as identifiers for fetching\nalgorithms.\n\nSuch OBJECT IDENTIFIERs may be received through the ASN.1 structure\nAlgorithmIdentifier, which is commonly used in multiple protocols to specify\nwhat cryptographic algorithm should be used to sign or verify, encrypt or\ndecrypt, or digest passed data.\n\nApplications that call OBJ_obj2txt() directly with untrusted data are\naffected, with any version of OpenSSL.  If the use is for the mere purpose\nof display, the severity is considered low.\n\nIn OpenSSL 3.0 and newer, this affects the subsystems OCSP, PKCS7/SMIME,\nCMS, CMP/CRMF or TS.  It also impacts anything that processes X.509\ncertificates, including simple things like verifying its signature.\n\nThe impact on TLS is relatively low, because all versions of OpenSSL have a\n100KiB limit on the peer's certificate chain.  Additionally, this only\nimpacts clients, or servers that have explicitly enabled client\nauthentication.\n\nIn OpenSSL 1.1.1 and 1.0.2, this only affects displaying diverse objects,\nsuch as X.509 certificates.  This is assumed to not happen in such a way\nthat it would cause a Denial of Service, so these versions are considered\nnot affected by this issue in such a way that it would be cause for concern,\nand the severity is therefore considered low.",
+          "epss": [
+            {
+              "cve": "CVE-2023-2650",
+              "date": "2026-12-25",
+              "epss": 0.73721,
+              "percentile": 0.99494
+            }
+          ],
+          "id": "CVE-2023-2650",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "http://www.openwall.com/lists/oss-security/2023/05/30/1",
+            "https://git.openssl.org/gitweb/?p=openssl.git;a=commitdiff;h=423a2bc737a908ad0c77bda470b2b59dc879936b",
+            "https://git.openssl.org/gitweb/?p=openssl.git;a=commitdiff;h=853c5e56ee0b8650c73140816bb8b91d6163422c",
+            "https://git.openssl.org/gitweb/?p=openssl.git;a=commitdiff;h=9e209944b35cf82368071f160a744b6178f9b098",
+            "https://git.openssl.org/gitweb/?p=openssl.git;a=commitdiff;h=db779b0e10b047f2585615e0b8f2acdf21f8544a",
+            "https://lists.debian.org/debian-lts-announce/2023/06/msg00011.html",
+            "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2023-0009",
+            "https://security.gentoo.org/glsa/202402-08",
+            "https://security.netapp.com/advisory/ntap-20230703-0001/",
+            "https://security.netapp.com/advisory/ntap-20231027-0009/",
+            "https://www.debian.org/security/2023/dsa-5417",
+            "https://www.openssl.org/news/secadv/20230530.txt",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-699386.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-943925.html"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [
+          {
+            "id": "DSA-5417-1",
+            "link": "https://security-tracker.debian.org/tracker/DSA-5417-1"
+          }
+        ],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 6.5,
+              "exploitabilityScore": 2.9,
+              "impactScore": 3.6
+            },
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2023-2650",
+            "cwe": "CWE-770",
+            "source": "nvd@nist.gov",
+            "type": "Primary"
+          },
+          {
+            "cve": "CVE-2023-2650",
+            "cwe": "CWE-770",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2023-2650",
+        "description": "Issue summary: Processing some specially crafted ASN.1 object identifiers or data containing them may be very slow.  Impact summary: Applications that use OBJ_obj2txt() directly, or use any of the OpenSSL subsystems OCSP, PKCS7/SMIME, CMS, CMP/CRMF or TS with no message size limit may experience notable to very long delays when processing those messages, which may lead to a Denial of Service.  An OBJECT IDENTIFIER is composed of a series of numbers - sub-identifiers - most of which have no size limit.  OBJ_obj2txt() may be used to translate an ASN.1 OBJECT IDENTIFIER given in DER encoding form (using the OpenSSL type ASN1_OBJECT) to its canonical numeric text form, which are the sub-identifiers of the OBJECT IDENTIFIER in decimal form, separated by periods.  When one of the sub-identifiers in the OBJECT IDENTIFIER is very large (these are sizes that are seen as absurdly large, taking up tens or hundreds of KiBs), the translation to a decimal number in text may take a very long time.  The time complexity is O(n^2) with 'n' being the size of the sub-identifiers in bytes (*).  With OpenSSL 3.0, support to fetch cryptographic algorithms using names / identifiers in string form was introduced.  This includes using OBJECT IDENTIFIERs in canonical numeric text form as identifiers for fetching algorithms.  Such OBJECT IDENTIFIERs may be received through the ASN.1 structure AlgorithmIdentifier, which is commonly used in multiple protocols to specify what cryptographic algorithm should be used to sign or verify, encrypt or decrypt, or digest passed data.  Applications that call OBJ_obj2txt() directly with untrusted data are affected, with any version of OpenSSL.  If the use is for the mere purpose of display, the severity is considered low.  In OpenSSL 3.0 and newer, this affects the subsystems OCSP, PKCS7/SMIME, CMS, CMP/CRMF or TS.  It also impacts anything that processes X.509 certificates, including simple things like verifying its signature.  The impact on TLS is relatively low, because all versions of OpenSSL have a 100KiB limit on the peer's certificate chain.  Additionally, this only impacts clients, or servers that have explicitly enabled client authentication.  In OpenSSL 1.1.1 and 1.0.2, this only affects displaying diverse objects, such as X.509 certificates.  This is assumed to not happen in such a way that it would cause a Denial of Service, so these versions are considered not affected by this issue in such a way that it would be cause for concern, and the severity is therefore considered low.",
+        "epss": [
+          {
+            "cve": "CVE-2023-2650",
+            "date": "2026-12-25",
+            "epss": 0.73721,
+            "percentile": 0.99494
+          }
+        ],
+        "fix": {
+          "available": [
+            {
+              "date": "2023-05-31",
+              "kind": "advisory",
+              "version": "1.1.1n-0+deb11u5"
+            }
+          ],
+          "state": "fixed",
+          "versions": [
+            "1.1.1n-0+deb11u5"
+          ]
+        },
+        "id": "CVE-2023-2650",
+        "namespace": "debian:distro:debian:11",
+        "risk": 42.389574999999994,
+        "severity": "Medium",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:zlib1g:zlib1g:1\\:1.2.11.dfsg-2:*:*:*:*:*:*:*"
+        ],
+        "id": "bd57f372e8621929",
+        "language": "",
+        "licenses": [
+          "Zlib"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/zlib1g/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/zlib1g/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/zlib1g:amd64.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/zlib1g:amd64.md5sums"
+          }
+        ],
+        "name": "zlib1g",
+        "purl": "pkg:deb/debian/zlib1g@1%3A1.2.11.dfsg-2?arch=amd64&distro=debian-11.2&upstream=zlib",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "zlib"
+          }
+        ],
+        "version": "1:1.2.11.dfsg-2"
+      },
+      "matchDetails": [
+        {
+          "fix": {
+            "suggestedVersion": "1:1.2.11.dfsg-2+deb11u2"
+          },
+          "found": {
+            "versionConstraint": "< 1:1.2.11.dfsg-2+deb11u2 (deb)",
+            "vulnerabilityID": "CVE-2022-37434"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "zlib",
+              "version": "1:1.2.11.dfsg-2"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 9.8,
+                "exploitabilityScore": 3.9,
+                "impactScore": 5.9
+              },
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            },
+            {
+              "metrics": {
+                "baseScore": 9.8,
+                "exploitabilityScore": 3.9,
+                "impactScore": 5.9
+              },
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2022-37434",
+              "cwe": "CWE-787",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            },
+            {
+              "cve": "CVE-2022-37434",
+              "cwe": "CWE-120",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2022-37434",
+          "description": "zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large gzip header extra field. NOTE: only applications that call inflateGetHeader are affected. Some common applications bundle the affected zlib source code but may be unable to call inflateGetHeader (e.g., see the nodejs/node reference).",
+          "epss": [
+            {
+              "cve": "CVE-2022-37434",
+              "date": "2026-12-25",
+              "epss": 0.19243,
+              "percentile": 0.97488
+            }
+          ],
+          "id": "CVE-2022-37434",
+          "namespace": "nvd:cpe",
+          "severity": "Critical",
+          "urls": [
+            "http://seclists.org/fulldisclosure/2022/Oct/37",
+            "http://seclists.org/fulldisclosure/2022/Oct/38",
+            "http://seclists.org/fulldisclosure/2022/Oct/41",
+            "http://seclists.org/fulldisclosure/2022/Oct/42",
+            "http://www.openwall.com/lists/oss-security/2022/08/05/2",
+            "http://www.openwall.com/lists/oss-security/2022/08/09/1",
+            "https://github.com/curl/curl/issues/9271",
+            "https://github.com/ivd38/zlib_overflow",
+            "https://github.com/madler/zlib/blob/21767c654d31d2dccdde4330529775c6c5fd5389/zlib.h#L1062-L1063",
+            "https://github.com/madler/zlib/commit/1eb7682f845ac9e9bf9ae35bbfb3bad5dacbd91d",
+            "https://github.com/madler/zlib/commit/eff308af425b67093bab25f80f1ae950166bece1",
+            "https://github.com/nodejs/node/blob/75b68c6e4db515f76df73af476eccf382bbcb00a/deps/zlib/inflate.c#L762-L764",
+            "https://lists.debian.org/debian-lts-announce/2022/09/msg00012.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/JWN4VE3JQR4O2SOUS5TXNLANRPMHWV4I/",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/NMBOJ77A7T7PQCARMDUK75TE6LLESZ3O/",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/PAVPQNCG3XRLCLNSQRM3KAN5ZFMVXVTY/",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/X5U7OTKZSHY2I3ZFJSR2SHFHW72RKGDK/",
+            "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/YRQAI7H4M4RQZ2IWZUEEXECBE5D56BH2/",
+            "https://security.netapp.com/advisory/ntap-20220901-0005/",
+            "https://security.netapp.com/advisory/ntap-20230427-0007/",
+            "https://support.apple.com/kb/HT213488",
+            "https://support.apple.com/kb/HT213489",
+            "https://support.apple.com/kb/HT213490",
+            "https://support.apple.com/kb/HT213491",
+            "https://support.apple.com/kb/HT213493",
+            "https://support.apple.com/kb/HT213494",
+            "https://www.debian.org/security/2022/dsa-5218",
+            "https://cert-portal.siemens.com/productcert/html/ssa-150063.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-202008.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-470355.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-561322.html"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [
+          {
+            "id": "DSA-5218-1",
+            "link": "https://security-tracker.debian.org/tracker/DSA-5218-1"
+          }
+        ],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 9.8,
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.9
+            },
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2022-37434",
+            "cwe": "CWE-787",
+            "source": "nvd@nist.gov",
+            "type": "Primary"
+          },
+          {
+            "cve": "CVE-2022-37434",
+            "cwe": "CWE-120",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2022-37434",
+        "description": "zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large gzip header extra field. NOTE: only applications that call inflateGetHeader are affected. Some common applications bundle the affected zlib source code but may be unable to call inflateGetHeader (e.g., see the nodejs/node reference).",
+        "epss": [
+          {
+            "cve": "CVE-2022-37434",
+            "date": "2026-12-25",
+            "epss": 0.19243,
+            "percentile": 0.97488
+          }
+        ],
+        "fix": {
+          "available": [
+            {
+              "date": "2022-08-25",
+              "kind": "advisory",
+              "version": "1:1.2.11.dfsg-2+deb11u2"
+            }
+          ],
+          "state": "fixed",
+          "versions": [
+            "1:1.2.11.dfsg-2+deb11u2"
+          ]
+        },
+        "id": "CVE-2022-37434",
+        "namespace": "debian:distro:debian:11",
+        "risk": 18.08842,
+        "severity": "Critical",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libgnutls30:libgnutls30:3.7.1-5:*:*:*:*:*:*:*"
+        ],
+        "id": "84fda415f029fd72",
+        "language": "",
+        "licenses": [
+          "sha256:1934ff9a4bb0ed9238392c228e8c9cca0858b22d8528c2ac6b9ea45129d55330"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libgnutls30/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/libgnutls30/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libgnutls30:amd64.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libgnutls30:amd64.md5sums"
+          }
+        ],
+        "name": "libgnutls30",
+        "purl": "pkg:deb/debian/libgnutls30@3.7.1-5?arch=amd64&distro=debian-11.2&upstream=gnutls28",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "gnutls28"
+          }
+        ],
+        "version": "3.7.1-5"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "versionConstraint": "none (unknown)",
+            "vulnerabilityID": "CVE-2011-3389"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "gnutls28",
+              "version": "3.7.1-5"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 4.3,
+                "exploitabilityScore": 8.6,
+                "impactScore": 2.9
+              },
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "vector": "AV:N/AC:M/Au:N/C:P/I:N/A:N",
+              "vendorMetadata": {},
+              "version": "2.0"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2011-3389",
+              "cwe": "CWE-326",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2011-3389",
+          "description": "The SSL protocol, as used in certain configurations in Microsoft Windows and Microsoft Internet Explorer, Mozilla Firefox, Google Chrome, Opera, and other products, encrypts data by using CBC mode with chained initialization vectors, which allows man-in-the-middle attackers to obtain plaintext HTTP headers via a blockwise chosen-boundary attack (BCBA) on an HTTPS session, in conjunction with JavaScript code that uses (1) the HTML5 WebSocket API, (2) the Java URLConnection API, or (3) the Silverlight WebClient API, aka a \"BEAST\" attack.",
+          "epss": [
+            {
+              "cve": "CVE-2011-3389",
+              "date": "2026-12-25",
+              "epss": 0.73327,
+              "percentile": 0.99485
+            }
+          ],
+          "id": "CVE-2011-3389",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "http://blog.mozilla.com/security/2011/09/27/attack-against-tls-protected-communications/",
+            "http://blogs.technet.com/b/msrc/archive/2011/09/26/microsoft-releases-security-advisory-2588513.aspx",
+            "http://blogs.technet.com/b/srd/archive/2011/09/26/is-ssl-broken-more-about-security-advisory-2588513.aspx",
+            "http://curl.haxx.se/docs/adv_20120124B.html",
+            "http://downloads.asterisk.org/pub/security/AST-2016-001.html",
+            "http://ekoparty.org/2011/juliano-rizzo.php",
+            "http://eprint.iacr.org/2004/111",
+            "http://eprint.iacr.org/2006/136",
+            "http://googlechromereleases.blogspot.com/2011/10/chrome-stable-release.html",
+            "http://isc.sans.edu/diary/SSL+TLS+part+3+/11635",
+            "http://lists.apple.com/archives/Security-announce/2011//Oct/msg00001.html",
+            "http://lists.apple.com/archives/Security-announce/2011//Oct/msg00002.html",
+            "http://lists.apple.com/archives/security-announce/2012/Feb/msg00000.html",
+            "http://lists.apple.com/archives/security-announce/2012/Jul/msg00001.html",
+            "http://lists.apple.com/archives/security-announce/2012/May/msg00001.html",
+            "http://lists.apple.com/archives/security-announce/2012/Sep/msg00004.html",
+            "http://lists.apple.com/archives/security-announce/2013/Oct/msg00004.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2012-01/msg00049.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2012-01/msg00051.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2012-05/msg00009.html",
+            "http://lists.opensuse.org/opensuse-security-announce/2020-01/msg00040.html",
+            "http://marc.info/?l=bugtraq&m=132750579901589&w=2",
+            "http://marc.info/?l=bugtraq&m=132872385320240&w=2",
+            "http://marc.info/?l=bugtraq&m=133365109612558&w=2",
+            "http://marc.info/?l=bugtraq&m=133728004526190&w=2",
+            "http://marc.info/?l=bugtraq&m=134254866602253&w=2",
+            "http://marc.info/?l=bugtraq&m=134254957702612&w=2",
+            "http://my.opera.com/securitygroup/blog/2011/09/28/the-beast-ssl-tls-issue",
+            "http://osvdb.org/74829",
+            "http://rhn.redhat.com/errata/RHSA-2012-0508.html",
+            "http://rhn.redhat.com/errata/RHSA-2013-1455.html",
+            "http://secunia.com/advisories/45791",
+            "http://secunia.com/advisories/47998",
+            "http://secunia.com/advisories/48256",
+            "http://secunia.com/advisories/48692",
+            "http://secunia.com/advisories/48915",
+            "http://secunia.com/advisories/48948",
+            "http://secunia.com/advisories/49198",
+            "http://secunia.com/advisories/55322",
+            "http://secunia.com/advisories/55350",
+            "http://secunia.com/advisories/55351",
+            "http://security.gentoo.org/glsa/glsa-201203-02.xml",
+            "http://security.gentoo.org/glsa/glsa-201406-32.xml",
+            "http://support.apple.com/kb/HT4999",
+            "http://support.apple.com/kb/HT5001",
+            "http://support.apple.com/kb/HT5130",
+            "http://support.apple.com/kb/HT5281",
+            "http://support.apple.com/kb/HT5501",
+            "http://support.apple.com/kb/HT6150",
+            "http://technet.microsoft.com/security/advisory/2588513",
+            "http://vnhacker.blogspot.com/2011/09/beast.html",
+            "http://www.apcmedia.com/salestools/SJHN-7RKGNM/SJHN-7RKGNM_R4_EN.pdf",
+            "http://www.debian.org/security/2012/dsa-2398",
+            "http://www.educatedguesswork.org/2011/09/security_impact_of_the_rizzodu.html",
+            "http://www.ibm.com/developerworks/java/jdk/alerts/",
+            "http://www.imperialviolet.org/2011/09/23/chromeandbeast.html",
+            "http://www.insecure.cl/Beast-SSL.rar",
+            "http://www.kb.cert.org/vuls/id/864643",
+            "http://www.mandriva.com/security/advisories?name=MDVSA-2012:058",
+            "http://www.opera.com/docs/changelogs/mac/1151/",
+            "http://www.opera.com/docs/changelogs/mac/1160/",
+            "http://www.opera.com/docs/changelogs/unix/1151/",
+            "http://www.opera.com/docs/changelogs/unix/1160/",
+            "http://www.opera.com/docs/changelogs/windows/1151/",
+            "http://www.opera.com/docs/changelogs/windows/1160/",
+            "http://www.opera.com/support/kb/view/1004/",
+            "http://www.oracle.com/technetwork/topics/security/cpujan2015-1972971.html",
+            "http://www.oracle.com/technetwork/topics/security/cpujul2015-2367936.html",
+            "http://www.oracle.com/technetwork/topics/security/javacpuoct2011-443431.html",
+            "http://www.redhat.com/support/errata/RHSA-2011-1384.html",
+            "http://www.redhat.com/support/errata/RHSA-2012-0006.html",
+            "http://www.securityfocus.com/bid/49388",
+            "http://www.securityfocus.com/bid/49778",
+            "http://www.securitytracker.com/id/1029190",
+            "http://www.securitytracker.com/id?1025997",
+            "http://www.securitytracker.com/id?1026103",
+            "http://www.securitytracker.com/id?1026704",
+            "http://www.ubuntu.com/usn/USN-1263-1",
+            "http://www.us-cert.gov/cas/techalerts/TA12-010A.html",
+            "https://blogs.oracle.com/sunsecurity/entry/multiple_vulnerabilities_in_fetchmail",
+            "https://bugzilla.novell.com/show_bug.cgi?id=719047",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=737506",
+            "https://cert-portal.siemens.com/productcert/pdf/ssa-556833.pdf",
+            "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2012/ms12-006",
+            "https://h20564.www2.hp.com/portal/site/hpsc/public/kb/docDisplay?docId=emr_na-c03839862",
+            "https://hermes.opensuse.org/messages/13154861",
+            "https://hermes.opensuse.org/messages/13155432",
+            "https://ics-cert.us-cert.gov/advisories/ICSMA-18-058-02",
+            "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A14752"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [],
+        "cwes": [
+          {
+            "cve": "CVE-2011-3389",
+            "cwe": "CWE-326",
+            "source": "nvd@nist.gov",
+            "type": "Primary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2011-3389",
+        "description": "The SSL protocol, as used in certain configurations in Microsoft Windows and Microsoft Internet Explorer, Mozilla Firefox, Google Chrome, Opera, and other products, encrypts data by using CBC mode with chained initialization vectors, which allows man-in-the-middle attackers to obtain plaintext HTTP headers via a blockwise chosen-boundary attack (BCBA) on an HTTPS session, in conjunction with JavaScript code that uses (1) the HTML5 WebSocket API, (2) the Java URLConnection API, or (3) the Silverlight WebClient API, aka a \"BEAST\" attack.",
+        "epss": [
+          {
+            "cve": "CVE-2011-3389",
+            "date": "2026-12-25",
+            "epss": 0.73327,
+            "percentile": 0.99485
+          }
+        ],
+        "fix": {
+          "state": "not-fixed",
+          "versions": []
+        },
+        "id": "CVE-2011-3389",
+        "namespace": "debian:distro:debian:11",
+        "risk": 3.66635,
+        "severity": "Negligible",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "cpes": [
+          "cpe:2.3:a:python_software_foundation:python:3.9.10:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.9.10:*:*:*:*:*:*:*"
+        ],
+        "id": "aaf925c8310d5c02",
+        "language": "",
+        "licenses": [],
+        "locations": [
+          {
+            "accessPath": "/usr/local/bin/python3.9",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:8bcf066bab18bf158eab24bbea611dff84688d3a1fe9166118bd5dff4356c621",
+            "path": "/usr/local/bin/python3.9"
+          },
+          {
+            "accessPath": "/usr/local/lib/libpython3.9.so.1.0",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:8bcf066bab18bf158eab24bbea611dff84688d3a1fe9166118bd5dff4356c621",
+            "path": "/usr/local/lib/libpython3.9.so.1.0"
+          }
+        ],
+        "name": "python",
+        "purl": "pkg:generic/python@3.9.10",
+        "type": "binary",
+        "upstreams": [],
+        "version": "3.9.10"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "cpes": [
+              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
+            ],
+            "versionConstraint": "<= 3.11.4 (unknown)",
+            "vulnerabilityID": "CVE-2023-36632"
+          },
+          "matcher": "stock-matcher",
+          "searchedBy": {
+            "cpes": [
+              "cpe:2.3:a:python:python:3.9.10:*:*:*:*:*:*:*"
+            ],
+            "namespace": "nvd:cpe",
+            "package": {
+              "name": "python",
+              "version": "3.9.10"
+            }
+          },
+          "type": "cpe-match"
+        }
+      ],
+      "relatedVulnerabilities": [],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2023-36632",
+            "cwe": "CWE-674",
+            "source": "nvd@nist.gov",
+            "type": "Primary"
+          }
+        ],
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2023-36632",
+        "description": "The legacy email.utils.parseaddr function in Python through 3.11.4 allows attackers to trigger \"RecursionError: maximum recursion depth exceeded while calling a Python object\" via a crafted argument. This argument is plausibly an untrusted value from an application's input data that was supposed to contain a name and an e-mail address. NOTE: email.utils.parseaddr is categorized as a Legacy API in the documentation of the Python email package. Applications should instead use the email.parser.BytesParser or email.parser.Parser class. NOTE: the vendor's perspective is that this is neither a vulnerability nor a bug. The email package is intended to have size limits and to throw an exception when limits are exceeded; they were exceeded by the example demonstration code.",
+        "epss": [
+          {
+            "cve": "CVE-2023-36632",
+            "date": "2026-12-25",
+            "epss": 0.01584,
+            "percentile": 0.77056
+          }
+        ],
+        "fix": {
+          "state": "",
+          "versions": []
+        },
+        "id": "CVE-2023-36632",
+        "namespace": "nvd:cpe",
+        "risk": 1.188,
+        "severity": "High",
+        "urls": [
+          "https://docs.python.org/3/library/email.html",
+          "https://docs.python.org/3/library/email.utils.html",
+          "https://github.com/Daybreak2019/PoC_python3.9_Vul/blob/main/RecursionError-email.utils.parseaddr.py",
+          "https://github.com/python/cpython/issues/103800"
+        ]
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libssl1.1:libssl1.1:1.1.1k-1\\+deb11u1:*:*:*:*:*:*:*"
+        ],
+        "id": "3efd6dd366de766e",
+        "language": "",
+        "licenses": [
+          "OpenSSL"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libssl1.1/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/libssl1.1/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums"
+          }
+        ],
+        "name": "libssl1.1",
+        "purl": "pkg:deb/debian/libssl1.1@1.1.1k-1%2Bdeb11u1?arch=amd64&distro=debian-11.2&upstream=openssl",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "openssl"
+          }
+        ],
+        "version": "1.1.1k-1+deb11u1"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "versionConstraint": "none (unknown)",
+            "vulnerabilityID": "CVE-2026-63076"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "openssl",
+              "version": "1.1.1k-1+deb11u1"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-63076",
+              "cwe": "CWE-476",
+              "source": "openssl-security@openssl.org",
+              "type": "Secondary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-63076",
+          "description": "Issue summary: OpenSSL CMP password based protection verification only\nchecks whether the protectionAlg parameter was not NULL and not its\nASN.1 type, before treating it as a PBMParameter. A crafted message can\ncontain a parameter of a different type, which is then dereferenced as an\ninvalid pointer.\n\nImpact summary: A remote, unauthenticated attacker can crash an application\nacting as a CMP server that accepts PBM-protected messages, or a CMP client\ntalking to a malicious or intercepted CMP server, resulting in a Denial of\nService.\n\nCWE: CWE-476: NULL Pointer Dereference\n\nDescription: When verifying the password-based MAC protection of a CMP\nmessage, OpenSSL library reads the protectionAlg algorithm parameter with\nX509_ALGOR_get0(), which returns both the parameter type and its value\npointer. The value is then cast to an ASN1_STRING and treated as the\nexpected PBMParameter after only checking that pointer is not NULL. The\nparameter type returned by X509_ALGOR_get0() was never consulted.\n\nThis happens during protection verification, before any MAC is computed, so\nno knowledge of the PBM shared secret is required; the only precondition is\nthat PBM verification is reachable. On the server side this is reached from\nOSSL_CMP_SRV_process_request() for any application that stands up a CMP\nserver accepting PBM-protected messages, and on the client side from CMP\nresponse validation against a malicious or on-path (MITM) server. The\nreliable consequence is a denial of service; there is no memory disclosure,\nno controlled memory write, and no path to code execution. CMP is a\nspecialized feature that an application must explicitly enable.\n\nFIPS impact: no\nAs the CMP code lives outside the FIPS module boundary, no FIPS modules\nare affected by this CVE.",
+          "epss": [
+            {
+              "cve": "CVE-2026-63076",
+              "date": "2026-12-25",
+              "epss": 0.01574,
+              "percentile": 0.76912
+            }
+          ],
+          "id": "CVE-2026-63076",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://github.com/openssl/openssl/commit/37882aa2e0256e1072442a8f62f7db45b995c45b",
+            "https://github.com/openssl/openssl/commit/a17cc8d612ecff6d94a9b7ca8b5283ddf5ff570e",
+            "https://github.com/openssl/openssl/commit/a1f348ccb328c3afbd4ba6883f9b7c813c043259",
+            "https://github.com/openssl/openssl/commit/a7af46a92d0ce19a90e669ef56d2576a07924226",
+            "https://github.com/openssl/openssl/commit/cdacfff557389abfa9e4615abded2ec984517d6c",
+            "https://openssl-library.org/news/secadv/20260825.txt"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-63076",
+            "cwe": "CWE-476",
+            "source": "openssl-security@openssl.org",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2026-63076",
+        "description": "Issue summary: OpenSSL CMP password based protection verification only checks whether the protectionAlg parameter was not NULL and not its ASN.1 type, before treating it as a PBMParameter. A crafted message can contain a parameter of a different type, which is then dereferenced as an invalid pointer.  Impact summary: A remote, unauthenticated attacker can crash an application acting as a CMP server that accepts PBM-protected messages, or a CMP client talking to a malicious or intercepted CMP server, resulting in a Denial of Service.  CWE: CWE-476: NULL Pointer Dereference  Description: When verifying the password-based MAC protection of a CMP message, OpenSSL library reads the protectionAlg algorithm parameter with X509_ALGOR_get0(), which returns both the parameter type and its value pointer. The value is then cast to an ASN1_STRING and treated as the expected PBMParameter after only checking that pointer is not NULL. The parameter type returned by X509_ALGOR_get0() was never consulted.  This happens during protection verification, before any MAC is computed, so no knowledge of the PBM shared secret is required; the only precondition is that PBM verification is reachable. On the server side this is reached from OSSL_CMP_SRV_process_request() for any application that stands up a CMP server accepting PBM-protected messages, and on the client side from CMP response validation against a malicious or on-path (MITM) server. The reliable consequence is a denial of service; there is no memory disclosure, no controlled memory write, and no path to code execution. CMP is a specialized feature that an application must explicitly enable.  FIPS impact: no As the CMP code lives outside the FIPS module boundary, no FIPS modules are affected by this CVE.",
+        "epss": [
+          {
+            "cve": "CVE-2026-63076",
+            "date": "2026-12-25",
+            "epss": 0.01574,
+            "percentile": 0.76912
+          }
+        ],
+        "fix": {
+          "state": "not-fixed",
+          "versions": []
+        },
+        "id": "CVE-2026-63076",
+        "namespace": "debian:distro:debian:11",
+        "risk": 1.1804999999999999,
+        "severity": "High",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libc-bin:libc-bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc-bin:libc_bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc_bin:libc-bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc_bin:libc_bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc:libc-bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc:libc_bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*"
+        ],
+        "id": "912aa81a5d0178f6",
+        "language": "",
+        "licenses": [
+          "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libc-bin/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/libc-bin/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.conffiles",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.conffiles"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.md5sums"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.list",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.list"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.postinst",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.postinst"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.triggers",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.triggers"
+          }
+        ],
+        "name": "libc-bin",
+        "purl": "pkg:deb/debian/libc-bin@2.31-13%2Bdeb11u2?arch=amd64&distro=debian-11.2&upstream=glibc",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "glibc"
+          }
+        ],
+        "version": "2.31-13+deb11u2"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "versionConstraint": "none (unknown)",
+            "vulnerabilityID": "CVE-2023-4813"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "glibc",
+              "version": "2.31-13+deb11u2"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 5.9,
+                "exploitabilityScore": 2.3,
+                "impactScore": 3.6
+              },
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            },
+            {
+              "metrics": {
+                "baseScore": 5.9,
+                "exploitabilityScore": 2.3,
+                "impactScore": 3.6
+              },
+              "source": "secalert@redhat.com",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2023-4813",
+              "cwe": "CWE-416",
+              "source": "secalert@redhat.com",
+              "type": "Secondary"
+            },
+            {
+              "cve": "CVE-2023-4813",
+              "cwe": "CWE-416",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2023-4813",
+          "description": "A flaw has been identified in glibc. In an uncommon situation, the gaih_inet function may use memory that has been freed, resulting in an application crash. This issue is only exploitable when the getaddrinfo function is called and the hosts database in /etc/nsswitch.conf is configured with SUCCESS=continue or SUCCESS=merge.",
+          "epss": [
+            {
+              "cve": "CVE-2023-4813",
+              "date": "2026-12-25",
+              "epss": 0.01992,
+              "percentile": 0.81875
+            }
+          ],
+          "id": "CVE-2023-4813",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://access.redhat.com/errata/RHSA-2023:5453",
+            "https://access.redhat.com/errata/RHSA-2023:5455",
+            "https://access.redhat.com/errata/RHSA-2023:7409",
+            "https://access.redhat.com/security/cve/CVE-2023-4813",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2237798",
+            "http://www.openwall.com/lists/oss-security/2023/10/03/8",
+            "https://security.netapp.com/advisory/ntap-20231110-0003/",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2023-4813",
+            "cwe": "CWE-416",
+            "source": "secalert@redhat.com",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2023-4813",
+            "cwe": "CWE-416",
+            "source": "nvd@nist.gov",
+            "type": "Primary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2023-4813",
+        "description": "A flaw has been identified in glibc. In an uncommon situation, the gaih_inet function may use memory that has been freed, resulting in an application crash. This issue is only exploitable when the getaddrinfo function is called and the hosts database in /etc/nsswitch.conf is configured with SUCCESS=continue or SUCCESS=merge.",
+        "epss": [
+          {
+            "cve": "CVE-2023-4813",
+            "date": "2026-12-25",
+            "epss": 0.01992,
+            "percentile": 0.81875
+          }
+        ],
+        "fix": {
+          "state": "wont-fix",
+          "versions": []
+        },
+        "id": "CVE-2023-4813",
+        "namespace": "debian:distro:debian:11",
+        "risk": 1.08564,
+        "severity": "Medium",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:bsdutils:bsdutils:1\\:2.36.1-8\\+deb11u1:*:*:*:*:*:*:*"
+        ],
+        "id": "c7ce262e92fd9b87",
+        "language": "",
+        "licenses": [
+          "BSD-2-clause",
+          "BSD-3-clause",
+          "BSD-4-clause",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3",
+          "GPL-3+",
+          "LGPL",
+          "LGPL-2",
+          "LGPL-2+",
+          "LGPL-2.1",
+          "LGPL-2.1+",
+          "LGPL-3",
+          "LGPL-3+",
+          "MIT",
+          "public-domain"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/bsdutils/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/bsdutils/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/bsdutils.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/bsdutils.md5sums"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/bsdutils.list",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/bsdutils.list"
+          }
+        ],
+        "name": "bsdutils",
+        "purl": "pkg:deb/debian/bsdutils@1%3A2.36.1-8%2Bdeb11u1?arch=amd64&distro=debian-11.2&upstream=util-linux%402.36.1-8%2Bdeb11u1",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "util-linux",
+            "version": "2.36.1-8+deb11u1"
+          }
+        ],
+        "version": "1:2.36.1-8+deb11u1"
+      },
+      "matchDetails": [
+        {
+          "fix": {
+            "suggestedVersion": "2.36.1-8+deb11u2"
+          },
+          "found": {
+            "versionConstraint": "< 2.36.1-8+deb11u2 (deb)",
+            "vulnerabilityID": "CVE-2024-28085"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "util-linux",
+              "version": "2.36.1-8+deb11u1"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 3.3,
+                "exploitabilityScore": 1.9,
+                "impactScore": 1.5
+              },
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-28085",
+              "cwe": "CWE-150",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-28085",
+          "description": "wall in util-linux through 2.40, often installed with setgid tty permissions, allows escape sequences to be sent to other users' terminals through argv. (Specifically, escape sequences received from stdin are blocked, but escape sequences received from argv are not blocked.) There may be plausible scenarios where this leads to account takeover.",
+          "epss": [
+            {
+              "cve": "CVE-2024-28085",
+              "date": "2026-12-25",
+              "epss": 0.02242,
+              "percentile": 0.83909
+            }
+          ],
+          "id": "CVE-2024-28085",
+          "namespace": "nvd:cpe",
+          "severity": "Low",
+          "urls": [
+            "http://www.openwall.com/lists/oss-security/2024/03/27/5",
+            "http://www.openwall.com/lists/oss-security/2024/03/27/6",
+            "http://www.openwall.com/lists/oss-security/2024/03/27/7",
+            "http://www.openwall.com/lists/oss-security/2024/03/27/8",
+            "http://www.openwall.com/lists/oss-security/2024/03/27/9",
+            "http://www.openwall.com/lists/oss-security/2024/03/28/1",
+            "http://www.openwall.com/lists/oss-security/2024/03/28/2",
+            "http://www.openwall.com/lists/oss-security/2024/03/28/3",
+            "https://github.com/skyler-ferrante/CVE-2024-28085",
+            "https://github.com/util-linux/util-linux/security/advisories/GHSA-xv2h-c6ww-mrjq",
+            "https://lists.debian.org/debian-lts-announce/2024/04/msg00005.html",
+            "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/",
+            "https://people.rit.edu/sjf5462/6831711781/wall_2_27_2024.txt",
+            "https://security.netapp.com/advisory/ntap-20240531-0003/",
+            "https://www.openwall.com/lists/oss-security/2024/03/27/5",
+            "http://seclists.org/fulldisclosure/2024/Mar/35",
+            "https://cert-portal.siemens.com/productcert/html/ssa-082556.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-202008.html",
+            "https://github.com/util-linux/util-linux/discussions/2868"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [
+          {
+            "id": "DSA-5650-1",
+            "link": "https://security-tracker.debian.org/tracker/DSA-5650-1"
+          }
+        ],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 3.3,
+              "exploitabilityScore": 1.9,
+              "impactScore": 1.5
+            },
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-28085",
+            "cwe": "CWE-150",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2024-28085",
+        "description": "wall in util-linux through 2.40, often installed with setgid tty permissions, allows escape sequences to be sent to other users' terminals through argv. (Specifically, escape sequences received from stdin are blocked, but escape sequences received from argv are not blocked.) There may be plausible scenarios where this leads to account takeover.",
+        "epss": [
+          {
+            "cve": "CVE-2024-28085",
+            "date": "2026-12-25",
+            "epss": 0.02242,
+            "percentile": 0.83909
+          }
+        ],
+        "fix": {
+          "available": [
+            {
+              "date": "2024-03-31",
+              "kind": "advisory",
+              "version": "2.36.1-8+deb11u2"
+            }
+          ],
+          "state": "fixed",
+          "versions": [
+            "2.36.1-8+deb11u2"
+          ]
+        },
+        "id": "CVE-2024-28085",
+        "namespace": "debian:distro:debian:11",
+        "risk": 0.7062299999999999,
+        "severity": "Low",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:perl-base:perl-base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:perl-base:perl_base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:perl_base:perl-base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:perl_base:perl_base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:perl:perl-base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:perl:perl_base:5.32.1-4\\+deb11u2:*:*:*:*:*:*:*"
+        ],
+        "id": "0132d68bd1bdb220",
+        "language": "",
+        "licenses": [
+          "Artistic",
+          "Artistic-2",
+          "Artistic-dist",
+          "BSD-3-clause",
+          "BSD-3-clause-GENERIC",
+          "BSD-3-clause-with-weird-numbering",
+          "BSD-4-clause-POWERDOG",
+          "BZIP",
+          "DONT-CHANGE-THE-GPL",
+          "Expat",
+          "GPL-1",
+          "GPL-1+",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3+-WITH-BISON-EXCEPTION",
+          "HSIEH-BSD",
+          "HSIEH-DERIVATIVE",
+          "LGPL-2.1",
+          "REGCOMP",
+          "REGCOMP,",
+          "RRA-KEEP-THIS-NOTICE",
+          "SDBM-PUBLIC-DOMAIN",
+          "TEXT-TABS",
+          "Unicode",
+          "ZLIB"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/perl-base/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/perl-base/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/perl-base.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/perl-base.md5sums"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/perl-base.postinst",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/perl-base.postinst"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/perl-base.postrm",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/perl-base.postrm"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/perl-base.preinst",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/perl-base.preinst"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/perl-base.prerm",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/perl-base.prerm"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/perl-base.list",
+            "layerID": "sha256:8bcf066bab18bf158eab24bbea611dff84688d3a1fe9166118bd5dff4356c621",
+            "path": "/var/lib/dpkg/info/perl-base.list"
+          }
+        ],
+        "name": "perl-base",
+        "purl": "pkg:deb/debian/perl-base@5.32.1-4%2Bdeb11u2?arch=amd64&distro=debian-11.2&upstream=perl",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "perl"
+          }
+        ],
+        "version": "5.32.1-4+deb11u2"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "versionConstraint": "none (unknown)",
+            "vulnerabilityID": "CVE-2026-12087"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "perl",
+              "version": "5.32.1-4+deb11u2"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 9.1,
+                "exploitabilityScore": 3.9,
+                "impactScore": 5.2
+              },
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-12087",
+              "cwe": "CWE-125",
+              "source": "9b29abf9-4ab0-4765-b253-1875cd9b441e",
+              "type": "Secondary"
+            },
+            {
+              "cve": "CVE-2026-12087",
+              "cwe": "CWE-805",
+              "source": "9b29abf9-4ab0-4765-b253-1875cd9b441e",
+              "type": "Secondary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-12087",
+          "description": "Socket versions before 2.041 for Perl have an out-of-bounds heap read.\n\nIn Socket.xs, pack_ip_mreq_source() checks the length of its source argument before the argument is read, so the check tests the byte length carried over from the preceding multiaddr argument instead. Both addresses occupy a 4-byte field, so a valid multiaddr lets a source of any length pass the check, and the source is then copied into the 4-byte imr_sourceaddr field with a fixed-size copy. A source shorter than 4 bytes is not rejected, and the copy reads up to 3 bytes past the end of its buffer.\n\nCalling pack_ip_mreq_source() with a source value shorter than 4 bytes copies adjacent heap memory into the returned packed structure.",
+          "epss": [
+            {
+              "cve": "CVE-2026-12087",
+              "date": "2026-12-25",
+              "epss": 0.00594,
+              "percentile": 0.49975
+            }
+          ],
+          "id": "CVE-2026-12087",
+          "namespace": "nvd:cpe",
+          "severity": "Critical",
+          "urls": [
+            "https://github.com/Perl/perl5/commit/de19a0b0ad1900fef976c5c1400bd8f11ec6c6cb.patch",
+            "https://metacpan.org/release/PEVANS/Socket-2.041/changes",
+            "http://www.openwall.com/lists/oss-security/2026/06/15/10",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 9.1,
+              "exploitabilityScore": 3.9,
+              "impactScore": 5.2
+            },
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-12087",
+            "cwe": "CWE-125",
+            "source": "9b29abf9-4ab0-4765-b253-1875cd9b441e",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2026-12087",
+            "cwe": "CWE-805",
+            "source": "9b29abf9-4ab0-4765-b253-1875cd9b441e",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2026-12087",
+        "description": "Socket versions before 2.041 for Perl have an out-of-bounds heap read.  In Socket.xs, pack_ip_mreq_source() checks the length of its source argument before the argument is read, so the check tests the byte length carried over from the preceding multiaddr argument instead. Both addresses occupy a 4-byte field, so a valid multiaddr lets a source of any length pass the check, and the source is then copied into the 4-byte imr_sourceaddr field with a fixed-size copy. A source shorter than 4 bytes is not rejected, and the copy reads up to 3 bytes past the end of its buffer.  Calling pack_ip_mreq_source() with a source value shorter than 4 bytes copies adjacent heap memory into the returned packed structure.",
+        "epss": [
+          {
+            "cve": "CVE-2026-12087",
+            "date": "2026-12-25",
+            "epss": 0.00594,
+            "percentile": 0.49975
+          }
+        ],
+        "fix": {
+          "state": "not-fixed",
+          "versions": []
+        },
+        "id": "CVE-2026-12087",
+        "namespace": "debian:distro:debian:11",
+        "risk": 0.53757,
+        "severity": "Critical",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libssl1.1:libssl1.1:1.1.1k-1\\+deb11u1:*:*:*:*:*:*:*"
+        ],
+        "id": "3efd6dd366de766e",
+        "language": "",
+        "licenses": [
+          "OpenSSL"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libssl1.1/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/libssl1.1/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libssl1.1:amd64.md5sums"
+          }
+        ],
+        "name": "libssl1.1",
+        "purl": "pkg:deb/debian/libssl1.1@1.1.1k-1%2Bdeb11u1?arch=amd64&distro=debian-11.2&upstream=openssl",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "openssl"
+          }
+        ],
+        "version": "1.1.1k-1+deb11u1"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "versionConstraint": "none (unknown)",
+            "vulnerabilityID": "CVE-2026-63074"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "openssl",
+              "version": "1.1.1k-1+deb11u1"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 5.9,
+                "exploitabilityScore": 2.3,
+                "impactScore": 3.6
+              },
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-63074",
+              "cwe": "CWE-770",
+              "source": "openssl-security@openssl.org",
+              "type": "Secondary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-63074",
+          "description": "Issue summary: The OpenSSL Certificate Management Protocol (CMP) caches\nadditional certificates (extraCerts) sent in a CMP message, but never expunges\nthem (for instance if they are invalid).  If a server reuses an OSSL_CMP_CTX\nfrequently, this cache of extraCerts may grow unboundedly, and a malicious\nclient may flood a CMP server with requests driving this growth.\n\nImpact summary: Users utilizing a CMP server that reuses a single OSSL_CMP_CTX\nfor the lifetime of a server process may observe unbounded memory growth in the\nevent a malicious client repeatedly sends requests containing unique extra\ncertificates, which may lead to OOM conditions.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: If a remote user sends CMP messages to a server with a list of\nextraCerts and the message is rejected, the extraCerts from the message remains\nin the server contexts untrusted certificate stack.  This exposes servers with\nlong lived ctx objects to Denial of Service attacks in which an attacker sends\nmessages intending to be rejected with a large list of additional certificates\nrepeatedly, forcing the server to store them indefinitely.\n   \nThe issue was fixed by removing the added extra certs if the message is\nrejected, using the same method as when the context is configured to not do\ncaching at all.\n\nFIPS impact: no\nAs the CMP code lives outside the FIPS module boundary, no FIPS\nmodules are affected by this CVE.",
+          "epss": [
+            {
+              "cve": "CVE-2026-63074",
+              "date": "2026-12-25",
+              "epss": 0.00577,
+              "percentile": 0.49137
+            }
+          ],
+          "id": "CVE-2026-63074",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://github.com/openssl/openssl/commit/01e567978a55fba18142a230380c31296049fae7",
+            "https://github.com/openssl/openssl/commit/21a5d9658b0c66daace60e10ea18ff32a448de9f",
+            "https://github.com/openssl/openssl/commit/74ae7f6df47a5767c1010b88c47507dfc5b32c46",
+            "https://github.com/openssl/openssl/commit/75360af9650d4e0c82ba0050c5c9912cd79e54af",
+            "https://github.com/openssl/openssl/commit/f636f9ca0fa1bae5b42f9e787f025c96fb09c43a",
+            "https://openssl-library.org/news/secadv/20260825.txt"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-63074",
+            "cwe": "CWE-770",
+            "source": "openssl-security@openssl.org",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2026-63074",
+        "description": "Issue summary: The OpenSSL Certificate Management Protocol (CMP) caches additional certificates (extraCerts) sent in a CMP message, but never expunges them (for instance if they are invalid).  If a server reuses an OSSL_CMP_CTX frequently, this cache of extraCerts may grow unboundedly, and a malicious client may flood a CMP server with requests driving this growth.  Impact summary: Users utilizing a CMP server that reuses a single OSSL_CMP_CTX for the lifetime of a server process may observe unbounded memory growth in the event a malicious client repeatedly sends requests containing unique extra certificates, which may lead to OOM conditions.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: If a remote user sends CMP messages to a server with a list of extraCerts and the message is rejected, the extraCerts from the message remains in the server contexts untrusted certificate stack.  This exposes servers with long lived ctx objects to Denial of Service attacks in which an attacker sends messages intending to be rejected with a large list of additional certificates repeatedly, forcing the server to store them indefinitely.     The issue was fixed by removing the added extra certs if the message is rejected, using the same method as when the context is configured to not do caching at all.  FIPS impact: no As the CMP code lives outside the FIPS module boundary, no FIPS modules are affected by this CVE.",
+        "epss": [
+          {
+            "cve": "CVE-2026-63074",
+            "date": "2026-12-25",
+            "epss": 0.00577,
+            "percentile": 0.49137
+          }
+        ],
+        "fix": {
+          "state": "not-fixed",
+          "versions": []
+        },
+        "id": "CVE-2026-63074",
+        "namespace": "debian:distro:debian:11",
+        "risk": 0.314465,
+        "severity": "Medium",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:login:login:1\\:4.8.1-1:*:*:*:*:*:*:*"
+        ],
+        "id": "02379ecf2d046837",
+        "language": "",
+        "licenses": [
+          "sha256:56ca9c00cdef4d69b35d2013465c539eb9e09a80fec538d0f6dc91423dbaa1d3"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/login/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/login/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/login.conffiles",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/login.conffiles"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/login.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/login.md5sums"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/login.list",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/login.list"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/login.postinst",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/login.postinst"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/login.postrm",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/login.postrm"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/login.preinst",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/login.preinst"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/login.prerm",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/login.prerm"
+          }
+        ],
+        "name": "login",
+        "purl": "pkg:deb/debian/login@1%3A4.8.1-1?arch=amd64&distro=debian-11.2&upstream=shadow",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "shadow"
+          }
+        ],
+        "version": "1:4.8.1-1"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "versionConstraint": "none (unknown)",
+            "vulnerabilityID": "CVE-2024-56433"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "shadow",
+              "version": "1:4.8.1-1"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 3.6,
+                "exploitabilityScore": 1.1,
+                "impactScore": 2.6
+              },
+              "source": "cve@mitre.org",
+              "type": "Secondary",
+              "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+              "vendorMetadata": {},
+              "version": "3.1"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-56433",
+              "cwe": "CWE-1188",
+              "source": "cve@mitre.org",
+              "type": "Secondary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-56433",
+          "description": "shadow-utils (aka shadow) 4.4 through 4.17.0 establishes a default /etc/subuid behavior (e.g., uid 100000 through 165535 for the first user account) that can realistically conflict with the uids of users defined on locally administered networks, potentially leading to account takeover, e.g., by leveraging newuidmap for access to an NFS home directory (or same-host resources in the case of remote logins by these local network users). NOTE: it may also be argued that system administrators should not have assigned uids, within local networks, that are within the range that can occur in /etc/subuid.",
+          "epss": [
+            {
+              "cve": "CVE-2024-56433",
+              "date": "2026-12-25",
+              "epss": 0.00426,
+              "percentile": 0.38621
+            }
+          ],
+          "id": "CVE-2024-56433",
+          "namespace": "nvd:cpe",
+          "severity": "Low",
+          "urls": [
+            "https://github.com/shadow-maint/shadow/blob/e2512d5741d4a44bdd81a8c2d0029b6222728cf0/etc/login.defs#L238-L241",
+            "https://github.com/shadow-maint/shadow/issues/1157",
+            "https://github.com/shadow-maint/shadow/releases/tag/4.4",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 3.6,
+              "exploitabilityScore": 1.1,
+              "impactScore": 2.6
+            },
+            "source": "cve@mitre.org",
+            "type": "Secondary",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+            "vendorMetadata": {},
+            "version": "3.1"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-56433",
+            "cwe": "CWE-1188",
+            "source": "cve@mitre.org",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2024-56433",
+        "description": "shadow-utils (aka shadow) 4.4 through 4.17.0 establishes a default /etc/subuid behavior (e.g., uid 100000 through 165535 for the first user account) that can realistically conflict with the uids of users defined on locally administered networks, potentially leading to account takeover, e.g., by leveraging newuidmap for access to an NFS home directory (or same-host resources in the case of remote logins by these local network users). NOTE: it may also be argued that system administrators should not have assigned uids, within local networks, that are within the range that can occur in /etc/subuid.",
+        "epss": [
+          {
+            "cve": "CVE-2024-56433",
+            "date": "2026-12-25",
+            "epss": 0.00426,
+            "percentile": 0.38621
+          }
+        ],
+        "fix": {
+          "state": "wont-fix",
+          "versions": []
+        },
+        "id": "CVE-2024-56433",
+        "namespace": "debian:distro:debian:11",
+        "risk": 0.14057999999999998,
+        "severity": "Low",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "architecture": "amd64",
+        "cpes": [
+          "cpe:2.3:a:libc-bin:libc-bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc-bin:libc_bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc_bin:libc-bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc_bin:libc_bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc:libc-bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:libc:libc_bin:2.31-13\\+deb11u2:*:*:*:*:*:*:*"
+        ],
+        "id": "912aa81a5d0178f6",
+        "language": "",
+        "licenses": [
+          "sha256:40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+        ],
+        "locations": [
+          {
+            "accessPath": "/var/lib/dpkg/status",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/var/lib/dpkg/status"
+          },
+          {
+            "accessPath": "/usr/share/doc/libc-bin/copyright",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/usr/share/doc/libc-bin/copyright"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.conffiles",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.conffiles"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.md5sums",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.md5sums"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.list",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.list"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.postinst",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.postinst"
+          },
+          {
+            "accessPath": "/var/lib/dpkg/info/libc-bin.triggers",
+            "layerID": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+            "path": "/var/lib/dpkg/info/libc-bin.triggers"
+          }
+        ],
+        "name": "libc-bin",
+        "purl": "pkg:deb/debian/libc-bin@2.31-13%2Bdeb11u2?arch=amd64&distro=debian-11.2&upstream=glibc",
+        "type": "deb",
+        "upstreams": [
+          {
+            "name": "glibc"
+          }
+        ],
+        "version": "2.31-13+deb11u2"
+      },
+      "matchDetails": [
+        {
+          "found": {
+            "versionConstraint": "none (unknown)",
+            "vulnerabilityID": "CVE-2026-6368"
+          },
+          "matcher": "dpkg-matcher",
+          "searchedBy": {
+            "distro": {
+              "type": "debian",
+              "version": "11.2"
+            },
+            "namespace": "debian:distro:debian:11",
+            "package": {
+              "name": "glibc",
+              "version": "2.31-13+deb11u2"
+            }
+          },
+          "type": "exact-indirect-match"
+        }
+      ],
+      "relatedVulnerabilities": [
+        {
+          "cvss": [
+            {
+              "metrics": {
+                "baseScore": 2.1
+              },
+              "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
+              "type": "Secondary",
+              "vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:Y/R:X/V:X/RE:X/U:Green",
+              "vendorMetadata": {},
+              "version": "4.0"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-6368",
+              "cwe": "CWE-908",
+              "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
+              "type": "Secondary"
+            }
+          ],
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-6368",
+          "description": "Calling wordexp with WRDE_APPEND in the GNU C Library version 2.0 to version 2.43\u00a0can cause the interface to return invalid memory in the we_wordv member, which on subsequent calls to wordfree may abort the process.",
+          "epss": [
+            {
+              "cve": "CVE-2026-6368",
+              "date": "2026-12-25",
+              "epss": 0.00107,
+              "percentile": 0.01151
+            }
+          ],
+          "id": "CVE-2026-6368",
+          "namespace": "nvd:cpe",
+          "severity": "Low",
+          "urls": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=34090",
+            "https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2026-0014;h=1e9a0039f07471ddfe6816e5df04875bec409f92;hb=HEAD"
+          ]
+        }
+      ],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 2.1
+            },
+            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
+            "type": "Secondary",
+            "vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:Y/R:X/V:X/RE:X/U:Green",
+            "vendorMetadata": {},
+            "version": "4.0"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-6368",
+            "cwe": "CWE-908",
+            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://security-tracker.debian.org/tracker/CVE-2026-6368",
+        "description": "Calling wordexp with WRDE_APPEND in the GNU C Library version 2.0 to version 2.43\u00a0can cause the interface to return invalid memory in the we_wordv member, which on subsequent calls to wordfree may abort the process.",
+        "epss": [
+          {
+            "cve": "CVE-2026-6368",
+            "date": "2026-12-25",
+            "epss": 0.00107,
+            "percentile": 0.01151
+          }
+        ],
+        "fix": {
+          "state": "not-fixed",
+          "versions": []
+        },
+        "id": "CVE-2026-6368",
+        "namespace": "debian:distro:debian:11",
+        "risk": 0.027285,
+        "severity": "Low",
+        "urls": []
+      }
+    },
+    {
+      "artifact": {
+        "cpes": [
+          "cpe:2.3:a:python_software_foundation:python:3.9.10:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.9.10:*:*:*:*:*:*:*"
+        ],
+        "id": "aaf925c8310d5c02",
+        "language": "",
+        "licenses": [],
+        "locations": [
+          {
+            "accessPath": "/usr/local/bin/python3.9",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:8bcf066bab18bf158eab24bbea611dff84688d3a1fe9166118bd5dff4356c621",
+            "path": "/usr/local/bin/python3.9"
+          },
+          {
+            "accessPath": "/usr/local/lib/libpython3.9.so.1.0",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:8bcf066bab18bf158eab24bbea611dff84688d3a1fe9166118bd5dff4356c621",
+            "path": "/usr/local/lib/libpython3.9.so.1.0"
+          }
+        ],
+        "name": "python",
+        "purl": "pkg:generic/python@3.9.10",
+        "type": "binary",
+        "upstreams": [],
+        "version": "3.9.10"
+      },
+      "matchDetails": [
+        {
+          "fix": {
+            "suggestedVersion": "3.16.0a2"
+          },
+          "found": {
+            "cpes": [
+              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
+            ],
+            "versionConstraint": "< 3.16.0a2 (unknown)",
+            "vulnerabilityID": "CVE-2026-19552"
+          },
+          "matcher": "stock-matcher",
+          "searchedBy": {
+            "cpes": [
+              "cpe:2.3:a:python:python:3.9.10:*:*:*:*:*:*:*"
+            ],
+            "namespace": "nvd:cpe",
+            "package": {
+              "name": "python",
+              "version": "3.9.10"
+            }
+          },
+          "type": "cpe-match"
+        },
+        {
+          "fix": {
+            "suggestedVersion": "3.16.0a2"
+          },
+          "found": {
+            "cpes": [
+              "cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*"
+            ],
+            "versionConstraint": "< 3.16.0a2 (unknown)",
+            "vulnerabilityID": "CVE-2026-19552"
+          },
+          "matcher": "stock-matcher",
+          "searchedBy": {
+            "cpes": [
+              "cpe:2.3:a:python_software_foundation:python:3.9.10:*:*:*:*:*:*:*"
+            ],
+            "namespace": "nvd:cpe",
+            "package": {
+              "name": "python",
+              "version": "3.9.10"
+            }
+          },
+          "type": "cpe-match"
+        }
+      ],
+      "relatedVulnerabilities": [],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 0
+            },
+            "source": "cna@python.org",
+            "type": "Secondary",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "vendorMetadata": {},
+            "version": "4.0"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-19552",
+            "cwe": "CWE-295",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-19552",
+        "description": "When ca_certs parameter was supplied to ssl.get_server_certificate() function, the identity of the certificate is not checked.",
+        "epss": [
+          {
+            "cve": "CVE-2026-19552",
+            "date": "2026-12-25",
+            "epss": 0.00341,
+            "percentile": 0.29183
+          }
+        ],
+        "fix": {
+          "available": [
+            {
+              "date": "2026-11-18",
+              "kind": "first-observed",
+              "version": "3.16.0a2"
+            }
+          ],
+          "state": "fixed",
+          "versions": [
+            "3.16.0a2"
+          ]
+        },
+        "id": "CVE-2026-19552",
+        "namespace": "nvd:cpe",
+        "risk": 0.01705,
+        "severity": "Negligible",
+        "urls": [
+          "https://github.com/python/cpython/commit/5ae6ca4a8d4e44c6b82c95d559e80c3b52f939b6",
+          "https://github.com/python/cpython/commit/8dde46eaa6baf5f027a7234845b20d50b509624e",
+          "https://github.com/python/cpython/commit/e71fc0b3e4b3c65630396a0dab7ca347ccb6ef62",
+          "https://github.com/python/cpython/issues/161503",
+          "https://github.com/python/cpython/pull/161507",
+          "https://mail.python.org/archives/list/security-announce@python.org/thread/SXBD6BGHDBTGM4KSUMQEWYIQ5RO4BQ76/",
+          "http://www.openwall.com/lists/oss-security/2026/11/09/25"
+        ]
+      }
+    },
+    {
+      "artifact": {
+        "cpes": [
+          "cpe:2.3:a:python:setuptools:58.1.0:*:*:*:*:*:*:*"
+        ],
+        "id": "2cc30a1e3ab976cb",
+        "language": "python",
+        "licenses": [
+          "UNKNOWN"
+        ],
+        "locations": [
+          {
+            "accessPath": "/usr/local/lib/python3.9/site-packages/setuptools-58.1.0.dist-info/METADATA",
+            "annotations": {
+              "evidence": "primary"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/usr/local/lib/python3.9/site-packages/setuptools-58.1.0.dist-info/METADATA"
+          },
+          {
+            "accessPath": "/usr/local/lib/python3.9/site-packages/setuptools-58.1.0.dist-info/RECORD",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/usr/local/lib/python3.9/site-packages/setuptools-58.1.0.dist-info/RECORD"
+          },
+          {
+            "accessPath": "/usr/local/lib/python3.9/site-packages/setuptools-58.1.0.dist-info/top_level.txt",
+            "annotations": {
+              "evidence": "supporting"
+            },
+            "layerID": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+            "path": "/usr/local/lib/python3.9/site-packages/setuptools-58.1.0.dist-info/top_level.txt"
+          }
+        ],
+        "name": "setuptools",
+        "purl": "pkg:pypi/setuptools@58.1.0",
+        "type": "python",
+        "upstreams": [],
+        "version": "58.1.0"
+      },
+      "matchDetails": [
+        {
+          "fix": {
+            "suggestedVersion": "84.1.0"
+          },
+          "found": {
+            "versionConstraint": ">=38.2.2,<84.1.0 (python)",
+            "vulnerabilityID": "GHSA-xmj3-9gf7-h52w"
+          },
+          "matcher": "python-matcher",
+          "searchedBy": {
+            "language": "python",
+            "namespace": "github:language:python",
+            "package": {
+              "name": "setuptools",
+              "version": "58.1.0"
+            }
+          },
+          "type": "exact-direct-match"
+        }
+      ],
+      "relatedVulnerabilities": [],
+      "vulnerability": {
+        "advisories": [],
+        "cvss": [
+          {
+            "metrics": {
+              "baseScore": 1
+            },
+            "type": "Secondary",
+            "vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:A/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+            "vendorMetadata": {},
+            "version": "4.0"
+          }
+        ],
+        "dataSource": "https://github.com/advisories/GHSA-xmj3-9gf7-h52w",
+        "description": "setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description",
+        "fix": {
+          "available": [
+            {
+              "date": "2026-10-24",
+              "kind": "first-observed",
+              "version": "84.1.0"
+            }
+          ],
+          "state": "fixed",
+          "versions": [
+            "84.1.0"
+          ]
+        },
+        "id": "GHSA-xmj3-9gf7-h52w",
+        "namespace": "github:language:python",
+        "risk": 0,
+        "severity": "Low",
+        "urls": [
+          "https://github.com/pypa/setuptools/security/advisories/GHSA-xmj3-9gf7-h52w",
+          "https://github.com/pypa/setuptools/pull/5329",
+          "https://github.com/pypa/setuptools/commit/6d07b8d17890dda58d944ac51e58f54af92d52af",
+          "https://github.com/pypa/setuptools/releases/tag/v84.1.0"
+        ]
+      }
+    }
+  ],
+  "source": {
+    "target": {
+      "architecture": "amd64",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImNvbmZpZyI6eyJIb3N0bmFtZSI6IiIsIkRvbWFpbm5hbWUiOiIiLCJVc2VyIjoiIiwiQXR0YWNoU3RkaW4iOmZhbHNlLCJBdHRhY2hTdGRvdXQiOmZhbHNlLCJBdHRhY2hTdGRlcnIiOmZhbHNlLCJUdHkiOmZhbHNlLCJPcGVuU3RkaW4iOmZhbHNlLCJTdGRpbk9uY2UiOmZhbHNlLCJFbnYiOlsiUEFUSD0vdXNyL2xvY2FsL2JpbjovdXNyL2xvY2FsL3NiaW46L3Vzci9sb2NhbC9iaW46L3Vzci9zYmluOi91c3IvYmluOi9zYmluOi9iaW4iLCJMQU5HPUMuVVRGLTgiLCJHUEdfS0VZPUUzRkYyODM5QzA0OEIyNUMwODRERUJFOUIyNjk5NUUzMTAyNTA1NjgiLCJQWVRIT05fVkVSU0lPTj0zLjkuMTAiLCJQWVRIT05fUElQX1ZFUlNJT049MjEuMi40IiwiUFlUSE9OX1NFVFVQVE9PTFNfVkVSU0lPTj01OC4xLjAiLCJQWVRIT05fR0VUX1BJUF9VUkw9aHR0cHM6Ly9naXRodWIuY29tL3B5cGEvZ2V0LXBpcC9yYXcvMzhlNTRlNWRlMDdjNjZlODc1YzExYTFlYmJkYjkzODg1NDYyNWRkOC9wdWJsaWMvZ2V0LXBpcC5weSIsIlBZVEhPTl9HRVRfUElQX1NIQTI1Nj1lMjM1YzQzN2U1YzdkNzUyNGZiY2UzODgwY2EzOWI5MTdhNzNkYzU2NWUwYzgxMzQ2NWI3YTdhMzI5YmIyNzlhIl0sIkNtZCI6WyJweXRob24zIl0sIkltYWdlIjoic2hhMjU2OjZlZTcyZTcwZGVmYTY0M2Q4NDhiMDIyNWE1MzU2YzFkMWFkZTk2YmVjOTU1MmE2Yzg1YWQ1MDQ3YmY5YmU5NjQiLCJWb2x1bWVzIjpudWxsLCJXb3JraW5nRGlyIjoiIiwiRW50cnlwb2ludCI6bnVsbCwiT25CdWlsZCI6bnVsbCwiTGFiZWxzIjpudWxsfSwiY29udGFpbmVyIjoiN2M0Njk1MTAyNzc4YmQ5OGI1NzI4MGIwZGE1NmY4ODhmZTcxYjI3ZGY2MDhjYzFlMDFhMGRjNDI4NDY5ZTc4NyIsImNvbnRhaW5lcl9jb25maWciOnsiSG9zdG5hbWUiOiI3YzQ2OTUxMDI3NzgiLCJEb21haW5uYW1lIjoiIiwiVXNlciI6IiIsIkF0dGFjaFN0ZGluIjpmYWxzZSwiQXR0YWNoU3Rkb3V0IjpmYWxzZSwiQXR0YWNoU3RkZXJyIjpmYWxzZSwiVHR5IjpmYWxzZSwiT3BlblN0ZGluIjpmYWxzZSwiU3RkaW5PbmNlIjpmYWxzZSwiRW52IjpbIlBBVEg9L3Vzci9sb2NhbC9iaW46L3Vzci9sb2NhbC9zYmluOi91c3IvbG9jYWwvYmluOi91c3Ivc2JpbjovdXNyL2Jpbjovc2JpbjovYmluIiwiTEFORz1DLlVURi04IiwiR1BHX0tFWT1FM0ZGMjgzOUMwNDhCMjVDMDg0REVCRTlCMjY5OTVFMzEwMjUwNTY4IiwiUFlUSE9OX1ZFUlNJT049My45LjEwIiwiUFlUSE9OX1BJUF9WRVJTSU9OPTIxLjIuNCIsIlBZVEhPTl9TRVRVUFRPT0xTX1ZFUlNJT049NTguMS4wIiwiUFlUSE9OX0dFVF9QSVBfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9weXBhL2dldC1waXAvcmF3LzM4ZTU0ZTVkZTA3YzY2ZTg3NWMxMWExZWJiZGI5Mzg4NTQ2MjVkZDgvcHVibGljL2dldC1waXAucHkiLCJQWVRIT05fR0VUX1BJUF9TSEEyNTY9ZTIzNWM0MzdlNWM3ZDc1MjRmYmNlMzg4MGNhMzliOTE3YTczZGM1NjVlMGM4MTM0NjViN2E3YTMyOWJiMjc5YSJdLCJDbWQiOlsiL2Jpbi9zaCIsIi1jIiwiIyhub3ApICIsIkNNRCBbXCJweXRob24zXCJdIl0sIkltYWdlIjoic2hhMjU2OjZlZTcyZTcwZGVmYTY0M2Q4NDhiMDIyNWE1MzU2YzFkMWFkZTk2YmVjOTU1MmE2Yzg1YWQ1MDQ3YmY5YmU5NjQiLCJWb2x1bWVzIjpudWxsLCJXb3JraW5nRGlyIjoiIiwiRW50cnlwb2ludCI6bnVsbCwiT25CdWlsZCI6bnVsbCwiTGFiZWxzIjp7fX0sImNyZWF0ZWQiOiIyMDIyLTAzLTA4VDA3OjE3OjM5LjcwODY5MzEyOFoiLCJkb2NrZXJfdmVyc2lvbiI6IjIwLjEwLjEyIiwiaGlzdG9yeSI6W3siY3JlYXRlZCI6IjIwMjItMDMtMDFUMDI6MTM6MjkuNDUzNzM4NzYxWiIsImNyZWF0ZWRfYnkiOiIvYmluL3NoIC1jICMobm9wKSBBREQgZmlsZTpkNDhhODUwMjg3NDNmMTZlZDkyNzUwNzMyMmUzZTNiZWVlMTg3ZmJmYWRkMGI3ODFkNGI4OWRlMTk3YzY0YjViIGluIC8gIn0seyJjcmVhdGVkIjoiMjAyMi0wMy0wMVQwMjoxMzoyOS43NTg2MzQ1MzRaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApICBDTUQgW1wiYmFzaFwiXSIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTAzLTAyVDAyOjIxOjEwLjAzNDA2MzQ5N1oiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBQQVRIPS91c3IvbG9jYWwvYmluOi91c3IvbG9jYWwvc2JpbjovdXNyL2xvY2FsL2JpbjovdXNyL3NiaW46L3Vzci9iaW46L3NiaW46L2JpbiIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTAzLTAyVDAyOjIxOjEwLjI1MjE5ODE1MloiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBMQU5HPUMuVVRGLTgiLCJlbXB0eV9sYXllciI6dHJ1ZX0seyJjcmVhdGVkIjoiMjAyMi0wMy0wMlQwMjoyMToyMy42ODQ5NjA0MDlaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgc2V0IC1ldXg7IFx0YXB0LWdldCB1cGRhdGU7IFx0YXB0LWdldCBpbnN0YWxsIC15IC0tbm8taW5zdGFsbC1yZWNvbW1lbmRzIFx0XHRjYS1jZXJ0aWZpY2F0ZXMgXHRcdG5ldGJhc2UgXHRcdHR6ZGF0YSBcdDsgXHRybSAtcmYgL3Zhci9saWIvYXB0L2xpc3RzLyoifSx7ImNyZWF0ZWQiOiIyMDIyLTAzLTAyVDA0OjI0OjQyLjkxNzY5NTE3OFoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBHUEdfS0VZPUUzRkYyODM5QzA0OEIyNUMwODRERUJFOUIyNjk5NUUzMTAyNTA1NjgiLCJlbXB0eV9sYXllciI6dHJ1ZX0seyJjcmVhdGVkIjoiMjAyMi0wMy0wMlQwNDoyNDo0My4wMDg2NzI3OFoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBQWVRIT05fVkVSU0lPTj0zLjkuMTAiLCJlbXB0eV9sYXllciI6dHJ1ZX0seyJjcmVhdGVkIjoiMjAyMi0wMy0wMlQwNDozMjo1NC43MTY1Mjc3OTRaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgc2V0IC1ldXg7IFx0XHRzYXZlZEFwdE1hcms9XCIkKGFwdC1tYXJrIHNob3dtYW51YWwpXCI7IFx0YXB0LWdldCB1cGRhdGU7IFx0YXB0LWdldCBpbnN0YWxsIC15IC0tbm8taW5zdGFsbC1yZWNvbW1lbmRzIFx0XHRkcGtnLWRldiBcdFx0Z2NjIFx0XHRnbnVwZyBkaXJtbmdyIFx0XHRsaWJibHVldG9vdGgtZGV2IFx0XHRsaWJiejItZGV2IFx0XHRsaWJjNi1kZXYgXHRcdGxpYmV4cGF0MS1kZXYgXHRcdGxpYmZmaS1kZXYgXHRcdGxpYmdkYm0tZGV2IFx0XHRsaWJsem1hLWRldiBcdFx0bGlibmN1cnNlc3c1LWRldiBcdFx0bGlicmVhZGxpbmUtZGV2IFx0XHRsaWJzcWxpdGUzLWRldiBcdFx0bGlic3NsLWRldiBcdFx0bWFrZSBcdFx0dGstZGV2IFx0XHR1dWlkLWRldiBcdFx0d2dldCBcdFx0eHotdXRpbHMgXHRcdHpsaWIxZy1kZXYgXHQ7IFx0XHR3Z2V0IC1PIHB5dGhvbi50YXIueHogXCJodHRwczovL3d3dy5weXRob24ub3JnL2Z0cC9weXRob24vJHtQWVRIT05fVkVSU0lPTiUlW2Etel0qfS9QeXRob24tJFBZVEhPTl9WRVJTSU9OLnRhci54elwiOyBcdHdnZXQgLU8gcHl0aG9uLnRhci54ei5hc2MgXCJodHRwczovL3d3dy5weXRob24ub3JnL2Z0cC9weXRob24vJHtQWVRIT05fVkVSU0lPTiUlW2Etel0qfS9QeXRob24tJFBZVEhPTl9WRVJTSU9OLnRhci54ei5hc2NcIjsgXHRHTlVQR0hPTUU9XCIkKG1rdGVtcCAtZClcIjsgZXhwb3J0IEdOVVBHSE9NRTsgXHRncGcgLS1iYXRjaCAtLWtleXNlcnZlciBoa3BzOi8va2V5cy5vcGVucGdwLm9yZyAtLXJlY3Yta2V5cyBcIiRHUEdfS0VZXCI7IFx0Z3BnIC0tYmF0Y2ggLS12ZXJpZnkgcHl0aG9uLnRhci54ei5hc2MgcHl0aG9uLnRhci54ejsgXHRjb21tYW5kIC12IGdwZ2NvbmYgXHUwMDNlIC9kZXYvbnVsbCBcdTAwMjZcdTAwMjYgZ3BnY29uZiAtLWtpbGwgYWxsIHx8IDo7IFx0cm0gLXJmIFwiJEdOVVBHSE9NRVwiIHB5dGhvbi50YXIueHouYXNjOyBcdG1rZGlyIC1wIC91c3Ivc3JjL3B5dGhvbjsgXHR0YXIgLS1leHRyYWN0IC0tZGlyZWN0b3J5IC91c3Ivc3JjL3B5dGhvbiAtLXN0cmlwLWNvbXBvbmVudHM9MSAtLWZpbGUgcHl0aG9uLnRhci54ejsgXHRybSBweXRob24udGFyLnh6OyBcdFx0Y2QgL3Vzci9zcmMvcHl0aG9uOyBcdGdudUFyY2g9XCIkKGRwa2ctYXJjaGl0ZWN0dXJlIC0tcXVlcnkgREVCX0JVSUxEX0dOVV9UWVBFKVwiOyBcdC4vY29uZmlndXJlIFx0XHQtLWJ1aWxkPVwiJGdudUFyY2hcIiBcdFx0LS1lbmFibGUtbG9hZGFibGUtc3FsaXRlLWV4dGVuc2lvbnMgXHRcdC0tZW5hYmxlLW9wdGltaXphdGlvbnMgXHRcdC0tZW5hYmxlLW9wdGlvbi1jaGVja2luZz1mYXRhbCBcdFx0LS1lbmFibGUtc2hhcmVkIFx0XHQtLXdpdGgtc3lzdGVtLWV4cGF0IFx0XHQtLXdpdGgtc3lzdGVtLWZmaSBcdFx0LS13aXRob3V0LWVuc3VyZXBpcCBcdDsgXHRucHJvYz1cIiQobnByb2MpXCI7IFx0bWFrZSAtaiBcIiRucHJvY1wiIFx0XHRMREZMQUdTPVwiLVdsLC0tc3RyaXAtYWxsXCIgXHQ7IFx0bWFrZSBpbnN0YWxsOyBcdFx0Y2QgLzsgXHRybSAtcmYgL3Vzci9zcmMvcHl0aG9uOyBcdFx0ZmluZCAvdXNyL2xvY2FsIC1kZXB0aCBcdFx0XFwoIFx0XHRcdFxcKCAtdHlwZSBkIC1hIFxcKCAtbmFtZSB0ZXN0IC1vIC1uYW1lIHRlc3RzIC1vIC1uYW1lIGlkbGVfdGVzdCBcXCkgXFwpIFx0XHRcdC1vIFxcKCAtdHlwZSBmIC1hIFxcKCAtbmFtZSAnKi5weWMnIC1vIC1uYW1lICcqLnB5bycgLW8gLW5hbWUgJyouYScgXFwpIFxcKSBcdFx0XFwpIC1leGVjIHJtIC1yZiAne30nICsgXHQ7IFx0XHRsZGNvbmZpZzsgXHRcdGFwdC1tYXJrIGF1dG8gJy4qJyBcdTAwM2UgL2Rldi9udWxsOyBcdGFwdC1tYXJrIG1hbnVhbCAkc2F2ZWRBcHRNYXJrOyBcdGZpbmQgL3Vzci9sb2NhbCAtdHlwZSBmIC1leGVjdXRhYmxlIC1ub3QgXFwoIC1uYW1lICcqdGtpbnRlcionIFxcKSAtZXhlYyBsZGQgJ3t9JyAnOycgXHRcdHwgYXdrICcvPVx1MDAzZS8geyBwcmludCAkKE5GLTEpIH0nIFx0XHR8IHNvcnQgLXUgXHRcdHwgeGFyZ3MgLXIgZHBrZy1xdWVyeSAtLXNlYXJjaCBcdFx0fCBjdXQgLWQ6IC1mMSBcdFx0fCBzb3J0IC11IFx0XHR8IHhhcmdzIC1yIGFwdC1tYXJrIG1hbnVhbCBcdDsgXHRhcHQtZ2V0IHB1cmdlIC15IC0tYXV0by1yZW1vdmUgLW8gQVBUOjpBdXRvUmVtb3ZlOjpSZWNvbW1lbmRzSW1wb3J0YW50PWZhbHNlOyBcdHJtIC1yZiAvdmFyL2xpYi9hcHQvbGlzdHMvKjsgXHRcdHB5dGhvbjMgLS12ZXJzaW9uIn0seyJjcmVhdGVkIjoiMjAyMi0wMy0wMlQwNDozMjo1NS40MzY0NDQyNVoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyBzZXQgLWV1eDsgXHRmb3Igc3JjIGluIGlkbGUzIHB5ZG9jMyBweXRob24zIHB5dGhvbjMtY29uZmlnOyBkbyBcdFx0ZHN0PVwiJChlY2hvIFwiJHNyY1wiIHwgdHIgLWQgMylcIjsgXHRcdFsgLXMgXCIvdXNyL2xvY2FsL2Jpbi8kc3JjXCIgXTsgXHRcdFsgISAtZSBcIi91c3IvbG9jYWwvYmluLyRkc3RcIiBdOyBcdFx0bG4gLXN2VCBcIi91c3IvbG9jYWwvYmluLyRzcmNcIiBcIi91c3IvbG9jYWwvYmluLyRkc3RcIjsgXHRkb25lIn0seyJjcmVhdGVkIjoiMjAyMi0wMy0wMlQwNDozMjo1NS41MzE0MTI4NjdaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApICBFTlYgUFlUSE9OX1BJUF9WRVJTSU9OPTIxLjIuNCIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTAzLTAyVDA0OjMyOjU1LjYzMjU4MTI3NFoiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBQWVRIT05fU0VUVVBUT09MU19WRVJTSU9OPTU4LjEuMCIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTAzLTA4VDA3OjE3OjI4LjE0NjgwMjYxN1oiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBQWVRIT05fR0VUX1BJUF9VUkw9aHR0cHM6Ly9naXRodWIuY29tL3B5cGEvZ2V0LXBpcC9yYXcvMzhlNTRlNWRlMDdjNjZlODc1YzExYTFlYmJkYjkzODg1NDYyNWRkOC9wdWJsaWMvZ2V0LXBpcC5weSIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTAzLTA4VDA3OjE3OjI4LjI0MDczODczN1oiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyAjKG5vcCkgIEVOViBQWVRIT05fR0VUX1BJUF9TSEEyNTY9ZTIzNWM0MzdlNWM3ZDc1MjRmYmNlMzg4MGNhMzliOTE3YTczZGM1NjVlMGM4MTM0NjViN2E3YTMyOWJiMjc5YSIsImVtcHR5X2xheWVyIjp0cnVlfSx7ImNyZWF0ZWQiOiIyMDIyLTAzLTA4VDA3OjE3OjM5LjU4NzA4OTg0N1oiLCJjcmVhdGVkX2J5IjoiL2Jpbi9zaCAtYyBzZXQgLWV1eDsgXHRcdHNhdmVkQXB0TWFyaz1cIiQoYXB0LW1hcmsgc2hvd21hbnVhbClcIjsgXHRhcHQtZ2V0IHVwZGF0ZTsgXHRhcHQtZ2V0IGluc3RhbGwgLXkgLS1uby1pbnN0YWxsLXJlY29tbWVuZHMgd2dldDsgXHRcdHdnZXQgLU8gZ2V0LXBpcC5weSBcIiRQWVRIT05fR0VUX1BJUF9VUkxcIjsgXHRlY2hvIFwiJFBZVEhPTl9HRVRfUElQX1NIQTI1NiAqZ2V0LXBpcC5weVwiIHwgc2hhMjU2c3VtIC1jIC07IFx0XHRhcHQtbWFyayBhdXRvICcuKicgXHUwMDNlIC9kZXYvbnVsbDsgXHRbIC16IFwiJHNhdmVkQXB0TWFya1wiIF0gfHwgYXB0LW1hcmsgbWFudWFsICRzYXZlZEFwdE1hcmsgXHUwMDNlIC9kZXYvbnVsbDsgXHRhcHQtZ2V0IHB1cmdlIC15IC0tYXV0by1yZW1vdmUgLW8gQVBUOjpBdXRvUmVtb3ZlOjpSZWNvbW1lbmRzSW1wb3J0YW50PWZhbHNlOyBcdHJtIC1yZiAvdmFyL2xpYi9hcHQvbGlzdHMvKjsgXHRcdGV4cG9ydCBQWVRIT05ET05UV1JJVEVCWVRFQ09ERT0xOyBcdFx0cHl0aG9uIGdldC1waXAucHkgXHRcdC0tZGlzYWJsZS1waXAtdmVyc2lvbi1jaGVjayBcdFx0LS1uby1jYWNoZS1kaXIgXHRcdC0tbm8tY29tcGlsZSBcdFx0XCJwaXA9PSRQWVRIT05fUElQX1ZFUlNJT05cIiBcdFx0XCJzZXR1cHRvb2xzPT0kUFlUSE9OX1NFVFVQVE9PTFNfVkVSU0lPTlwiIFx0OyBcdHJtIC1mIGdldC1waXAucHk7IFx0XHRwaXAgLS12ZXJzaW9uIn0seyJjcmVhdGVkIjoiMjAyMi0wMy0wOFQwNzoxNzozOS43MDg2OTMxMjhaIiwiY3JlYXRlZF9ieSI6Ii9iaW4vc2ggLWMgIyhub3ApICBDTUQgW1wicHl0aG9uM1wiXSIsImVtcHR5X2xheWVyIjp0cnVlfV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1NjoxNDAxZGYyYjUwZDVkZTVhNzQzYjdiYWMzMjM4ZWYzYjdjZTkwNWFlMzlmNTQ3MDdiMGViYjhlZGEzYWIxMGJjIiwic2hhMjU2OjdmY2UwOWMxZDk1MGZiOGIwOGEyNDkyYmIwODhhZWIwYzVlMDAzMjdkZDRhYjI2MzEwYjAwZTliZWZlNTVjNzIiLCJzaGEyNTY6OGJjZjA2NmJhYjE4YmYxNThlYWIyNGJiZWE2MTFkZmY4NDY4OGQzYTFmZTkxNjYxMThiZDVkZmY0MzU2YzYyMSIsInNoYTI1NjpmOTljMmJkMGJkZmM1Y2E5ODgxNGRiMmE1OTA5NjY0NzQzZTBhMWNjOGViOWZlMWE3MGFhZjBmMzA5MjY1MTdlIiwic2hhMjU2OmNjNGI0NDBlODEwYjIyNmEzOThlODVhNjUyNTFlYjM0NjdmN2NiZGYwZjRhYjY2MWIzN2I4MGI1MTZkOWUxODAiXX19",
+      "imageID": "sha256:4acfa68b68bfa5877601eeeabff896532a73be8b0969683cf08e82560a5d2625",
+      "imageSize": 122188270,
+      "layers": [
+        {
+          "digest": "sha256:1401df2b50d5de5a743b7bac3238ef3b7ce905ae39f54707b0ebb8eda3ab10bc",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 80384675
+        },
+        {
+          "digest": "sha256:7fce09c1d950fb8b08a2492bb088aeb0c5e00327dd4ab26310b00e9befe55c72",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 3100695
+        },
+        {
+          "digest": "sha256:8bcf066bab18bf158eab24bbea611dff84688d3a1fe9166118bd5dff4356c621",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 29227328
+        },
+        {
+          "digest": "sha256:f99c2bd0bdfc5ca98814db2a5909664743e0a1cc8eb9fe1a70aaf0f30926517e",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 0
+        },
+        {
+          "digest": "sha256:cc4b440e810b226a398e85a65251eb3467f7cbdf0f4ab661b37b80b516d9e180",
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 9475572
+        }
+      ],
+      "manifest": "ewogICAic2NoZW1hVmVyc2lvbiI6IDIsCiAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5kaXN0cmlidXRpb24ubWFuaWZlc3QudjIranNvbiIsCiAgICJjb25maWciOiB7CiAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5jb250YWluZXIuaW1hZ2UudjEranNvbiIsCiAgICAgICJzaXplIjogNzUwOSwKICAgICAgImRpZ2VzdCI6ICJzaGEyNTY6NGFjZmE2OGI2OGJmYTU4Nzc2MDFlZWVhYmZmODk2NTMyYTczYmU4YjA5Njk2ODNjZjA4ZTgyNTYwYTVkMjYyNSIKICAgfSwKICAgImxheWVycyI6IFsKICAgICAgewogICAgICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLAogICAgICAgICAic2l6ZSI6IDMxMzY2Mzk2LAogICAgICAgICAiZGlnZXN0IjogInNoYTI1NjpmN2ExYzZkYWQyODE5MmJkNDE3Yjc4MDc5ZDZkZGMwM2NiY2E2ZDVlYTQ2YmJhMTI3NjliMjM1YjYzNTNjMDBjIgogICAgICB9LAogICAgICB7CiAgICAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsCiAgICAgICAgICJzaXplIjogMTA3NTkxNiwKICAgICAgICAgImRpZ2VzdCI6ICJzaGEyNTY6OTJjNTllYzQ0ZTA4YWJiZDA3MWVmYTQyZDIyNmM1YmRiODM5NmVlMTkzYTUzZTAyYzQyMzIyOTZlZjg1NTM3MiIKICAgICAgfSwKICAgICAgewogICAgICAgICAibWVkaWFUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLAogICAgICAgICAic2l6ZSI6IDExMDI4MjM3LAogICAgICAgICAiZGlnZXN0IjogInNoYTI1Njo0OWUwNWQyYWZjMjczZTgyYzU1ZjdiYjlhZDBmYjU4NGRhNDBjOGRkMjUyZmE4ODFiNDEzZWIwN2YzMTI1M2ViIgogICAgICB9LAogICAgICB7CiAgICAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsCiAgICAgICAgICJzaXplIjogMjM2LAogICAgICAgICAiZGlnZXN0IjogInNoYTI1Njo1NTRmYTc3YjcxM2VjNmYxMjI3OTA1OTk1M2FlMTJjZWM0NjM5ZTA3OGY5NzkzMTU4Y2M3YmJlMTNhNTg2ZjE0IgogICAgICB9LAogICAgICB7CiAgICAgICAgICJtZWRpYVR5cGUiOiAiYXBwbGljYXRpb24vdm5kLmRvY2tlci5pbWFnZS5yb290ZnMuZGlmZi50YXIuZ3ppcCIsCiAgICAgICAgICJzaXplIjogMjYzNzEyMywKICAgICAgICAgImRpZ2VzdCI6ICJzaGEyNTY6Y2U0NDdlNjhiZjc2YmI1ZTFkZDc1MzI2Yjk0NTg2NzgwZGZmNjljMzQxY2ZmMjAyNmI0MjM4YjNlZjk3Yzg4NiIKICAgICAgfQogICBdCn0=",
+      "manifestDigest": "sha256:9fbdd2a1863384390d42ed34b454e81469bf4ac0572369105f780c10bc0d60cb",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "os": "linux",
+      "repoDigests": [
+        "index.docker.io/library/python@sha256:f43f874bc50ba29cb1d9ea052c2e2db4e55df2c5a1b7d2a77e57f33a7536b752"
+      ],
+      "tags": [],
+      "userInput": "python:3.9.10-slim"
+    },
+    "type": "image"
+  }
+}
