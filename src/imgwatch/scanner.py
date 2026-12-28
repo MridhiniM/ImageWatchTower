@@ -20,6 +20,7 @@ from imgwatch.proc import (
     clean_env,
     error_summary,
     run,
+    without_nul,
 )
 from imgwatch.sbom import Sbom
 
@@ -134,7 +135,7 @@ def _str(d: dict[str, Any], key: str) -> str:
     v = d[key]
     if not isinstance(v, str):
         raise BadToolOutput(f"grype field {key!r} is not a string")
-    return v
+    return str(without_nul(v))
 
 
 def _number(v: Any, what: str) -> float:
@@ -171,7 +172,7 @@ def _parse_match(m: dict[str, Any]) -> Finding:
         package_type=_str(art, "type"),
         severity=Severity.parse(_str(vuln, "severity")),
         fix_state=fix_state,
-        fix_versions=tuple(fix_versions),
+        fix_versions=tuple(without_nul(fix_versions)),
         known_exploited=bool(kev),
         epss=max(scores) if scores else None,
         risk=_number(vuln["risk"], "risk"),

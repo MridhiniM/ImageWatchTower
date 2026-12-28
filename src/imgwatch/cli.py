@@ -23,6 +23,7 @@ from imgwatch.proc import (
     EXIT_SCAN_FAILED,
     ImgwatchError,
     printable,
+    short_error,
 )
 from imgwatch.sbom import Sbom, create_sbom, parse_reference, validate_platform
 from imgwatch.scanner import Finding, ScanResult, Severity, scan_sbom, update_db
@@ -269,7 +270,7 @@ def main(argv: Sequence[str] | None = None, out: IO[str] = sys.stdout) -> int:
             print("  (run with -v for details)", file=sys.stderr)
         return e.exit_code
     except Exception as e:  # noqa: BLE001 -- an unexpected crash must not exit 0 or 1
-        print(f"imgwatch: internal error: {type(e).__name__}: {e}", file=sys.stderr)
+        print(f"imgwatch: internal error: {short_error(e)}", file=sys.stderr)
         return EXIT_SCAN_FAILED
 
 

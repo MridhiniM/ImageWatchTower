@@ -156,8 +156,8 @@ class FindingRow(Base):
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     image_id: Mapped[int] = mapped_column(ForeignKey("images.id", ondelete="CASCADE"))
     vuln_id: Mapped[str] = mapped_column(String(100))
-    package_name: Mapped[str] = mapped_column(String(300))
-    package_version: Mapped[str] = mapped_column(String(300))
+    package_name: Mapped[str] = mapped_column(Text)  # no length limit: real versions vary
+    package_version: Mapped[str] = mapped_column(Text)  # no length limit: real versions vary
     package_type: Mapped[str] = mapped_column(String(50))
     severity: Mapped[str] = mapped_column(String(20))
     fix_state: Mapped[str] = mapped_column(String(20))

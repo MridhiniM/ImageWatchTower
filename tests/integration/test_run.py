@@ -5,7 +5,7 @@ from dataclasses import replace
 from typing import Any
 
 import pytest
-from sqlalchemy import event, select
+from sqlalchemy import event, select, text
 
 from imgwatch import runner, store
 from imgwatch.config import Settings
@@ -400,3 +400,115 @@ def test_frozen_then_live_and_never_backwards(
     assert code == 3, out
     assert "timeline would run backwards" in out
     assert count(url, "SELECT count(*) FROM events") == 5  # nothing changed
+
+
+# ---- one bad image never stops the others, whatever goes wrong (5.5) ----------------
+
+NUL = "\u0000"
+LONG_VERSION = "1." + "9" * 398  # 400 characters
+
+
+def _scanned_ok(url: str, name: str) -> bool:
+    return (
+        count(
+            url,
+            "SELECT count(*) FROM scans s JOIN images i ON i.id = s.image_id "
+            "WHERE i.digest = :d AND s.status = 'succeeded'",
+            d=IMAGES[name],
+        )
+        == 1
+    )
+
+
+def test_nul_character_in_sbom_is_stored_safely(
+    settings: Settings, items: list[Any], sf: Any, tools: FakeTools, recorder: Recorder
+) -> None:
+    """DERIVED: real redis SBOM with a NUL character in one package name.
+    Postgres JSONB and text reject \\u0000."""
+
+    def add_nul(doc: Any) -> None:
+        doc["artifacts"][0]["name"] += NUL + "x"
+
+    tools.set_syft("redis", stdout=tools.mutated("redis", "syft", "nul", add_nul))
+    code, out = run(settings, items, sf, recorder)
+    assert code == 0, out
+    url = url_of(sf)
+    assert all(_scanned_ok(url, n) for n in ("nginx", "redis", "python"))
+    stored = rows(
+        url,
+        "SELECT document::text FROM sboms s JOIN images i ON i.id = s.image_id WHERE i.digest = :d",
+        d=IMAGES["redis"],
+    )[0][0]
+    assert "\\u0000" not in stored and "�x" in stored
+
+
+def test_very_long_package_version_is_stored(
+    settings: Settings, items: list[Any], sf: Any, tools: FakeTools, recorder: Recorder
+) -> None:
+    """DERIVED: real redis Grype output with one package version 400 characters long."""
+
+    def lengthen(doc: Any) -> None:
+        doc["matches"][0]["artifact"]["version"] = LONG_VERSION
+
+    tools.set_grype("redis", stdout=tools.mutated("redis", "grype", "long", lengthen))
+    code, out = run(settings, items, sf, recorder)
+    assert code == 0, out
+    url = url_of(sf)
+    assert all(_scanned_ok(url, n) for n in ("nginx", "redis", "python"))
+    assert (
+        count(url, "SELECT count(*) FROM findings WHERE package_version = :v", v=LONG_VERSION) == 1
+    )
+
+
+def test_unexpected_error_on_one_image_is_a_short_failed_scan(
+    settings: Settings,
+    items: list[Any],
+    sf: Any,
+    recorder: Recorder,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A real Postgres DataError (statement + SBOM-like parameter in its text) for redis."""
+    original = store.save_scan
+    secret_ish = '{"artifacts": [' + "x" * 5000 + "]}"
+
+    def failing_for_redis(sf_: Any, **kw: Any) -> Any:
+        if kw["target"].startswith("redis"):
+            with sf_.begin() as s:
+                # runs.status is varchar(20): a real DataError whose text holds the SQL.
+                s.execute(text("INSERT INTO runs (status) VALUES (:doc)"), {"doc": secret_ish})
+        return original(sf_, **kw)
+
+    monkeypatch.setattr(store, "save_scan", failing_for_redis)
+    code, out = run(settings, items, sf, recorder)
+    assert code == 3, out
+    url = url_of(sf)
+    assert _scanned_ok(url, "nginx") and _scanned_ok(url, "python")
+    ((err,),) = rows(url, "SELECT error FROM scans WHERE status = 'failed'")
+    assert err.startswith("unexpected error: DataError: ")
+    assert "value too long" in err
+    assert len(err) <= 300 and "INSERT" not in err and "xxxx" not in err and "\n" not in err
+    assert "INSERT" not in out and "xxxx" not in out
+
+
+def test_unexpected_python_exception_is_a_failed_scan(
+    settings: Settings,
+    items: list[Any],
+    sf: Any,
+    recorder: Recorder,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    original = runner.scan_item
+
+    def boom_for_redis(item: Any, *args: Any) -> Any:
+        if item.image.startswith("redis"):
+            raise KeyError("artifacts")
+        return original(item, *args)
+
+    monkeypatch.setattr(runner, "scan_item", boom_for_redis)
+    code, out = run(settings, items, sf, recorder)
+    assert code == 3, out
+    url = url_of(sf)
+    assert _scanned_ok(url, "nginx") and _scanned_ok(url, "python")
+    assert rows(url, "SELECT error FROM scans WHERE status = 'failed'") == [
+        ("unexpected error: KeyError: 'artifacts'",)
+    ]

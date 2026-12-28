@@ -319,7 +319,7 @@ def save_failed_scan(
                 image_id=image_id,
                 db_source=settings.db_source,
                 status="failed",
-                error=error[:2000],
+                error=printable(error)[:2000],
                 started_at=started_at,
             )
         )

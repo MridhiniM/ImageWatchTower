@@ -18,6 +18,7 @@ from imgwatch.proc import (
     InvalidInput,
     StateDatabaseError,
     printable,
+    short_error,
     worst_exit,
 )
 from imgwatch.sbom import Sbom, create_sbom, parse_reference, parse_syft, syft_version
@@ -124,6 +125,21 @@ def run_once(
             if e.exit_code == EXIT_DB:
                 print("  stopping: the vulnerability DB cannot be trusted for any image", file=out)
                 break
+            continue
+        except Exception as e:  # noqa: BLE001 -- one bad image never stops the others (5.5)
+            failed += 1
+            codes.append(EXIT_SCAN_FAILED)
+            message = short_error(e)
+            store.save_failed_scan(  # if Postgres itself is gone, this raises: exit 5
+                sf,
+                run_id=run_id,
+                target=item.image,
+                platform=item.platform,
+                error=message,
+                settings=settings,
+                started_at=started,
+            )
+            print(f"  FAILED  {label}: {message}", file=out)
             continue
         sbom_note = (
             f"SBOM reused (syft {scanned.sbom.syft_version})"

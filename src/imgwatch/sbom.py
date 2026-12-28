@@ -15,6 +15,7 @@ from imgwatch.proc import (
     clean_env,
     error_summary,
     run,
+    without_nul,
 )
 
 # Image reference grammar, from github.com/distribution/reference (no IPv6 hosts).
@@ -151,6 +152,7 @@ def _is_rate_limited(stderr: str) -> bool:
 
 
 def parse_syft(doc: Any, requested_platform: str) -> Sbom:
+    doc = without_nul(doc)  # Postgres cannot store NUL in text or JSONB
     try:
         if doc["descriptor"]["name"] != "syft":
             raise BadToolOutput("syft output is not a Syft SBOM")

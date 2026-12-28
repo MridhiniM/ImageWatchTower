@@ -11,6 +11,7 @@ import subprocess
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 # Exit codes (SPEC section 5.5: a failed scan must never look like "no findings").
 EXIT_OK = 0
@@ -157,3 +158,32 @@ def error_summary(stderr: str, limit: int = 300) -> str:
     line = reasons[0][2:] if reasons else (errors[0] if errors else (lines[-1] if lines else ""))
     line = printable(line)
     return line if len(line) <= limit else line[: limit - 3] + "..."
+
+
+def short_error(e: BaseException, limit: int = 240) -> str:
+    """One clean line for an unexpected error: never the SQL, its parameters or an SBOM.
+
+    SQLAlchemy errors carry the statement and parameters in str(e); the driver's own
+    error (e.orig) has the useful first line ("value too long for ...").
+    """
+    orig = getattr(e, "orig", None)
+    source = orig if isinstance(orig, BaseException) else e
+    lines = str(source).strip().splitlines()
+    first = printable(lines[0].strip()) if lines else ""
+    text = f"unexpected error: {type(e).__name__}" + (f": {first}" if first else "")
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def without_nul(value: Any) -> Any:
+    """Replace NUL characters, which Postgres text and JSONB cannot store, with U+FFFD.
+
+    Visible rather than silently dropped, and applied before scanning so a reused SBOM
+    gives the same findings as the first scan.
+    """
+    if isinstance(value, str):
+        return value.replace("\x00", "�")
+    if isinstance(value, list):
+        return [without_nul(v) for v in value]
+    if isinstance(value, dict):
+        return {without_nul(k): without_nul(v) for k, v in value.items()}
+    return value

@@ -7,6 +7,7 @@ appended to a log, so tests can check, for example, that Syft was not asked to p
 import json
 import stat
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -129,5 +130,14 @@ class FakeTools:
         doc = json.loads(fixture(name, "syft").read_text())
         doc["descriptor"].update(descriptor)
         path = self.tmp / f"{name}-{label}.syft.json"
+        path.write_text(json.dumps(doc))
+        return path
+
+    def mutated(self, name: str, kind: str, label: str, mutate: Callable[[Any], None]) -> Path:
+        """DERIVED test data: the real fixture with one targeted change, for edge cases
+        real images can produce (odd bytes, very long versions). The caller labels it."""
+        doc = json.loads(fixture(name, kind).read_text())
+        mutate(doc)
+        path = self.tmp / f"{name}-{label}.{kind}.json"
         path.write_text(json.dumps(doc))
         return path
