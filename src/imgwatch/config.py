@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import re
 import shutil
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
@@ -25,6 +26,9 @@ class Settings:
     grype_db_dir: Path
     scan_timeout_s: float = DEFAULT_SCAN_TIMEOUT_S
     db_update_timeout_s: float = DEFAULT_DB_UPDATE_TIMEOUT_S
+    # Registries (host[:port]) that are reached over plain HTTP, e.g. a local registry
+    # on localhost:5001 (SPEC 16). Everything else is HTTPS.
+    insecure_registries: frozenset[str] = frozenset()
     db_source: str = "live"  # "frozen-demo" only via frozen_settings()
     frozen_built: str = ""  # DB build time recorded in FROZEN.txt, for the banner
 
@@ -68,7 +72,24 @@ def load_settings(environ: Mapping[str, str] | None = None) -> Settings:
     env = os.environ if environ is None else environ
     db_dir = default_db_dir(env)
     assert_not_frozen(db_dir)
-    return Settings(syft=_tool("syft", env), grype=_tool("grype", env), grype_db_dir=db_dir)
+    return Settings(
+        syft=_tool("syft", env),
+        grype=_tool("grype", env),
+        grype_db_dir=db_dir,
+        insecure_registries=insecure_registries(env),
+    )
+
+
+_REGISTRY_HOST = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(?::[0-9]{1,5})?")
+
+
+def insecure_registries(environ: Mapping[str, str]) -> frozenset[str]:
+    """IMGWATCH_INSECURE_REGISTRIES=localhost:5001,kind-registry:5000"""
+    hosts = [h.strip() for h in environ.get("IMGWATCH_INSECURE_REGISTRIES", "").split(",")]
+    for h in hosts:
+        if h and not _REGISTRY_HOST.fullmatch(h):
+            raise InvalidInput(f"IMGWATCH_INSECURE_REGISTRIES: not a host[:port]: {h[:60]!r}")
+    return frozenset(h for h in hosts if h)
 
 
 def _sha256(path: str) -> str:
