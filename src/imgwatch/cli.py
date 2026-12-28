@@ -79,6 +79,13 @@ def build_parser() -> argparse.ArgumentParser:
     diff.add_argument("--all", action="store_true", help="every event, not just the last scan")
 
     sub.add_parser("db-status", parents=[common], help="last run, data age, unsent alerts")
+    serve = sub.add_parser("serve", parents=[common], help="read-only dashboard and API (no login)")
+    serve.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="address to listen on (default 127.0.0.1; there is no login, so keep it local)",
+    )
+    serve.add_argument("--port", type=int, default=8000)
     sub.add_parser(
         "db-init",
         parents=[common],
@@ -257,6 +264,23 @@ def cmd_db_status(args: argparse.Namespace, out: IO[str]) -> int:
     return EXIT_OK
 
 
+def cmd_serve(args: argparse.Namespace, out: IO[str]) -> int:
+    import uvicorn
+
+    from imgwatch.api import create_app
+
+    database_url()  # fail now, with a clear message, if it is not set
+    uvicorn.run(
+        create_app(),
+        host=args.host,
+        port=args.port,
+        server_header=False,
+        proxy_headers=False,
+        log_level="info",
+    )
+    return EXIT_OK
+
+
 def cmd_db_init(args: argparse.Namespace, out: IO[str]) -> int:
     from imgwatch import store
 
@@ -274,6 +298,7 @@ COMMANDS = {
     "diff": cmd_diff,
     "db-status": cmd_db_status,
     "db-init": cmd_db_init,
+    "serve": cmd_serve,
 }
 
 

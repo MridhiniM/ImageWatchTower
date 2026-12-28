@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% set labels = {"24h": "24 hours", "7d": "7 days", "30d": "30 days"} %}
+{% block content %}
+<section>
+  <h1>What changed in the last {{ labels[ov.window] }}</h1>
+  <p class="windows">Show:
+    {% for w in windows %}<a href="/?window={{ w }}" {% if w == ov.window %}aria-current="page"{% endif %}>{{ labels[w] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+  </p>
+
+  {% if ov.changes %}
+    {% for g in ov.changes %}
+    <article class="card">
+      <h2>{{ image_name(g.image) }}</h2>
+      <table class="changes">
+        <tbody>
+        {% for c in g.changes %}
+          <tr class="{{ 'resolved' if c.event_type == 'RESOLVED' }}">
+            <td>{{ sev(c.severity) }}</td>
+            <td class="what">
+              {% if c.event_type == "NEW" %}<span class="ev">NEW</span>
+              {% elif c.event_type == "KEV_ADDED" %}<span class="ev ev-strong">NOW KNOWN EXPLOITED</span>
+              {% elif c.event_type == "FIX_AVAILABLE" %}<span class="ev">FIX NOW AVAILABLE</span>
+              {% elif c.event_type == "SEVERITY_CHANGED" %}<span class="ev">SEVERITY {{ (c.old_value or {}).get("severity", "?")|upper }} → {{ (c.new_value or {}).get("severity", "?")|upper }}</span>
+              {% elif c.event_type == "RESOLVED" %}<span class="ev ev-good">RESOLVED</span>{% endif %}
+            </td>
+            <td><code>{{ c.vuln_id|clean }}</code></td>
+            <td>{{ c.package|clean }} <span class="ver">{{ c.version|clean }}</span></td>
+            <td>{% if c.event_type != "RESOLVED" %}{% if c.fix_versions %}fixed in {{ c.fix_versions|join(", ")|clean }}{% else %}no fix yet{% endif %}{% endif %}</td>
+            <td>{% if c.known_exploited and c.event_type != "RESOLVED" %}{{ kev() }}{% endif %}{{ source(c.db_source, c.simulated) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% set causes = g.changes|map(attribute="cause")|select|unique|list %}
+      {% for cause in causes %}
+      <p class="cause">Cause: {% if cause == "scanner_changed" %}scanner upgrade (Grype or Syft version changed).{% else %}vulnerability database update.{% endif %} The image has not changed.</p>
+      {% endfor %}
+    </article>
+    {% endfor %}
+  {% elif status.all_clear %}
+    <p class="none">No changes in the last {{ labels[ov.window] }}.</p>
+  {% elif status.level == "empty" %}
+    <p class="none">Nothing to compare yet.</p>
+  {% else %}
+    <p class="none none-warn">No changes recorded in the last {{ labels[ov.window] }}, but see the warning above: <strong>this is not an all-clear.</strong></p>
+  {% endif %}
+</section>
+
+{% if ov.baselines %}
+<section>
+  <h2 class="minor">First scans in the last {{ labels[ov.window] }}</h2>
+  <table class="baselines">
+    <tbody>
+    {% for b in ov.baselines %}
+      <tr>
+        <td class="col-image">{{ image_name(b.image) }}</td>
+        <td><strong>{{ b.total }} findings</strong>:
+          {% for s in severities if b.by_severity.get(s) %}{{ b.by_severity[s] }} {{ s|lower }}{% if not loop.last %}, {% endif %}{% endfor %};
+          {{ b.known_exploited }} known exploited</td>
+        <td class="nowrap">{{ b.created_at|ago }}</td>
+        <td class="nowrap">{{ source(b.db_source, b.simulated) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<section class="totals">
+  <h2 class="minor">Totals</h2>
+  {% if ov.images %}
+  <p>Open findings:
+    {% for s in severities if ov.totals.get(s) %}{{ sev(s) }} {{ ov.totals[s] }}{% if not loop.last %} · {% endif %}{% endfor %}
+  </p>
+  <table class="grid">
+    <thead><tr><th class="col-image">Image</th><th class="num">Critical</th><th class="num">High</th><th class="num">Known exploited</th><th>Last scan</th><th></th></tr></thead>
+    <tbody>
+    {% for r in ov.images %}
+      <tr>
+        <td>{{ image_name(r.image) }}</td>
+        <td class="num">{{ r.open_by_severity.get("Critical", 0) }}</td>
+        <td class="num">{{ r.open_by_severity.get("High", 0) }}</td>
+        <td class="num">{{ r.known_exploited }}</td>
+        <td>{{ r.last_scan|ago }}{% if r.last_status == "failed" %} <span class="tag tag-bad">LAST SCAN FAILED</span>{% endif %}</td>
+        <td>{{ source(r.db_source, r.simulated) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>No images yet.</p>{% endif %}
+</section>
+{% endblock %}
