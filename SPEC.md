@@ -199,7 +199,9 @@ Use SQLAlchemy 2 and Alembic. Index `findings(image_id, resolved_at)` and `event
 
 **API:** `GET /api/images`, `/api/images/{id}`, `/api/images/{id}/findings?severity=&fixable=`, `/api/images/{id}/sbom`, `/api/events?since=`, `/api/runs`. Plus `/healthz` (process only), `/readyz` (checks the database), `/metrics`.
 
-**Metrics:** `imgwatch_last_success_timestamp_seconds`, `imgwatch_images_active`, `imgwatch_findings_open{severity}`, `imgwatch_scan_failures`, `imgwatch_vulnerability_db_age_seconds`. The scanner is short-lived and cannot be scraped, so the API computes these from Postgres.
+**API database access:** the API connects as `imgwatch_api`, a login in the NOLOGIN role `imgwatch_reader` (SELECT only, `default_transaction_read_only=on`). The role is created by a migration (safe to repeat, since roles are server-wide); `imgwatch db-init` creates the login from a secret.
+
+**Metrics:** `imgwatch_last_success_timestamp_seconds`, `imgwatch_images_active` (until workloads exist in M4: images scanned successfully in the latest completed run), `imgwatch_findings_open{severity}`, `imgwatch_scan_failures`, `imgwatch_vulnerability_db_age_seconds`. The scanner is short-lived and cannot be scraped, so the API computes these from Postgres.
 
 **Dashboard (server-rendered, no JS framework):**
 1. *Overview:* last successful scan, DB age, open findings by severity, "what changed since yesterday".
@@ -215,7 +217,7 @@ ImageWatchTower/
 ├── CLAUDE.md  README.md  SPEC.md  Makefile
 ├── src/imgwatch/        cli.py config.py discovery.py sbom.py scanner.py
 │                        compare.py policy.py notify.py models.py proc.py
-│                        store.py runner.py api/
+│                        store.py runner.py api/ (queries.py, templates/, static/)
 ├── migrations/
 ├── tests/               unit/ integration/ fixtures/
 ├── docker/Dockerfile    multi-stage, targets: api, scanner
@@ -225,7 +227,7 @@ ImageWatchTower/
 │   ├── cluster/         created and destroyed per session
 │   └── modules/{network,gke}/
 ├── security/exceptions.yaml
-├── scripts/             bootstrap.sh kind-up.sh deploy.sh backup.sh restore.sh
+├── scripts/             bootstrap.sh kind-up.sh deploy.sh backup.sh restore.sh fresh-clone-check.sh
 │                        leftovers.sh smoke-test.sh freeze-db.sh
 ├── jenkins/             compose.yaml Dockerfile casc.yaml plugins.txt
 ├── Jenkinsfile
