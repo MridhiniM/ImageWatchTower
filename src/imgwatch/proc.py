@@ -141,6 +141,8 @@ def run(args: Sequence[str], *, timeout: float, env: Mapping[str, str]) -> Compl
 
 
 _CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
+# Syft/Grype log prefix, e.g. "[0000] ERROR " or "[0003]  WARN ".
+_LOG_PREFIX = re.compile(r"^\[\d+\]\s+(ERROR|WARN)\s+")
 
 
 def printable(text: str) -> str:
@@ -156,7 +158,7 @@ def error_summary(stderr: str, limit: int = 300) -> str:
     # the registry one, which is the interesting one.
     reasons = [ln for ln in lines if ln.startswith("- ")]
     line = reasons[0][2:] if reasons else (errors[0] if errors else (lines[-1] if lines else ""))
-    line = printable(line)
+    line = printable(_LOG_PREFIX.sub("", line))
     return line if len(line) <= limit else line[: limit - 3] + "..."
 
 

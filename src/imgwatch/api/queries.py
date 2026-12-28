@@ -1,5 +1,6 @@
 """Read-only queries behind the dashboard and the JSON API."""
 
+import json
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any
@@ -10,6 +11,7 @@ from sqlalchemy.orm import Session
 from imgwatch.models import Event, FindingRow, Image, ImageDigest, Run, Scan
 from imgwatch.models import Sbom as SbomRow
 from imgwatch.notify import SEVERITY_ORDER
+from imgwatch.proc import printable
 from imgwatch.sbom import parse_reference
 from imgwatch.store import now
 
@@ -80,11 +82,29 @@ def image_names(s: Session, images: list[Image]) -> dict[int, ImageName]:
 # ---- status banner (SPEC 5.5: never a false all-clear) ------------------------------
 
 
+def readable_target(target: str) -> str:
+    """nginx:1.21.6@sha256:... -> nginx 1.21.6 (falls back to the cleaned text)."""
+    try:
+        ref = parse_reference(target)
+    except Exception:  # noqa: BLE001 -- stored text; never fail a page over it
+        return printable(target)[:80]
+    name = short_repository(ref.repository)
+    return f"{name} {ref.tag}" if ref.tag else name
+
+
+@dataclass(frozen=True)
+class FailedScan:
+    name: str  # readable, from the reference that was asked for
+    error: str
+
+
 @dataclass(frozen=True)
 class Status:
     level: str  # "ok" | "warn" | "bad" | "empty"
-    messages: list[str]
+    messages: list[str]  # other warnings (stale data)
     last_run: Run | None
+    run_problem: str | None  # "failed" | "abandoned" | "running" for the last run
+    failed: list[FailedScan]  # failed scans in the last run
     last_success: datetime | None
     live_db_built_at: datetime | None
     frozen_built_at: datetime | None  # set when the latest data came from the frozen DB
@@ -117,29 +137,33 @@ def status(s: Session) -> Status:
     )
     simulated = bool(s.scalar(select(func.count()).select_from(Scan).where(Scan.simulated)))
 
-    messages: list[str] = []
-    level = "ok"
     if last_run is None or last_success is None:
         return Status(
             "empty",
             ["Nothing has been scanned yet. There is no data to show, good or bad."],
             last_run,
+            None,
+            [],
             last_success,
             live_built,
             frozen_built,
             simulated,
         )
-    if last_run.status == "running":
-        messages.append(f"Run #{last_run.id} is still running (or was killed).")
-        level = "warn"
-    elif last_run.status in ("failed", "abandoned"):
-        failed = f"{last_run.images_failed} of {last_run.images_total} images failed"
-        why = f"exit {last_run.exit_code}" if last_run.exit_code is not None else "abandoned"
-        messages.append(
-            f"The last run (#{last_run.id}) {last_run.status}: {failed} ({why}). "
-            "Results below may be incomplete."
-        )
-        level = "bad"
+    messages: list[str] = []
+    level = "ok"
+    problem = None
+    failed: list[FailedScan] = []
+    if last_run.status in ("running", "failed", "abandoned"):
+        problem = last_run.status
+        level = "warn" if problem == "running" else "bad"
+        failed = [
+            FailedScan(readable_target(sc.target), printable(sc.error or ""))
+            for sc in s.scalars(
+                select(Scan)
+                .where(Scan.run_id == last_run.id, Scan.status == "failed")
+                .order_by(Scan.id)
+            )
+        ]
     age = t - last_success
     if age > STALE_AFTER:
         messages.append(
@@ -147,39 +171,73 @@ def status(s: Session) -> Status:
             "New vulnerabilities may be missing."
         )
         level = "bad"
-    return Status(level, messages, last_run, last_success, live_built, frozen_built, simulated)
+    return Status(
+        level,
+        messages,
+        last_run,
+        problem,
+        failed,
+        last_success,
+        live_built,
+        frozen_built,
+        simulated,
+    )
 
 
 # ---- overview ---------------------------------------------------------------------------
 
 
-@dataclass(frozen=True)
-class Change:
+@dataclass
+class ChangeRow:
+    """One line on the Overview: several packages that share the same CVE, change,
+    severity and fix are shown together (libc-bin, libc6)."""
+
     event_type: str
     cause: str | None
     severity: str
     vuln_id: str
-    package: str
-    version: str
+    packages: list[tuple[str, str]]  # (name, version)
     fix_versions: list[str]
     known_exploited: bool
     old_value: dict[str, Any] | None
     new_value: dict[str, Any] | None
     alert: bool
-    created_at: datetime
     db_source: str
     simulated: bool
+
+    @property
+    def package_names(self) -> str:
+        return ", ".join(dict.fromkeys(name for name, _ in self.packages))
+
+    @property
+    def versions(self) -> str:
+        return ", ".join(dict.fromkeys(version for _, version in self.packages))
+
+    @property
+    def needs_attention(self) -> bool:
+        return self.alert and self.event_type != "RESOLVED"
 
 
 @dataclass
 class ImageChanges:
     image: ImageName
-    changes: list[Change] = field(default_factory=list)
+    rows: list[ChangeRow] = field(default_factory=list)
 
     @property
-    def worst(self) -> tuple[int, int]:
-        c = self.changes[0]
-        return (SEVERITY_RANK.get(c.severity, 9), EVENT_RANK.get(c.event_type, 9))
+    def worst(self) -> tuple[int, int, int]:
+        return _row_key(self.rows[0])[:3]
+
+    @property
+    def causes(self) -> list[str]:
+        return sorted({r.cause for r in self.rows if r.cause})
+
+    @property
+    def simulated(self) -> bool:
+        return any(r.simulated for r in self.rows)
+
+    @property
+    def frozen(self) -> bool:
+        return any(r.db_source == "frozen-demo" for r in self.rows)
 
 
 @dataclass(frozen=True)
@@ -205,21 +263,52 @@ class ImageRow:
 
 
 @dataclass(frozen=True)
+class Summary:
+    """The one-line headline. "Needs attention" is the alert rule in policy.py, as
+    recorded on each event when it was created."""
+
+    attention: int
+    attention_images: int
+    attention_kev: int
+    other: int
+    resolved: int
+    open_findings: int
+    open_kev: int
+
+
+@dataclass(frozen=True)
 class Overview:
     window: str
+    summary: Summary
     changes: list[ImageChanges]  # most serious first
     baselines: list[Baseline]
     totals: dict[str, int]
     images: list[ImageRow]
 
 
-def _change_key(c: Change) -> tuple[int, int, int, str]:
+def _row_key(r: ChangeRow) -> tuple[int, int, int, str]:
     # Most serious first: known exploited, then severity, then the kind of change.
+    resolved = r.event_type == "RESOLVED"
     return (
-        0 if c.known_exploited and c.event_type != "RESOLVED" else 1,
-        SEVERITY_RANK.get(c.severity, 9) + (10 if c.event_type == "RESOLVED" else 0),
-        EVENT_RANK.get(c.event_type, 9),
-        c.vuln_id,
+        0 if r.known_exploited and not resolved else 1,
+        SEVERITY_RANK.get(r.severity, 9) + (10 if resolved else 0),
+        EVENT_RANK.get(r.event_type, 9),
+        r.vuln_id,
+    )
+
+
+def _group_key(ev: Event, f: FindingRow, db_source: str) -> tuple[Any, ...]:
+    return (
+        ev.type,
+        ev.cause,
+        f.severity,
+        f.vuln_id,
+        tuple(f.fix_versions),
+        f.known_exploited,
+        json.dumps(ev.old_value, sort_keys=True),
+        json.dumps(ev.new_value, sort_keys=True),
+        ev.alert,
+        db_source,
     )
 
 
@@ -235,7 +324,7 @@ def overview(s: Session, window: str) -> Overview:
     ).all()
     names = image_names(s, list({img.id: img for _, _, img, _, _ in rows}.values()))
 
-    grouped: dict[int, ImageChanges] = {}
+    grouped: dict[int, dict[tuple[Any, ...], ChangeRow]] = {}
     baselines: list[Baseline] = []
     for ev, f, img, db_source, simulated in rows:
         if ev.type == "BASELINE":
@@ -254,28 +343,59 @@ def overview(s: Session, window: str) -> Overview:
             continue
         if f is None:
             continue
-        grouped.setdefault(img.id, ImageChanges(names[img.id])).changes.append(
-            Change(
-                ev.type,
-                ev.cause,
-                f.severity,
-                f.vuln_id,
-                f.package_name,
-                f.package_version,
-                list(f.fix_versions),
-                f.known_exploited,
-                ev.old_value,
-                ev.new_value,
-                ev.alert,
-                ev.created_at,
-                db_source,
-                simulated,
-            )
+        per_image = grouped.setdefault(img.id, {})
+        key = _group_key(ev, f, db_source)
+        if key in per_image:
+            per_image[key].packages.append((f.package_name, f.package_version))
+            per_image[key].simulated |= simulated
+            continue
+        per_image[key] = ChangeRow(
+            ev.type,
+            ev.cause,
+            f.severity,
+            f.vuln_id,
+            [(f.package_name, f.package_version)],
+            list(f.fix_versions),
+            f.known_exploited,
+            ev.old_value,
+            ev.new_value,
+            ev.alert,
+            db_source,
+            simulated,
         )
-    for g in grouped.values():
-        g.changes.sort(key=_change_key)
-    changes = sorted(grouped.values(), key=lambda g: (g.worst, g.image.readable))
+
+    changes = [
+        ImageChanges(names[image_id], sorted(rows_.values(), key=_row_key))
+        for image_id, rows_ in grouped.items()
+    ]
+    changes.sort(key=lambda g: (g.worst, g.image.readable))
     baselines.sort(key=lambda b: b.image.readable)
+
+    all_rows = [r for g in changes for r in g.rows]
+    attention = [r for r in all_rows if r.needs_attention]
+    open_findings = int(
+        s.scalar(
+            select(func.count()).select_from(FindingRow).where(FindingRow.resolved_at.is_(None))
+        )
+        or 0
+    )
+    open_kev = int(
+        s.scalar(
+            select(func.count())
+            .select_from(FindingRow)
+            .where(FindingRow.resolved_at.is_(None), FindingRow.known_exploited)
+        )
+        or 0
+    )
+    summary = Summary(
+        attention=len(attention),
+        attention_images=sum(any(r.needs_attention for r in g.rows) for g in changes),
+        attention_kev=sum(r.known_exploited for r in attention),
+        other=sum(not r.needs_attention and r.event_type != "RESOLVED" for r in all_rows),
+        resolved=sum(r.event_type == "RESOLVED" for r in all_rows),
+        open_findings=open_findings,
+        open_kev=open_kev,
+    )
 
     totals = {
         sev: n
@@ -285,7 +405,7 @@ def overview(s: Session, window: str) -> Overview:
             .group_by(FindingRow.severity)
         )
     }
-    return Overview(window, changes, baselines, totals, image_rows(s))
+    return Overview(window, summary, changes, baselines, totals, image_rows(s))
 
 
 def image_rows(s: Session) -> list[ImageRow]:

@@ -18,7 +18,7 @@
     <tr>
       <td>{{ sev(f.severity) }}</td>
       <td><code>{{ f.vuln_id|clean }}</code></td>
-      <td>{{ f.package_name|clean }} <span class="ver">{{ f.package_version|clean }}</span></td>
+      <td>{{ f.package_name|clean }} <span class="ver" title="{{ f.package_version|clean }}">{{ f.package_version|clean }}</span></td>
       <td>{% if f.fix_versions %}fixed in {{ f.fix_versions|join(", ")|clean }}{% else %}{{ f.fix_state|clean }}{% endif %}</td>
       <td>{% if f.known_exploited %}{{ kev() }}{% endif %}</td>
       <td class="num">{{ "%.3f"|format(f.epss) if f.epss is not none else "-" }}</td>

@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% set labels = {"24h": "24 hours", "7d": "7 days", "30d": "30 days"} %}
 {% block content %}
+{% set sm = ov.summary %}
+{% macro plural(n, word) %}{{ "{:,}".format(n) }} {{ word if n == 1 else word ~ "s" }}{% endmacro %}
 <section>
   <h1>What changed in the last {{ labels[ov.window] }}</h1>
   <p class="windows">Show:
@@ -8,41 +10,56 @@
   </p>
 
   {% if ov.changes %}
-    {% for g in ov.changes %}
-    <article class="card">
+  <p class="summary">
+    {% if sm.attention %}
+      <strong>{{ plural(sm.attention, "issue") }} {{ "needs" if sm.attention == 1 else "need" }} attention</strong>
+      in {{ plural(sm.attention_images, "image") }}{% if sm.attention_kev %}: {{ "{:,}".format(sm.attention_kev) }} known exploited{% endif %}.
+    {% else %}<strong>Nothing needs attention.</strong>{% endif %}
+    {% if sm.other %}{{ plural(sm.other, "other change") }}.{% endif %}
+    {% if sm.resolved %}{{ "{:,}".format(sm.resolved) }} resolved.{% endif %}
+  </p>
+
+  {% for g in ov.changes %}
+  <article class="card">
+    <header class="card-head">
       <h2>{{ image_name(g.image) }}</h2>
-      <table class="changes">
-        <tbody>
-        {% for c in g.changes %}
-          <tr class="{{ 'resolved' if c.event_type == 'RESOLVED' }}">
-            <td>{{ sev(c.severity) }}</td>
-            <td class="what">
-              {% if c.event_type == "NEW" %}<span class="ev">NEW</span>
-              {% elif c.event_type == "KEV_ADDED" %}<span class="ev ev-strong">NOW KNOWN EXPLOITED</span>
-              {% elif c.event_type == "FIX_AVAILABLE" %}<span class="ev">FIX NOW AVAILABLE</span>
-              {% elif c.event_type == "SEVERITY_CHANGED" %}<span class="ev">SEVERITY {{ (c.old_value or {}).get("severity", "?")|upper }} → {{ (c.new_value or {}).get("severity", "?")|upper }}</span>
-              {% elif c.event_type == "RESOLVED" %}<span class="ev ev-good">RESOLVED</span>{% endif %}
-            </td>
-            <td><code>{{ c.vuln_id|clean }}</code></td>
-            <td>{{ c.package|clean }} <span class="ver">{{ c.version|clean }}</span></td>
-            <td>{% if c.event_type != "RESOLVED" %}{% if c.fix_versions %}fixed in {{ c.fix_versions|join(", ")|clean }}{% else %}no fix yet{% endif %}{% endif %}</td>
-            <td>{% if c.known_exploited and c.event_type != "RESOLVED" %}{{ kev() }}{% endif %}{{ source(c.db_source, c.simulated) }}</td>
-          </tr>
-        {% endfor %}
-        </tbody>
-      </table>
-      {% set causes = g.changes|map(attribute="cause")|select|unique|list %}
-      {% for cause in causes %}
-      <p class="cause">Cause: {% if cause == "scanner_changed" %}scanner upgrade (Grype or Syft version changed).{% else %}vulnerability database update.{% endif %} The image has not changed.</p>
-      {% endfor %}
-    </article>
+      <span>{% if g.frozen %}<span class="tag tag-frozen">FROZEN DEMO DB</span>{% endif %}{% if g.simulated %}<span class="tag tag-sim">SIMULATED</span>{% endif %}</span>
+    </header>
+    {% for cause in g.causes %}
+    <p class="cause">Cause: {% if cause == "scanner_changed" %}scanner upgrade (Grype or Syft version changed).{% else %}vulnerability database update.{% endif %} The image has not changed.</p>
     {% endfor %}
-  {% elif status.all_clear %}
-    <p class="none">No changes in the last {{ labels[ov.window] }}.</p>
-  {% elif status.level == "empty" %}
-    <p class="none">Nothing to compare yet.</p>
+    <table class="changes">
+      <colgroup><col class="c-sev"><col class="c-what"><col class="c-id"><col class="c-pkg"><col class="c-fix"><col class="c-tag"></colgroup>
+      <tbody>
+      {% for r in g.rows %}
+        <tr class="{{ 'resolved' if r.event_type == 'RESOLVED' }}">
+          <td>{{ sev(r.severity) }}</td>
+          <td class="what">
+            {% if r.event_type == "NEW" %}<span class="ev">NEW</span>
+            {% elif r.event_type == "KEV_ADDED" %}<span class="ev ev-strong">NOW KNOWN EXPLOITED</span>
+            {% elif r.event_type == "FIX_AVAILABLE" %}<span class="ev">FIX NOW AVAILABLE</span>
+            {% elif r.event_type == "SEVERITY_CHANGED" %}<span class="ev">SEVERITY CHANGED</span><br><span class="sub">{{ (r.old_value or {}).get("severity", "?") }} → {{ (r.new_value or {}).get("severity", "?") }}</span>
+            {% elif r.event_type == "RESOLVED" %}<span class="ev ev-good">RESOLVED</span>{% endif %}
+          </td>
+          <td><code>{{ r.vuln_id|clean }}</code></td>
+          <td><span class="pkg">{{ r.package_names|clean }}</span><br><span class="ver" title="{{ r.versions|clean }}">{{ r.versions|clean }}</span></td>
+          <td>{% if r.event_type != "RESOLVED" %}{% if r.fix_versions %}<span class="sub">fixed in</span><br><span class="ver" title="{{ r.fix_versions|join(', ')|clean }}">{{ r.fix_versions|join(", ")|clean }}</span>{% else %}no fix yet{% endif %}{% endif %}</td>
+          <td>{% if r.known_exploited and r.event_type not in ("RESOLVED", "KEV_ADDED") %}{{ kev() }}{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </article>
+  {% endfor %}
   {% else %}
-    <p class="none none-warn">No changes recorded in the last {{ labels[ov.window] }}, but see the warning above: <strong>this is not an all-clear.</strong></p>
+  <p class="none {{ 'none-warn' if not status.all_clear }}">
+    {% if status.level == "empty" %}Nothing to compare yet.
+    {% else %}
+      No changes in the last {{ labels[ov.window] }}.
+      {{ plural(sm.open_findings, "finding") }} still open, {{ "{:,}".format(sm.open_kev) }} known exploited.
+      {% if not status.all_clear %}<strong>This is not an all-clear: see the warning above.</strong>{% endif %}
+    {% endif %}
+  </p>
   {% endif %}
 </section>
 

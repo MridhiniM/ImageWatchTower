@@ -109,3 +109,11 @@ def test_short_error_drops_sql_and_parameters() -> None:
 def test_without_nul_replaces_everywhere() -> None:
     doc = {"a\x00": ["x\x00y", {"n": "\x00"}], "k": 1, "f": None}
     assert without_nul(doc) == {"a�": ["x�y", {"n": "�"}], "k": 1, "f": None}
+
+
+def test_error_summary_drops_tool_log_prefix() -> None:
+    stderr = "[0000] ERROR failed to catalog: unable to decode sbom: sbom format not recognized\n"
+    assert (
+        error_summary(stderr)
+        == "failed to catalog: unable to decode sbom: sbom format not recognized"
+    )

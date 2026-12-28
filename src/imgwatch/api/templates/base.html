@@ -32,8 +32,20 @@
   </span>
 </header>
 <main>
-  {% if status.messages %}
+  {% if status.messages or status.run_problem %}
   <section class="banner banner-{{ status.level }}" role="alert">
+    {% if status.run_problem %}
+    {% set r = status.last_run %}
+    <p><strong>Warning:</strong>
+      {% if status.run_problem == "running" %}<a href="/runs#run-{{ r.id }}">Run #{{ r.id }}</a> has not finished (still running, or it was killed).
+      {% else %}The last run, <a href="/runs#run-{{ r.id }}">#{{ r.id }}</a>, {{ status.run_problem }}{% if r.exit_code is not none %} (exit {{ r.exit_code }}){% endif %}.
+        {% if status.failed %}Not scanned:
+          {% for f in status.failed %}<strong>{{ f.name }}</strong>{% if f.error %} ({{ f.error }}){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.
+        {% endif %}
+        Results below may be incomplete.
+      {% endif %}
+    </p>
+    {% endif %}
     {% for m in status.messages %}<p><strong>{{ "Warning" if status.level != "empty" else "Note" }}:</strong> {{ m }}</p>{% endfor %}
   </section>
   {% endif %}
