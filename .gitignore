@@ -37,4 +37,4 @@ crash.log
 tests/fixtures/raw/
 
 # Local watchlist (watchlist.example.yaml is the template)
-watchlist.yaml
+/watchlist.yaml

@@ -1,0 +1,10 @@
+# Demo images from SPEC section 11: DELIBERATELY OUTDATED, for real findings.
+# Pinned by index digest (looked up on Docker Hub, 2026-12-26) so the second
+# ("Friday") run reuses the stored SBOM instead of pulling the image again.
+images:
+  - image: nginx:1.21.6@sha256:2bcabc23b45489fb0885d69a06ba1d648aeda973fae7bb981bafbb884165e514
+    platform: linux/amd64
+  - image: redis:6.2.6@sha256:b7fd1a2c89d09a836f659d72c52d27b9f71202c97014a47639f87c992e8c0f1b
+    platform: linux/amd64
+  - image: python:3.9.10-slim@sha256:f43f874bc50ba29cb1d9ea052c2e2db4e55df2c5a1b7d2a77e57f33a7536b752
+    platform: linux/amd64
