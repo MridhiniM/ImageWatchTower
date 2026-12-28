@@ -84,9 +84,50 @@ make demo-friday    # same images, same SBOMs, today's DB
 The demo watchlist is pinned by digest, so the second run reuses the stored SBOMs and
 every difference comes from the vulnerability database.
 
+## Dashboard and API
+
+```bash
+make db-secret        # once (adds any missing variables to .env, never changes existing ones)
+make dashboard        # docker compose up: Postgres, migrations, read-only user, API
+make dashboard-demo   # the same, reading the imgwatch_demo database
+```
+
+Open <http://127.0.0.1:8000>. Three pages: **Overview** (what changed first, then
+first scans, then totals), **Image** (digests, findings by risk, event timeline, scans)
+and **Runs**. JSON: `/api/images`, `/api/images/{id}`, `/api/images/{id}/findings`,
+`/api/images/{id}/sbom`, `/api/events?since=`, `/api/runs`. Health: `/healthz` (process
+only), `/readyz` (database). Prometheus metrics: `/metrics`.
+
+> **There is no login.** Anyone who can reach the port can read everything. The API
+> listens on 127.0.0.1 by default and compose publishes it on 127.0.0.1 only; in
+> Kubernetes it is a ClusterIP Service reached with `kubectl port-forward`.
+
+Safety:
+- The API connects as `imgwatch_api`, a member of the `imgwatch_reader` role: `SELECT`
+  only, and read-only transactions by default.
+- Every value on the pages is HTML-escaped (Jinja2 autoescape); package and image names
+  come from scanned images and are treated as untrusted. There is no JavaScript, and the
+  Content-Security-Policy forbids scripts.
+- `/docs` and `/redoc` are turned off.
+
+## Container images
+
+```bash
+make image          # api and scanner for this machine (arm64 on Apple Silicon)
+make image-amd64    # both for linux/amd64, what GKE runs (emulated on a Mac, slower)
+make push-local     # push the amd64 images to a local registry on 127.0.0.1:5001
+make scan-own       # scan them with imgwatch
+```
+
+One multi-stage `docker/Dockerfile` with two targets, base images pinned by digest:
+`api` (no scanner tools) and `scanner` (adds Syft and Grype, checksum-verified). Both
+run as a non-root user and with a read-only root filesystem. `.dockerignore` is an
+allow-list, so `.env`, the frozen DB and `.git` never reach the build.
+
 ## Tests
 
 ```bash
 make check             # lint, types, unit tests (no Docker)
 make test-integration  # real Postgres in a throwaway container, removed afterwards
+scripts/fresh-clone-check.sh   # before every PR: the branch from a fresh clone, own ports
 ```
