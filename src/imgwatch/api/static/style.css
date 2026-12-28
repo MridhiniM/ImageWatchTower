@@ -80,3 +80,5 @@ table.changes .ev { white-space: normal; }  /* wraps at spaces only */
    ellipsis and the full value is in the tooltip. */
 table.changes .ver { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; word-break: normal; }
 table.grid .ver { display: inline-block; max-width: 18rem; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+.more { margin: .6rem 0 0; font-weight: 600; }
+.nb { white-space: nowrap; }  /* a package name never breaks; lines break between names */

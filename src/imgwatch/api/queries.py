@@ -206,8 +206,12 @@ class ChangeRow:
     simulated: bool
 
     @property
+    def names(self) -> list[str]:
+        return list(dict.fromkeys(name for name, _ in self.packages))
+
+    @property
     def package_names(self) -> str:
-        return ", ".join(dict.fromkeys(name for name, _ in self.packages))
+        return ", ".join(self.names)
 
     @property
     def versions(self) -> str:
@@ -216,6 +220,11 @@ class ChangeRow:
     @property
     def needs_attention(self) -> bool:
         return self.alert and self.event_type != "RESOLVED"
+
+    @property
+    def count(self) -> int:
+        """Changes are counted per package (one finding each), not per display row."""
+        return len(self.packages)
 
 
 @dataclass
@@ -264,9 +273,11 @@ class ImageRow:
 
 @dataclass(frozen=True)
 class Summary:
-    """The one-line headline. "Needs attention" is the alert rule in policy.py, as
-    recorded on each event when it was created."""
+    """The one-line headline, counted per package (one finding each). "Needs attention"
+    is the alert rule in policy.py, as recorded on each event when it was created."""
 
+    changes: int  # every change except baselines, including resolved
+    changed_images: int
     attention: int
     attention_images: int
     attention_kev: int
@@ -277,13 +288,55 @@ class Summary:
 
 
 @dataclass(frozen=True)
+class OtherChanges:
+    """Changes that do not need urgent attention, for one image: the most serious
+    few, plus how many more there are on the image page."""
+
+    image: ImageName
+    rows: list[ChangeRow]
+    hidden_rows: int
+    causes: list[str]
+    simulated: bool
+    frozen: bool
+
+
+OTHER_ROWS_PER_IMAGE = 10
+
+
+@dataclass(frozen=True)
 class Overview:
     window: str
     summary: Summary
-    changes: list[ImageChanges]  # most serious first
+    attention: list[ImageChanges]  # only rows that need attention, most serious first
+    other: list[OtherChanges]  # everything else, the top few per image
     baselines: list[Baseline]
     totals: dict[str, int]
     images: list[ImageRow]
+
+
+def split_changes(
+    changes: list[ImageChanges], limit: int = OTHER_ROWS_PER_IMAGE
+) -> tuple[list[ImageChanges], list[OtherChanges]]:
+    """Needs attention first, in full; the rest below, at most `limit` rows per image."""
+    attention: list[ImageChanges] = []
+    other: list[OtherChanges] = []
+    for g in changes:
+        urgent = [r for r in g.rows if r.needs_attention]
+        rest = [r for r in g.rows if not r.needs_attention]
+        if urgent:
+            attention.append(ImageChanges(g.image, urgent))
+        if rest:
+            other.append(
+                OtherChanges(
+                    g.image,
+                    rest[:limit],
+                    max(0, len(rest) - limit),
+                    sorted({r.cause for r in rest if r.cause}),
+                    any(r.simulated for r in rest),
+                    any(r.db_source == "frozen-demo" for r in rest),
+                )
+            )
+    return attention, other
 
 
 def _row_key(r: ChangeRow) -> tuple[int, int, int, str]:
@@ -388,14 +441,19 @@ def overview(s: Session, window: str) -> Overview:
         or 0
     )
     summary = Summary(
-        attention=len(attention),
+        changes=sum(r.count for r in all_rows),
+        changed_images=len(changes),
+        attention=sum(r.count for r in attention),
         attention_images=sum(any(r.needs_attention for r in g.rows) for g in changes),
-        attention_kev=sum(r.known_exploited for r in attention),
-        other=sum(not r.needs_attention and r.event_type != "RESOLVED" for r in all_rows),
-        resolved=sum(r.event_type == "RESOLVED" for r in all_rows),
+        attention_kev=sum(r.count for r in attention if r.known_exploited),
+        other=sum(
+            r.count for r in all_rows if not r.needs_attention and r.event_type != "RESOLVED"
+        ),
+        resolved=sum(r.count for r in all_rows if r.event_type == "RESOLVED"),
         open_findings=open_findings,
         open_kev=open_kev,
     )
+    urgent_groups, other_groups = split_changes(changes)
 
     totals = {
         sev: n
@@ -405,7 +463,7 @@ def overview(s: Session, window: str) -> Overview:
             .group_by(FindingRow.severity)
         )
     }
-    return Overview(window, summary, changes, baselines, totals, image_rows(s))
+    return Overview(window, summary, urgent_groups, other_groups, baselines, totals, image_rows(s))
 
 
 def image_rows(s: Session) -> list[ImageRow]:

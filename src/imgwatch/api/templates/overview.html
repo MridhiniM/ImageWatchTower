@@ -1,5 +1,40 @@
 {% extends "base.html" %}
 {% set labels = {"24h": "24 hours", "7d": "7 days", "30d": "30 days"} %}
+{% macro card(image, rows, causes, frozen, simulated, hidden=0) %}
+<article class="card">
+  <header class="card-head">
+    <h2>{{ image_name(image) }}</h2>
+    <span>{% if frozen %}<span class="tag tag-frozen">FROZEN DEMO DB</span>{% endif %}{% if simulated %}<span class="tag tag-sim">SIMULATED</span>{% endif %}</span>
+  </header>
+  {% for cause in causes %}
+  <p class="cause">Cause: {% if cause == "scanner_changed" %}scanner upgrade (Grype or Syft version changed).{% else %}vulnerability database update.{% endif %} The image has not changed.</p>
+  {% endfor %}
+  <table class="changes">
+    <colgroup><col class="c-sev"><col class="c-what"><col class="c-id"><col class="c-pkg"><col class="c-fix"><col class="c-tag"></colgroup>
+    <tbody>
+    {% for r in rows %}
+      <tr class="{{ 'resolved' if r.event_type == 'RESOLVED' }}">
+        <td>{{ sev(r.severity) }}</td>
+        <td class="what">
+          {% if r.event_type == "NEW" %}<span class="ev">NEW</span>
+          {% elif r.event_type == "KEV_ADDED" %}<span class="ev ev-strong">NOW KNOWN EXPLOITED</span>
+          {% elif r.event_type == "FIX_AVAILABLE" %}<span class="ev">FIX NOW AVAILABLE</span>
+          {% elif r.event_type == "SEVERITY_CHANGED" %}<span class="ev">SEVERITY CHANGED</span><br><span class="sub">{{ (r.old_value or {}).get("severity", "?") }} → {{ (r.new_value or {}).get("severity", "?") }}</span>
+          {% elif r.event_type == "RESOLVED" %}<span class="ev ev-good">RESOLVED</span>{% endif %}
+        </td>
+        <td><code>{{ r.vuln_id|clean }}</code></td>
+        <td><span class="pkg" title="{{ r.package_names|clean }}">{% for n in r.names[:4] %}<span class="nb">{{ n|clean }}</span>{% if not loop.last %}, {% endif %}{% endfor %}{% if r.names|length > 4 %} <span class="sub">+{{ r.names|length - 4 }} more</span>{% endif %}</span><br><span class="ver" title="{{ r.versions|clean }}">{{ r.versions|clean }}</span></td>
+        <td>{% if r.event_type != "RESOLVED" %}{% if r.fix_versions %}<span class="sub">fixed in</span><br><span class="ver" title="{{ r.fix_versions|join(', ')|clean }}">{{ r.fix_versions|join(", ")|clean }}</span>{% else %}no fix yet{% endif %}{% endif %}</td>
+        <td>{% if r.known_exploited and r.event_type not in ("RESOLVED", "KEV_ADDED") %}{{ kev() }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if hidden %}
+  <p class="more">…and {{ "{:,}".format(hidden) }} more {{ "row" if hidden == 1 else "rows" }}: <a href="/images/{{ image.id }}#timeline">see every change for {{ image.readable }}</a></p>
+  {% endif %}
+</article>
+{% endmacro %}
 {% block content %}
 {% set sm = ov.summary %}
 {% macro plural(n, word) %}{{ "{:,}".format(n) }} {{ word if n == 1 else word ~ "s" }}{% endmacro %}
@@ -9,48 +44,29 @@
     {% for w in windows %}<a href="/?window={{ w }}" {% if w == ov.window %}aria-current="page"{% endif %}>{{ labels[w] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
   </p>
 
-  {% if ov.changes %}
+  {% if ov.attention or ov.other %}
   <p class="summary">
     {% if sm.attention %}
       <strong>{{ plural(sm.attention, "issue") }} {{ "needs" if sm.attention == 1 else "need" }} attention</strong>
       in {{ plural(sm.attention_images, "image") }}{% if sm.attention_kev %}: {{ "{:,}".format(sm.attention_kev) }} known exploited{% endif %}.
-    {% else %}<strong>Nothing needs attention.</strong>{% endif %}
-    {% if sm.other %}{{ plural(sm.other, "other change") }}.{% endif %}
-    {% if sm.resolved %}{{ "{:,}".format(sm.resolved) }} resolved.{% endif %}
+      {% if sm.other %}{{ plural(sm.other, "other change") }}.{% endif %}
+      {% if sm.resolved %}{{ "{:,}".format(sm.resolved) }} resolved.{% endif %}
+    {% else %}
+      <strong>{{ plural(sm.changes, "change") }} in {{ plural(sm.changed_images, "image") }}.</strong>
+      None need urgent attention.
+    {% endif %}
   </p>
 
-  {% for g in ov.changes %}
-  <article class="card">
-    <header class="card-head">
-      <h2>{{ image_name(g.image) }}</h2>
-      <span>{% if g.frozen %}<span class="tag tag-frozen">FROZEN DEMO DB</span>{% endif %}{% if g.simulated %}<span class="tag tag-sim">SIMULATED</span>{% endif %}</span>
-    </header>
-    {% for cause in g.causes %}
-    <p class="cause">Cause: {% if cause == "scanner_changed" %}scanner upgrade (Grype or Syft version changed).{% else %}vulnerability database update.{% endif %} The image has not changed.</p>
-    {% endfor %}
-    <table class="changes">
-      <colgroup><col class="c-sev"><col class="c-what"><col class="c-id"><col class="c-pkg"><col class="c-fix"><col class="c-tag"></colgroup>
-      <tbody>
-      {% for r in g.rows %}
-        <tr class="{{ 'resolved' if r.event_type == 'RESOLVED' }}">
-          <td>{{ sev(r.severity) }}</td>
-          <td class="what">
-            {% if r.event_type == "NEW" %}<span class="ev">NEW</span>
-            {% elif r.event_type == "KEV_ADDED" %}<span class="ev ev-strong">NOW KNOWN EXPLOITED</span>
-            {% elif r.event_type == "FIX_AVAILABLE" %}<span class="ev">FIX NOW AVAILABLE</span>
-            {% elif r.event_type == "SEVERITY_CHANGED" %}<span class="ev">SEVERITY CHANGED</span><br><span class="sub">{{ (r.old_value or {}).get("severity", "?") }} → {{ (r.new_value or {}).get("severity", "?") }}</span>
-            {% elif r.event_type == "RESOLVED" %}<span class="ev ev-good">RESOLVED</span>{% endif %}
-          </td>
-          <td><code>{{ r.vuln_id|clean }}</code></td>
-          <td><span class="pkg">{{ r.package_names|clean }}</span><br><span class="ver" title="{{ r.versions|clean }}">{{ r.versions|clean }}</span></td>
-          <td>{% if r.event_type != "RESOLVED" %}{% if r.fix_versions %}<span class="sub">fixed in</span><br><span class="ver" title="{{ r.fix_versions|join(', ')|clean }}">{{ r.fix_versions|join(", ")|clean }}</span>{% else %}no fix yet{% endif %}{% endif %}</td>
-          <td>{% if r.known_exploited and r.event_type not in ("RESOLVED", "KEV_ADDED") %}{{ kev() }}{% endif %}</td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </article>
+  {% for g in ov.attention %}
+  {{ card(g.image, g.rows, g.causes, g.frozen, g.simulated) }}
   {% endfor %}
+
+  {% if ov.other %}
+  <h2 class="minor">Other changes{% if sm.attention %} (not urgent){% endif %}</h2>
+  {% for o in ov.other %}
+  {{ card(o.image, o.rows, o.causes, o.frozen, o.simulated, o.hidden_rows) }}
+  {% endfor %}
+  {% endif %}
   {% else %}
   <p class="none {{ 'none-warn' if not status.all_clear }}">
     {% if status.level == "empty" %}Nothing to compare yet.

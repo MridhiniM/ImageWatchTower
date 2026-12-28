@@ -218,3 +218,34 @@ def test_metrics(settings: Settings, items: list[Any], sf: Any, client: TestClie
     assert 'imgwatch_findings_open{severity="critical"}' in text
     assert "imgwatch_scan_failures 0.0" in text
     assert re.search(r"^imgwatch_vulnerability_db_age_seconds \d", text, re.M)
+
+
+def test_changes_without_urgent_attention(
+    settings: Settings, items: list[Any], sf: Any, tools: FakeTools, client: TestClient
+) -> None:
+    """DERIVED: run 1 lacks the real redis matches that do NOT meet the alert rule;
+    run 2 has them, so every change is NEW but none needs urgent attention."""
+
+    def urgent_only(doc: Any) -> None:
+        def urgent(m: Any) -> bool:
+            v = m["vulnerability"]
+            fixed = v["fix"]["state"] == "fixed"
+            return (
+                bool(v.get("knownExploited"))
+                or v["severity"] == "Critical"
+                or (v["severity"] == "High" and fixed)
+            )
+
+        doc["matches"] = [m for m in doc["matches"] if urgent(m)]
+
+    tools.set_grype("redis", stdout=tools.mutated("redis", "grype", "urgent", urgent_only))
+    assert run(settings, items[1:2], sf) == 0
+    tools.reset()
+    assert run(settings, items[1:2], sf) == 0
+    page = " ".join(client.get("/").text.split())
+    m = re.search(
+        r"<strong>(\d+) changes? in 1 image\.</strong> None need urgent attention\.", page
+    )
+    assert m, page[:2000]
+    assert "Other changes</h2>" in page
+    assert "need attention</strong>" not in page
