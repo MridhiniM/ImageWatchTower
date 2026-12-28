@@ -5,6 +5,8 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
+import psycopg
+from psycopg import sql as pgsql
 from sqlalchemy import create_engine, func, select, text, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import DBAPIError, OperationalError
@@ -15,7 +17,7 @@ from imgwatch.config import Settings
 from imgwatch.models import Event, FindingRow, Image, ImageDigest, Run, Scan
 from imgwatch.models import Sbom as SbomRow
 from imgwatch.notify import AlertItem, Notifier
-from imgwatch.proc import ScanFailed, StateDatabaseError, printable
+from imgwatch.proc import InvalidInput, ScanFailed, StateDatabaseError, printable
 from imgwatch.sbom import Reference, Sbom
 from imgwatch.scanner import Finding, ScanResult, Severity
 
@@ -511,3 +513,50 @@ def status(sf: SessionFactory) -> Status:
             .where(Event.alert.is_(True), Event.notified_at.is_(None))
         )
         return Status(last_run, last_success, built, open_findings or 0, unsent or 0)
+
+
+# ---- the API's read-only login (imgwatch db-init) ---------------------------------
+
+READER_ROLE = "imgwatch_reader"  # created by migration 489694071df4
+API_USER = "imgwatch_api"
+
+
+def ensure_api_user(owner_url: str, password: str) -> None:
+    """Create or update the API's login user as a member of the read-only role.
+
+    Safe to repeat: roles are shared by every database on the server.
+    """
+    if len(password) < 16:
+        raise InvalidInput("IMGWATCH_API_DB_PASSWORD must be at least 16 characters")
+    engine = create_engine(owner_url, connect_args={"connect_timeout": 5})
+    try:
+        with state_db_errors(), engine.begin() as c:
+            if not c.execute(
+                text("SELECT 1 FROM pg_roles WHERE rolname = :r"), {"r": READER_ROLE}
+            ).first():
+                raise InvalidInput(f"role {READER_ROLE} does not exist yet: run migrations first")
+            c.exec_driver_sql(
+                f"""
+                DO $$
+                BEGIN
+                    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '{API_USER}') THEN
+                        CREATE ROLE {API_USER} LOGIN;
+                    END IF;
+                EXCEPTION WHEN duplicate_object THEN
+                    NULL;
+                END
+                $$;
+                """
+            )
+            raw = c.connection.dbapi_connection
+            if not isinstance(raw, psycopg.Connection):
+                raise TypeError("expected a psycopg connection")
+            alter = pgsql.SQL(
+                "ALTER ROLE {} WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD {}"
+            ).format(pgsql.Identifier(API_USER), pgsql.Literal(password))
+            c.exec_driver_sql(alter.as_string(raw))
+            c.exec_driver_sql(f"GRANT {READER_ROLE} TO {API_USER}")
+            # Belt and braces: even a missed grant cannot make the API write.
+            c.exec_driver_sql(f"ALTER ROLE {API_USER} SET default_transaction_read_only = on")
+    finally:
+        engine.dispose()

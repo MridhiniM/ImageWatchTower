@@ -22,6 +22,7 @@ from imgwatch.proc import (
     EXIT_OK,
     EXIT_SCAN_FAILED,
     ImgwatchError,
+    InvalidInput,
     printable,
     short_error,
 )
@@ -78,6 +79,11 @@ def build_parser() -> argparse.ArgumentParser:
     diff.add_argument("--all", action="store_true", help="every event, not just the last scan")
 
     sub.add_parser("db-status", parents=[common], help="last run, data age, unsent alerts")
+    sub.add_parser(
+        "db-init",
+        parents=[common],
+        help="create/update the API's read-only login (needs migrations first)",
+    )
     return parser
 
 
@@ -251,7 +257,24 @@ def cmd_db_status(args: argparse.Namespace, out: IO[str]) -> int:
     return EXIT_OK
 
 
-COMMANDS = {"scan": cmd_scan, "run": cmd_run, "diff": cmd_diff, "db-status": cmd_db_status}
+def cmd_db_init(args: argparse.Namespace, out: IO[str]) -> int:
+    from imgwatch import store
+
+    password = os.environ.get("IMGWATCH_API_DB_PASSWORD", "")
+    if not password:
+        raise InvalidInput("IMGWATCH_API_DB_PASSWORD is not set (scripts/dev-db-secret.sh)")
+    store.ensure_api_user(database_url(), password)
+    print(f"read-only login {store.API_USER} is ready (member of {store.READER_ROLE})", file=out)
+    return EXIT_OK
+
+
+COMMANDS = {
+    "scan": cmd_scan,
+    "run": cmd_run,
+    "diff": cmd_diff,
+    "db-status": cmd_db_status,
+    "db-init": cmd_db_init,
+}
 
 
 def main(argv: Sequence[str] | None = None, out: IO[str] = sys.stdout) -> int:
