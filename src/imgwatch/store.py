@@ -32,13 +32,31 @@ def make_sessionmaker(url: str) -> SessionFactory:
     return sessionmaker(engine, expire_on_commit=False)
 
 
+# SQLSTATEs that mean "Postgres is not there": connection exceptions (class 08) and
+# shutdown / starting up. Other OperationalErrors, such as program limits (class 54,
+# "index row size exceeds maximum"), are about one statement, not the server.
+_UNAVAILABLE_PREFIXES = ("08",)
+_UNAVAILABLE_STATES = frozenset({"57P01", "57P02", "57P03"})
+
+
+def postgres_unavailable(e: DBAPIError) -> bool:
+    if e.connection_invalidated:
+        return True  # SQLAlchemy saw a disconnect
+    sqlstate = getattr(e.orig, "sqlstate", None)
+    if sqlstate is None:
+        # No server answer at all (refused, timeout, DNS). Only for OperationalError:
+        # other client-side errors without a state are bugs, not outages.
+        return isinstance(e, OperationalError)
+    return sqlstate.startswith(_UNAVAILABLE_PREFIXES) or sqlstate in _UNAVAILABLE_STATES
+
+
 @contextmanager
 def state_db_errors() -> Iterator[None]:
-    """Any connection-level Postgres failure becomes exit code 5."""
+    """Only real connection loss or shutdown becomes exit code 5."""
     try:
         yield
-    except (OperationalError, DBAPIError) as e:
-        if isinstance(e, OperationalError) or e.connection_invalidated:
+    except DBAPIError as e:
+        if postgres_unavailable(e):
             detail = printable(str(e.orig).strip().splitlines()[0][:300]) if e.orig else ""
             raise StateDatabaseError("the state database (Postgres) is unavailable", detail) from e
         raise
