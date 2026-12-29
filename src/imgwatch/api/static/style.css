@@ -71,8 +71,8 @@ table.changes code, table.grid code { white-space: nowrap; }
 .card-head h2 { margin-bottom: .2rem; }
 table.changes { table-layout: fixed; }
 table.changes td { overflow-wrap: normal; word-break: normal; hyphens: none; }
-col.c-sev { width: 7rem; } col.c-what { width: 15rem; } col.c-id { width: 10.5rem; }
-col.c-fix { width: 15rem; } col.c-tag { width: 10rem; }
+col.c-sev { width: 7rem; } col.c-what { width: 14rem; } col.c-id { width: 10.5rem; }
+col.c-fix { width: 14rem; }
 table.changes .ev { white-space: normal; }  /* wraps at spaces only */
 .pkg { font-weight: 600; }
 .sub { color: var(--muted); font-size: .9rem; }
@@ -82,3 +82,4 @@ table.changes .ver { display: inline-block; max-width: 100%; white-space: nowrap
 table.grid .ver { display: inline-block; max-width: 18rem; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
 .more { margin: .6rem 0 0; font-weight: 600; }
 .nb { white-space: nowrap; }  /* a package name never breaks; lines break between names */
+.already { margin: -.6rem 0 1rem; color: var(--muted); font-size: 1.05rem; }

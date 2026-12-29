@@ -141,7 +141,17 @@ def test_changes_summary_and_grouping(
     assert summary is not None
     text = " ".join(re.sub(r"<[^>]+>", " ", summary.group(1)).split())
     assert re.match(r"\d+ issues? needs? attention in 1 image", text), text
-    assert "libc-bin, libc6" in page  # same CVE, change, severity and fix: one row
+    assert '<span class="nb">libc-bin</span>, <span class="nb">libc6</span>' in page  # one row
+    assert already_open_line(sf) in " ".join(page.split())
+    from .conftest import count
+
+    url = sf.kw["bind"].url.render_as_string(hide_password=False)
+    new_critical = count(
+        url,
+        "SELECT count(*) FROM events e JOIN findings f ON f.id = e.finding_id "
+        "WHERE e.type = 'NEW' AND f.severity = 'Critical'",
+    )
+    assert new_critical > 0  # so the line above really has NEW findings to exclude
 
 
 def test_failed_run_names_the_image_and_links_the_run(
@@ -244,8 +254,27 @@ def test_changes_without_urgent_attention(
     assert run(settings, items[1:2], sf) == 0
     page = " ".join(client.get("/").text.split())
     m = re.search(
-        r"<strong>(\d+) changes? in 1 image\.</strong> None need urgent attention\.", page
+        r"<strong>(\d+) changes? in 1 image\.</strong> "
+        r"None of these changes needs? urgent attention\.",
+        page,
     )
     assert m, page[:2000]
-    assert "Other changes</h2>" in page
+    assert ">Changes</h2>" in page and "Other changes" not in page
     assert "need attention</strong>" not in page
+    assert already_open_line(sf) in page
+
+
+def already_open_line(sf: Any) -> str:
+    """Expected text, from an independent query: open now, minus NEW in the last 24 h."""
+    from .conftest import count
+
+    url = sf.kw["bind"].url.render_as_string(hide_password=False)
+    base = (
+        "SELECT count(*) FROM findings f WHERE f.resolved_at IS NULL AND f.id NOT IN "
+        "(SELECT finding_id FROM events WHERE type = 'NEW' AND finding_id IS NOT NULL "
+        "AND created_at >= now() - interval '24 hours')"
+    )
+    crit = count(url, base + " AND f.severity = 'Critical'")
+    kev = count(url, base + " AND f.known_exploited")
+    noun = "critical finding was" if crit == 1 else "critical findings were"
+    return f"{crit:,} {noun} already open, {kev:,} known exploited."

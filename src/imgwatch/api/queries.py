@@ -285,6 +285,9 @@ class Summary:
     resolved: int
     open_findings: int
     open_kev: int
+    # Open now and not NEW in this period (first-scan findings count as already open).
+    already_open_critical: int
+    already_open_kev: int
 
 
 @dataclass(frozen=True)
@@ -440,6 +443,20 @@ def overview(s: Session, window: str) -> Overview:
         )
         or 0
     )
+    new_in_period = (
+        select(Event.finding_id)
+        .where(Event.type == "NEW", Event.created_at >= since, Event.finding_id.is_not(None))
+        .scalar_subquery()
+    )
+    already_open = (
+        select(func.count())
+        .select_from(FindingRow)
+        .where(FindingRow.resolved_at.is_(None), FindingRow.id.not_in(new_in_period))
+    )
+    already_open_critical = int(
+        s.scalar(already_open.where(FindingRow.severity == "Critical")) or 0
+    )
+    already_open_kev = int(s.scalar(already_open.where(FindingRow.known_exploited)) or 0)
     summary = Summary(
         changes=sum(r.count for r in all_rows),
         changed_images=len(changes),
@@ -452,6 +469,8 @@ def overview(s: Session, window: str) -> Overview:
         resolved=sum(r.count for r in all_rows if r.event_type == "RESOLVED"),
         open_findings=open_findings,
         open_kev=open_kev,
+        already_open_critical=already_open_critical,
+        already_open_kev=already_open_kev,
     )
     urgent_groups, other_groups = split_changes(changes)
 
