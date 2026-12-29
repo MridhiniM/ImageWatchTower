@@ -278,3 +278,10 @@ def already_open_line(sf: Any) -> str:
     kev = count(url, base + " AND f.known_exploited")
     noun = "critical finding was" if crit == 1 else "critical findings were"
     return f"{crit:,} {noun} already open, {kev:,} known exploited."
+
+
+def test_runs_page_spacing(
+    settings: Settings, items: list[Any], sf: Any, client: TestClient
+) -> None:
+    assert run(settings, items[:1], sf) == 0
+    assert "succeeded (exit 0)" in client.get("/runs").text

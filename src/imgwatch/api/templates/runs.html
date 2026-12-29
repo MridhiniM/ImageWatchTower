@@ -11,8 +11,7 @@
       <td>#{{ r.run.id }}</td>
       <td>{{ r.run.started_at|utc }}</td>
       <td>{{ r.run.finished_at|utc }}</td>
-      <td>{% if r.run.status == "succeeded" %}succeeded{% else %}<span class="tag tag-bad">{{ r.run.status|upper }}</span>{% endif %}
-          {% if r.run.exit_code is not none %}(exit {{ r.run.exit_code }}){% endif %}</td>
+      <td>{% if r.run.status == "succeeded" %}succeeded{% else %}<span class="tag tag-bad">{{ r.run.status|upper }}</span>{% endif %}{% if r.run.exit_code is not none %} (exit {{ r.run.exit_code }}){% endif %}</td>
       <td class="num">{{ r.run.images_failed }} failed of {{ r.run.images_total }}</td>
       <td>{% for sc in r.failed_scans %}<div><code>{{ sc.target|clean }}</code>: {{ (sc.error or "")|clean }}</div>{% else %}-{% endfor %}</td>
     </tr>
