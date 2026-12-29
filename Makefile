@@ -5,15 +5,22 @@ UV_RUN := uv run --locked
 
 # Local settings (git-ignored, from scripts/dev-db-secret.sh) and the pinned tools.
 -include .env
-export POSTGRES_PASSWORD IMGWATCH_DATABASE_URL IMGWATCH_DEMO_DATABASE_URL
+export POSTGRES_PASSWORD IMGWATCH_DATABASE_URL IMGWATCH_DEMO_DATABASE_URL IMGWATCH_API_DB_PASSWORD
 export PATH := $(CURDIR)/.tools/bin:$(PATH)
 DEMO := IMGWATCH_DATABASE_URL="$(IMGWATCH_DEMO_DATABASE_URL)"
+
+# Ports and tags can be overridden (a fresh clone uses its own; see scripts/fresh-clone-check.sh).
+API_PORT ?= $(or $(IMGWATCH_API_PORT),8000)
+REGISTRY_PORT ?= $(or $(IMGWATCH_REGISTRY_PORT),5001)
+TAG ?= $(or $(IMGWATCH_IMAGE_TAG),dev)
+LOCAL_REGISTRY := localhost:$(REGISTRY_PORT)
+DOCKERFILE := docker/Dockerfile
 
 .DEFAULT_GOAL := help
 
 .PHONY: help
 help: ## List targets
-	@grep -E '^[a-zA-Z_-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  %-20s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  %-20s %s\n", $$1, $$2}'
 
 # ---- Implemented ---------------------------------------------------------
 
@@ -62,7 +69,7 @@ db-secret: ## Create the git-ignored .env with a random local DB password
 db-up: ## Start local Postgres (127.0.0.1:55432) and apply migrations
 	docker compose up -d --wait
 	$(UV_RUN) alembic upgrade head
-db-down: ## Stop local Postgres (keeps its data volume)
+db-down: ## Stop the local stack (keeps its data volume)
 	docker compose stop
 migrate: ## Apply database migrations
 	$(UV_RUN) alembic upgrade head
@@ -76,6 +83,36 @@ demo-monday: ## Demo baseline: demo watchlist with the FROZEN DB, into imgwatch_
 	$(DEMO) $(UV_RUN) imgwatch run --watchlist demo/watchlist.yaml --frozen-db .frozen-db
 demo-friday: ## Demo: same images with today's DB, into imgwatch_demo
 	$(DEMO) $(UV_RUN) imgwatch run --watchlist demo/watchlist.yaml
+
+.PHONY: dashboard dashboard-demo
+dashboard: ## Build and start the stack, then open the dashboard (imgwatch database)
+	docker compose up -d --build --wait
+	@echo "Dashboard (read-only, no login, localhost only): http://127.0.0.1:$(API_PORT)"
+	@if command -v open >/dev/null; then open "http://127.0.0.1:$(API_PORT)"; fi
+dashboard-demo: ## Same, on imgwatch_demo (run make demo-reset / demo-monday first)
+	IMGWATCH_API_DB=imgwatch_demo docker compose up -d --build --wait
+	@echo "Demo dashboard (read-only, no login, localhost only): http://127.0.0.1:$(API_PORT)"
+	@if command -v open >/dev/null; then open "http://127.0.0.1:$(API_PORT)"; fi
+
+.PHONY: image image-amd64 registry-up push-local scan-own
+image: ## Build the api and scanner images for this machine (arm64 on Apple Silicon)
+	docker build -f $(DOCKERFILE) --target api -t imgwatch-api:$(TAG) .
+	docker build -f $(DOCKERFILE) --target scanner -t imgwatch-scanner:$(TAG) .
+image-amd64: ## Build both images for linux/amd64 (what GKE runs; emulated on a Mac)
+	docker buildx build --platform linux/amd64 --load -f $(DOCKERFILE) --target api -t imgwatch-api:$(TAG)-amd64 .
+	docker buildx build --platform linux/amd64 --load -f $(DOCKERFILE) --target scanner -t imgwatch-scanner:$(TAG)-amd64 .
+registry-up: ## Start a local registry on 127.0.0.1 (port 5001 by default)
+	docker compose --profile registry up -d --wait registry
+push-local: registry-up ## Push the amd64 images to the local registry
+	for t in api scanner; do \
+		docker tag imgwatch-$$t:$(TAG)-amd64 $(LOCAL_REGISTRY)/imgwatch/$$t:$(TAG)-amd64 && \
+		docker push -q $(LOCAL_REGISTRY)/imgwatch/$$t:$(TAG)-amd64; \
+	done
+scan-own: ## Scan our own amd64 images from the local registry with imgwatch
+	for t in api scanner; do \
+		IMGWATCH_INSECURE_REGISTRIES=$(LOCAL_REGISTRY) $(UV_RUN) imgwatch scan \
+			$(LOCAL_REGISTRY)/imgwatch/$$t:$(TAG)-amd64 --platform linux/amd64 || exit $$?; \
+	done
 
 # ---- Stubs: fail loudly until their milestone ----------------------------
 

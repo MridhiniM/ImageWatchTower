@@ -1,5 +1,6 @@
 """imgwatch run against real Postgres: SPEC 5.5 failure rules, alerts, exit codes."""
 
+import hashlib
 import io
 from dataclasses import replace
 from typing import Any
@@ -406,6 +407,11 @@ def test_frozen_then_live_and_never_backwards(
 
 NUL = "\u0000"
 LONG_VERSION = "1." + "9" * 398  # 400 characters
+# 9,000 incompressible characters: beyond the btree index row limit even after
+# Postgres compresses it (a run of one digit would compress and fit).
+HUGE_VERSION = ("1." + "".join(hashlib.sha256(str(i).encode()).hexdigest() for i in range(150)))[
+    :9000
+]
 
 
 def _scanned_ok(url: str, name: str) -> bool:
@@ -512,3 +518,24 @@ def test_unexpected_python_exception_is_a_failed_scan(
     assert rows(url, "SELECT error FROM scans WHERE status = 'failed'") == [
         ("unexpected error: KeyError: 'artifacts'",)
     ]
+
+
+def test_program_limit_error_is_a_failed_scan_not_an_outage(
+    settings: Settings, items: list[Any], sf: Any, tools: FakeTools, recorder: Recorder
+) -> None:
+    """DERIVED: real redis Grype output with one version of 9,000 characters. Postgres
+    raises ProgramLimitExceeded (an OperationalError) while staying up: exit 3, not 5."""
+
+    def huge(doc: Any) -> None:
+        doc["matches"][0]["artifact"]["version"] = HUGE_VERSION
+
+    tools.set_grype("redis", stdout=tools.mutated("redis", "grype", "huge", huge))
+    code, out = run(settings, items, sf, recorder)
+    assert code == 3, out
+    url = url_of(sf)
+    assert _scanned_ok(url, "nginx") and _scanned_ok(url, "python")
+    ((err,),) = rows(url, "SELECT error FROM scans WHERE status = 'failed'")
+    assert (
+        err
+        == "unexpected error: OperationalError: index row requires 9048 bytes, maximum size is 8191"
+    )

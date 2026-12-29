@@ -78,6 +78,11 @@ def parse_reference(ref: str) -> Reference:
     return Reference(normalize_repository(m["name"]), m["tag"], m["digest"])
 
 
+def registry_host(ref: str) -> str:
+    """The registry part of a reference: localhost:5001/x/y:1 -> localhost:5001."""
+    return parse_reference(ref).repository.split("/", 1)[0]
+
+
 def validate_platform(platform: str) -> tuple[str, str]:
     m = _PLATFORM.fullmatch(platform)
     if not m:
@@ -201,6 +206,10 @@ def create_sbom(
     # (dir:, file:, docker-archive: ...) from making Syft read local files.
     args = [settings.syft, "scan", f"registry:{ref}", "--platform", platform, "-o", "syft-json"]
     env = clean_env({"SYFT_CHECK_FOR_APP_UPDATE": "false"})
+    if registry_host(ref) in settings.insecure_registries:
+        # Plain HTTP only for a registry listed explicitly; this Syft run pulls only
+        # this one image, so the setting cannot reach any other registry.
+        env["SYFT_REGISTRY_INSECURE_USE_HTTP"] = "true"
 
     for attempt in range(RATE_LIMIT_RETRIES + 1):
         result = run(args, timeout=settings.scan_timeout_s, env=env)

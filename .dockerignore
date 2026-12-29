@@ -1,0 +1,12 @@
+# Allow-list: send Docker only what the build needs. Everything else (.env,
+# .frozen-db, the frozen-db archive, .tools, .venv, .git, tests, ...) stays out.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!alembic.ini
+!migrations/
+!src/
+!scripts/install-tools.sh
+**/__pycache__
+**/*.py[cod]

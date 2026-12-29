@@ -120,3 +120,13 @@ def test_frozen_settings_needs_marker(tmp_path: Path) -> None:
     grype.write_bytes(b"x")
     with pytest.raises(InvalidInput, match="not a frozen DB"):
         frozen_settings(_settings(tmp_path, grype), tmp_path)
+
+
+def test_insecure_registries() -> None:
+    from imgwatch.config import insecure_registries
+
+    assert insecure_registries({}) == frozenset()
+    env = {"IMGWATCH_INSECURE_REGISTRIES": "localhost:5001, kind-registry:5000,"}
+    assert insecure_registries(env) == {"localhost:5001", "kind-registry:5000"}
+    with pytest.raises(InvalidInput):
+        insecure_registries({"IMGWATCH_INSECURE_REGISTRIES": "http://evil/"})

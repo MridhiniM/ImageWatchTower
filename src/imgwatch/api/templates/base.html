@@ -1,0 +1,65 @@
+{# Every {{ value }} is HTML-escaped (autoescape=True). Never use |safe on data. #}
+{% macro sev(name) %}<span class="sev sev-{{ name|lower }}">{{ name|upper }}</span>{% endmacro %}
+{% macro kev() %}<span class="tag tag-kev">KNOWN EXPLOITED</span>{% endmacro %}
+{% macro source(db_source, simulated) %}
+{% if db_source == "frozen-demo" %}<span class="tag tag-frozen">FROZEN DEMO DB</span>{% endif %}
+{% if simulated %}<span class="tag tag-sim">SIMULATED</span>{% endif %}
+{% endmacro %}
+{% macro image_name(img, link=True) %}
+<span class="img">
+  {% if link %}<a class="img-name" href="/images/{{ img.id }}">{{ img.readable }}</a>{% else %}<span class="img-name">{{ img.readable }}</span>{% endif %}
+  <span class="img-digest">{{ img.short_digest }}… · {{ img.platform }}</span>
+</span>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Image Watchtower{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Image Watchtower</a>
+  <nav>
+    <a href="/" {% if page == "overview" %}aria-current="page"{% endif %}>Overview</a>
+    <a href="/runs" {% if page == "runs" %}aria-current="page"{% endif %}>Runs</a>
+  </nav>
+  <span class="badges">
+    {% if status.frozen_built_at %}<span class="tag tag-frozen big">FROZEN DEMO DATABASE · built {{ status.frozen_built_at|utc }} · not today's data</span>{% endif %}
+    {% if status.simulated %}<span class="tag tag-sim big">CONTAINS SIMULATED DATA</span>{% endif %}
+  </span>
+</header>
+<main>
+  {% if status.messages or status.run_problem %}
+  <section class="banner banner-{{ status.level }}" role="alert">
+    {% if status.run_problem %}
+    {% set r = status.last_run %}
+    <p><strong>Warning:</strong>
+      {% if status.run_problem == "running" %}<a href="/runs#run-{{ r.id }}">Run #{{ r.id }}</a> has not finished (still running, or it was killed).
+      {% else %}The last run, <a href="/runs#run-{{ r.id }}">#{{ r.id }}</a>, {{ status.run_problem }}{% if r.exit_code is not none %} (exit {{ r.exit_code }}){% endif %}.
+        {% if status.failed %}Not scanned:
+          {% for f in status.failed %}<strong>{{ f.name }}</strong>{% if f.error %} ({{ f.error }}){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.
+        {% endif %}
+        Results below may be incomplete.
+      {% endif %}
+    </p>
+    {% endif %}
+    {% for m in status.messages %}<p><strong>{{ "Warning" if status.level != "empty" else "Note" }}:</strong> {{ m }}</p>{% endfor %}
+  </section>
+  {% endif %}
+  <p class="freshness">
+    Last successful scan: <strong>{{ status.last_success|utc }}</strong> ({{ status.last_success|ago }})
+    {% if status.live_db_built_at %} · Vulnerability DB built {{ status.live_db_built_at|utc }} ({{ status.live_db_built_at|ago }}){% endif %}
+    {% if status.last_run %} · Last run <a href="/runs">#{{ status.last_run.id }}</a>: {{ status.last_run.status }}{% endif %}
+  </p>
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  Read-only view. <strong>There is no login:</strong> anyone who can reach this address can read everything,
+  so it listens on 127.0.0.1 only. Matching is by package and version; it does not know whether vulnerable code is reachable.
+  · imgwatch {{ version }}
+</footer>
+</body>
+</html>

@@ -230,3 +230,28 @@ def test_sbom_digests_are_normalised(syft_doc: Any) -> None:
             "sha256:2bcabc23b45489fb0885d69a06ba1d648aeda973fae7bb981bafbb884165e514",
         )
     ]
+
+
+@pytest.mark.parametrize(
+    ("ref", "plain_http"),
+    [
+        ("localhost:5001/imgwatch/api:dev", True),
+        ("nginx:1.21.6", False),
+        ("localhost:5002/imgwatch/api:dev", False),  # only the exact host:port listed
+        ("ghcr.io/org/img:1", False),
+    ],
+)
+def test_plain_http_only_for_listed_registries(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, ref: str, plain_http: bool
+) -> None:
+    settings = Settings(
+        syft="/x/syft",
+        grype="/x/grype",
+        grype_db_dir=tmp_path,
+        insecure_registries=frozenset({"localhost:5001"}),
+    )
+    fake = FakeRun([Completed(0, SYFT_JSON.read_text(), "")])
+    monkeypatch.setattr(sbom, "run", fake)
+    create_sbom(ref, "linux/amd64", settings)
+    _, env = fake.calls[0]
+    assert ("SYFT_REGISTRY_INSECURE_USE_HTTP" in env) is plain_http

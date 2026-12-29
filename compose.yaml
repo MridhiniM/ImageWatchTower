@@ -1,6 +1,21 @@
-# Local development: Postgres for imgwatch (M2). The API joins in M3.
-# Password comes from the git-ignored .env (scripts/dev-db-secret.sh).
+# Local stack: Postgres, migrations, the API's read-only user, and the dashboard.
+#   docker compose up -d --build --wait    then open http://127.0.0.1:8000
+# Passwords come from the git-ignored .env (scripts/dev-db-secret.sh).
+#
+# The project name is "imgwatch". A second copy (for example a fresh clone used for
+# testing) must run with its own COMPOSE_PROJECT_NAME, IMGWATCH_PG_PORT,
+# IMGWATCH_API_PORT and IMGWATCH_IMAGE_TAG so it never shares containers, volumes or
+# image tags with this one.
 name: imgwatch
+
+x-hardening: &hardening
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-app-image: &app-image
+  image: imgwatch-api:${IMGWATCH_IMAGE_TAG:-dev}
 
 services:
   postgres:
@@ -13,7 +28,7 @@ services:
       # A subdirectory of the mount: an ext4 volume root has lost+found (SPEC 16).
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - "127.0.0.1:55432:5432"  # localhost only
+      - "127.0.0.1:${IMGWATCH_PG_PORT:-55432}:5432"  # localhost only
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -22,5 +37,58 @@ services:
       timeout: 3s
       retries: 30
 
+  # One-shot: bring the database the dashboard reads up to date.
+  migrate:
+    <<: [*app-image, *hardening]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: api
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      IMGWATCH_DATABASE_URL: postgresql+psycopg://imgwatch:${POSTGRES_PASSWORD}@postgres:5432/${IMGWATCH_API_DB:-imgwatch}
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  # One-shot: create or update the read-only login the API uses.
+  db-init:
+    <<: [*app-image, *hardening]
+    command: ["imgwatch", "db-init"]
+    environment:
+      IMGWATCH_DATABASE_URL: postgresql+psycopg://imgwatch:${POSTGRES_PASSWORD}@postgres:5432/${IMGWATCH_API_DB:-imgwatch}
+      IMGWATCH_API_DB_PASSWORD: ${IMGWATCH_API_DB_PASSWORD:?run scripts/dev-db-secret.sh first}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: "no"
+
+  api:
+    <<: [*app-image, *hardening]
+    # Reads as imgwatch_api (SELECT only, read-only transactions).
+    environment:
+      IMGWATCH_DATABASE_URL: postgresql+psycopg://imgwatch_api:${IMGWATCH_API_DB_PASSWORD}@postgres:5432/${IMGWATCH_API_DB:-imgwatch}
+    ports:
+      # The container listens on 0.0.0.0:8000 (docker/Dockerfile); publish on
+      # localhost only, because there is no login.
+      - "127.0.0.1:${IMGWATCH_API_PORT:-8000}:8000"
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+
+  # Local registry for scanning our own images (make registry-up / scan-own).
+  # imgwatch reaches it over plain HTTP only via IMGWATCH_INSECURE_REGISTRIES.
+  registry:
+    image: registry:3@sha256:b16f50434f3fc0f545c4b340b166b0d80f229c027859729bff1407396d006586
+    profiles: ["registry"]
+    ports:
+      - "127.0.0.1:${IMGWATCH_REGISTRY_PORT:-5001}:5000"
+    volumes:
+      - registry:/var/lib/registry
+
 volumes:
   pgdata:
+  registry:

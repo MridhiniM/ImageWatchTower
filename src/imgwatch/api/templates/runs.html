@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Runs · Image Watchtower{% endblock %}
+{% block content %}
+<h1>Runs</h1>
+{% if runs %}
+<table class="grid">
+  <thead><tr><th>Run</th><th>Started</th><th>Finished</th><th>Status</th><th>Images</th><th>Failed scans</th></tr></thead>
+  <tbody>
+  {% for r in runs %}
+    <tr id="run-{{ r.run.id }}">
+      <td>#{{ r.run.id }}</td>
+      <td>{{ r.run.started_at|utc }}</td>
+      <td>{{ r.run.finished_at|utc }}</td>
+      <td>{% if r.run.status == "succeeded" %}succeeded{% else %}<span class="tag tag-bad">{{ r.run.status|upper }}</span>{% endif %}{% if r.run.exit_code is not none %} (exit {{ r.run.exit_code }}){% endif %}</td>
+      <td class="num">{{ r.run.images_failed }} failed of {{ r.run.images_total }}</td>
+      <td>{% for sc in r.failed_scans %}<div><code>{{ sc.target|clean }}</code>: {{ (sc.error or "")|clean }}</div>{% else %}-{% endfor %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>No runs yet.</p>{% endif %}
+{% endblock %}

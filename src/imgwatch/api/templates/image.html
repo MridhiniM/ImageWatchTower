@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ d.image.readable }} · Image Watchtower{% endblock %}
+{% block content %}
+<h1>{{ d.image.readable }}</h1>
+<dl class="kv">
+  <dt>Platform</dt><dd>{{ d.image.platform }}</dd>
+  {% for kind, repo, digest in d.digests %}
+  <dt>{{ "Manifest digest (identity)" if kind == "manifest" else "Index digest (as pulled)" }}</dt><dd>{{ repo }}@{{ digest }}</dd>
+  {% endfor %}
+</dl>
+
+<h2 class="minor">Open findings ({{ d.findings|length }}), most serious first</h2>
+{% if d.findings %}
+<table class="grid">
+  <thead><tr><th>Severity</th><th>ID</th><th>Package</th><th>Fix</th><th>Known exploited</th><th>EPSS</th><th>First seen</th></tr></thead>
+  <tbody>
+  {% for f in d.findings %}
+    <tr>
+      <td>{{ sev(f.severity) }}</td>
+      <td><code>{{ f.vuln_id|clean }}</code></td>
+      <td>{{ f.package_name|clean }} <span class="ver" title="{{ f.package_version|clean }}">{{ f.package_version|clean }}</span></td>
+      <td>{% if f.fix_versions %}fixed in <span class="ver" title="{{ f.fix_versions|join(', ')|clean }}">{{ f.fix_versions|join(", ")|clean }}</span>{% else %}{{ f.fix_state|clean }}{% endif %}</td>
+      <td>{% if f.known_exploited %}{{ kev() }}{% endif %}</td>
+      <td class="num">{{ "%.3f"|format(f.epss) if f.epss is not none else "-" }}</td>
+      <td>{{ d.first_seen[f.id]|utc }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>No open findings.</p>{% endif %}
+
+<h2 class="minor" id="timeline">Event timeline</h2>
+{% if d.events %}
+<table class="grid">
+  <thead><tr><th>When</th><th>Event</th><th>Finding</th><th>Cause</th><th>Alert</th></tr></thead>
+  <tbody>
+  {% for ev, f, db_source in d.events %}
+    <tr>
+      <td>{{ ev.created_at|utc }}</td>
+      <td><span class="ev">{{ ev.type|replace("_", " ") }}</span> {{ source(db_source, false) }}</td>
+      <td>{% if f %}{{ sev(f.severity) }} <code>{{ f.vuln_id|clean }}</code> {{ f.package_name|clean }}{% else %}{{ (ev.new_value or {}).get("total", 0) }} findings at first scan{% endif %}</td>
+      <td>{{ (ev.cause or "")|replace("_", " ") }}</td>
+      <td>{% if ev.alert %}{{ "sent" if ev.notified_at else "pending" }}{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>No events yet.</p>{% endif %}
+
+<h2 class="minor">Scans</h2>
+<table class="grid">
+  <thead><tr><th>Scan</th><th>Finished</th><th>Status</th><th>Vulnerability DB</th><th>Tools</th><th>SBOM</th></tr></thead>
+  <tbody>
+  {% for sc in d.scans %}
+    <tr>
+      <td>#{{ sc.id }}</td>
+      <td>{{ sc.finished_at|utc }}</td>
+      <td>{% if sc.status == "failed" %}<span class="tag tag-bad">FAILED</span> {{ (sc.error or "")|clean }}{% else %}ok{% endif %}</td>
+      <td>{{ source(sc.db_source, sc.simulated) }} {{ sc.db_built_at|utc }}</td>
+      <td>{% if sc.grype_version %}grype {{ sc.grype_version }}, syft {{ sc.syft_version }}{% endif %}</td>
+      <td>{% if sc.status == "succeeded" %}{{ "reused" if sc.sbom_reused else "created" }}{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
